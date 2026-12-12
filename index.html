@@ -1,75 +1,210 @@
+
 <!doctype html>
 <html lang="en" class="scroll-smooth" data-theme="dark">
   <head>
+    <!-- Essential Metadata -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pavandeep Kumar — Full Stack Engineer | Node.js | NestJS | React | AI</title>
-    <meta name="description" content="Portfolio of Pavandeep Kumar, a Full Stack Engineer specializing in Node.js, NestJS, React, TypeScript, PostgreSQL, AWS, microservices, and AI-powered applications." />
-    <meta name="keywords" content="Full Stack Engineer, Node.js Developer, NestJS Developer, React Developer, Backend Engineer, TypeScript Developer, Microservices Engineer, AI Engineer, PostgreSQL, AWS, Docker" />
+
+    <title>Pavandeep Kumar | Software Engineer & Full Stack Developer</title>
+
+    <meta
+      name="description"
+      content="Pavandeep Kumar is a Software Engineer with 3.5+ years of experience building scalable SaaS, fintech, mobility, and AI-powered applications. Explore his projects, engineering expertise, and professional experience."
+    />
+
+    <meta
+      name="keywords"
+      content="Pavandeep Kumar, Pavandeep Kumar Software Engineer, Pavandeep Kumar Developer, Software Engineer India, Full Stack Engineer, Full Stack Developer, Backend Engineer, Frontend Engineer, Node.js Engineer, NestJS Developer, React Developer, AI Engineer, TypeScript, Microservices, AWS, System Design"
+    />
+
     <meta name="author" content="Pavandeep Kumar" />
-    <link rel="canonical" href="https://pavandeep.vercel.app/" />
+
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <meta name="google" content="notranslate" />
+
+    <meta name="language" content="English" />
+
+    <meta name="content-language" content="en" />
+
+    <!-- Canonical Domain -->
+    <link rel="canonical" href="https://pavandeep.in/" />
+
+    <!-- Theme -->
     <meta name="theme-color" content="#0d0d0c" />
-    <script>
-      // Apply saved or system theme before first paint to avoid a flash.
-      (function() {
-        try {
-          var saved = localStorage.getItem('theme');
-          var theme = saved === 'light' || saved === 'dark'
-            ? saved
-            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-          document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'light' ? '#f7f5f0' : '#0d0d0c');
-        } catch (_) {}
-      })();
-    </script>
 
-    <!-- Open Graph / Social Cards -->
-    <meta property="og:title" content="Pavandeep Kumar — Full Stack Engineer | Node.js | NestJS | React | AI" />
-    <meta property="og:description" content="Portfolio of Pavandeep Kumar, a Full Stack Engineer specializing in Node.js, NestJS, React, TypeScript, PostgreSQL, AWS, microservices, and AI-powered applications." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pavandeep.vercel.app/" />
-    <meta property="og:image" content="https://pavandeep.vercel.app/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Pavandeep Kumar, Full Stack Engineer" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pavandeep Kumar — Full Stack Engineer" />
-    <meta name="twitter:description" content="Building systems that scale beyond the screen. Node.js, NestJS, React, TypeScript, PostgreSQL, AWS, Microservices, and AI." />
-    <meta name="twitter:image" content="https://pavandeep.vercel.app/og-image.png" />
+    <meta name="color-scheme" content="dark light" />
 
-    <!-- Font: Roboto (text, display, meta) -->
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph SEO -->
+    <meta property="og:type" content="website" />
+
+    <meta property="og:locale" content="en_IN" />
+
+    <meta property="og:site_name" content="Pavandeep Kumar" />
+
+    <meta
+      property="og:title"
+      content="Pavandeep Kumar | Software Engineer & Full Stack Developer"
+    />
+
+    <meta
+      property="og:description"
+      content="Software Engineer with 3.5+ years of experience building scalable SaaS, fintech, mobility, and AI-powered applications. Explore my engineering portfolio, projects, and expertise."
+    />
+
+    <meta property="og:url" content="https://pavandeep.in/" />
+
+    <meta
+      property="og:image"
+      content="https://pavandeep.in/og-image.png"
+    />
+
+    <meta property="og:image:width" content="1200" />
+
+    <meta property="og:image:height" content="630" />
+
+    <meta
+      property="og:image:alt"
+      content="Pavandeep Kumar - Software Engineer and Full Stack Developer Portfolio"
+    />
+
+    <!-- Twitter / X SEO -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="twitter:title"
+      content="Pavandeep Kumar | Software Engineer"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Building scalable software, distributed systems, and AI-powered applications. Explore my engineering portfolio and projects."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://pavandeep.in/og-image.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Pavandeep Kumar Software Engineer Portfolio"
+    />
+
+    <!-- Structured Data: Person -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Person",
+      "@id": "https://pavandeep.in/#person",
       "name": "Pavandeep Kumar",
+      "url": "https://pavandeep.in/",
       "jobTitle": "Software Engineer",
+      "description": "Software Engineer with 3.5+ years of experience building scalable SaaS, fintech, mobility, and AI-powered applications.",
+      "image": "https://pavandeep.in/og-image.png",
+      "email": "mailto:pavandeepkumarmlk@gmail.com",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Ahmedabad",
         "addressRegion": "Gujarat",
-        "addressCountry": "India"
+        "addressCountry": "IN"
       },
-      "email": "pavandeepkumarmlk@gmail.com",
       "sameAs": [
         "https://linkedin.com/in/pavandeepkumar",
-        "https://github.com/pavandeepkumar"
+        "https://github.com/pavandeepkumar",
+        "https://pavandeep.vercel.app/"
       ],
       "knowsAbout": [
-        "Node.js", "NestJS", "React", "TypeScript", "PostgreSQL",
-        "Redis", "AWS", "Docker", "Microservices", "RAG", "LLM Applications"
+        "Software Engineering",
+        "Full Stack Development",
+        "Backend Engineering",
+        "Frontend Engineering",
+        "Node.js",
+        "NestJS",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "PostgreSQL",
+        "Redis",
+        "AWS",
+        "Docker",
+        "Microservices Architecture",
+        "System Design",
+        "Artificial Intelligence",
+        "Large Language Models",
+        "AI Agents",
+        "Cloud Computing",
+        "Distributed Systems"
       ]
     }
     </script>
+
+    <!-- Structured Data: Website -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://pavandeep.in/#website",
+      "url": "https://pavandeep.in/",
+      "name": "Pavandeep Kumar",
+      "alternateName": "Pavandeep Kumar Software Engineer Portfolio",
+      "description": "Personal portfolio of Pavandeep Kumar, Software Engineer specializing in scalable applications, full stack engineering, microservices, and AI-powered systems.",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://pavandeep.in/#person"
+      }
+    }
+    </script>
+
+    <!-- Apply saved or system theme before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+
+          var theme =
+            saved === "light" || saved === "dark"
+              ? saved
+              : window.matchMedia("(prefers-color-scheme: light)").matches
+                ? "light"
+                : "dark";
+
+          document.documentElement.dataset.theme = theme;
+
+          document
+            .querySelector('meta[name="theme-color"]')
+            .setAttribute(
+              "content",
+              theme === "light" ? "#f7f5f0" : "#0d0d0c"
+            );
+        } catch (_) {}
+      })();
+    </script>
   </head>
+
   <body class="antialiased overflow-x-hidden">
     <div id="root"></div>
+
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
