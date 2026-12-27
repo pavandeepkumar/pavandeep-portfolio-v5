@@ -1,5 +1,16 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <rect width="40" height="40" rx="12" fill="#164fe8"/>
-  <path fill="white" fill-rule="evenodd" d="M7 10h9a7 7 0 0 1 0 14h-4v6H7zm5 5v4h4a2 2 0 0 0 0-4z"/>
-  <path d="M26 10h6l-7 10 8 10h-6l-7-9 3-5z" fill="white"/>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="name">
+  <title id="name">PK — Pavandeep Kumar</title>
+  <defs>
+    <linearGradient id="blue" x1="0.18" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#3478ff"/>
+      <stop offset=".5" stop-color="#184ef0"/>
+      <stop offset="1" stop-color="#1228a2"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#blue)"/>
+  <g transform="translate(2.7 0) skewX(-6)">
+    <path fill="#fff" fill-rule="evenodd" d="M9 50V15h12a11 11 0 0 1 0 22h-4v10zm8-28v8h4a4 4 0 0 0 0-8z"/>
+    <path fill="#fff" d="M35 15h8v18l4-3 12 19H49l-6-10v10h-8Z"/>
+    <path fill="#71ffdb" d="M35 32l14-17h9L35 43z"/>
+  </g>
 </svg>

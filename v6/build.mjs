@@ -1,7 +1,9 @@
 ﻿import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { highlights } from './highlights.mjs';
 import { riverfront } from './riverfront.mjs';
-import { icon, copy, review, dock, preview } from './overview.mjs';
+import { icon, copy, review, dock } from './overview.mjs';
+import { showcase } from './showcase.mjs';
 import { examples } from './examples.mjs';
 import { stories } from './stories.mjs';
 
@@ -33,9 +35,9 @@ const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-
 const out = `<i class="out">${arrow}</i>`;
 const badge = '<span class="status">Open to work</span>';
 const cv = `<a href="${resume}" target="_blank" rel="noopener">Résumé ${out}</a>`;
-const mark = `<a href="/" class="brand"><img src="/assets/pk.svg" width="37" height="37" alt="">${name}</a>`;
+const mark = `<a href="/" class="brand"><img src="/assets/pk.svg" width="41" height="41" alt="">${name}</a>`;
 const nav = { '/':'Home','/projects/':'Projects','/experience/':'Experience','/learn/':'Learn' };
-const social = Object.entries(profiles).map(([label,url])=>`<a rel="me" href="${url}">${label} ${out}</a>`).join('');
+const social = Object.entries(profiles).filter(([label])=>label!=="LinkedIn").map(([label,url])=>`<a rel="me" href="${url}">${label} ${out}</a>`).join('');
 const legacyArt = index => `<span class="object" aria-hidden="true" style="background-position:${index%3*50}% ${Math.floor(index/3)*50}%"></span>`;
 const illustration = index => `<span class="art row-${Math.floor(index/5)} col-${index%5}" aria-hidden="true" style="background-position:${index%5*25}% ${Math.floor(index/5)*25}%"></span>`;
 const replacements = {0:2, 6:18, 7:21, 8:24};
@@ -44,14 +46,14 @@ const object = index => index in replacements
   : legacyArt(index);
 const contact = `<a class="btn" href="mailto:${email}">Let’s talk ${out}</a>`;
 const tags = list => `<div class="tags">${list.map(t=>`<span>${t}</span>`).join('')}</div>`;
-const card = p => `<a class="card" style="--tint:${p.tint}" href="${p.path}" data-search="${esc([p.title,p.field,...p.tags,...p.technologies,p.summary].join(' ').toLowerCase())}" data-tags="${p.tags.join('|')}">
+const card = p => `<a class="card" style="--tint:${p.tint}" href="${p.path}" data-search="${esc([p.title,p.field,...p.tags,...p.technologies,p.technologies.includes('NestJS')?'Node.js':'',p.summary].join(' ').toLowerCase())}" data-tags="${p.tags.join('|')}">
   <div class="cover"><div><span class="label">${p.field}</span><h3>${p.title}</h3></div>${object(p.index)}</div>
   <p>${p.summary}</p><div class="card-foot">${tags(p.stack)}${out}</div>
 </a>`;
 const gallery = list => `<div class="gallery">${list.map(card).join('')}</div>`;
 
 mkdirSync('dist/assets',{recursive:true});
-for (const asset of ['developer-blue.webp','objects.webp','workflow.webp','geist-latin-wght-normal.woff2','Geist-LICENSE.txt','Lucide-LICENSE.txt','pk.svg','style.css','site.js']) {
+for (const asset of ['developer-blue.webp','objects.webp','workflow.webp','learning.webp','showcase.css','geist-latin-wght-normal.woff2','Geist-LICENSE.txt','Lucide-LICENSE.txt','pk.svg','pk-32.png','pk-180.png','pk-512.png','postage.svg','hills.svg','style.css','site.js']) {
   copyFileSync('assets/'+asset,'dist/assets/'+asset);
 }
 function page(path, title, description, body, entity = person, type = 'WebPage') {
@@ -65,21 +67,37 @@ function page(path, title, description, body, entity = person, type = 'WebPage')
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${url}"><link rel="icon" href="/assets/pk.svg">
+<link rel="canonical" href="${url}"><link rel="apple-touch-icon" sizes="180x180" href="/assets/pk-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/pk-32.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/pk.svg">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}/assets/developer-blue.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/assets/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css"><script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/style.css">${path==='/'?'<link rel="stylesheet" href="/assets/showcase.css">':''}<script src="/assets/site.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 </head><body class="${path==='/'?'landing':''}"><a href="#main" class="skip">Skip to content</a>
-<header><div class="wrap bar">${mark}<nav id="navigation">${links}</nav><div class="actions">${cv}${contact}</div>
+<header><div class="wrap bar">${mark}<nav id="navigation">${links}</nav><div class="actions">${cv}<a class="btn" href="#contact">Contact ${arrow}</a></div>
 <button id="menu" hidden aria-controls="navigation" aria-expanded="false">Menu</button></div></header>
-${review({name,years,badge,cv,contact,email})}${dock(email,path)}
+${review({name,years,badge,cv,contact,email})}${dock(path)}
 <main class="wrap" id="main">${body}</main>
-<footer class="wrap"><section class="talk">${object(8)}<div><h2>Let’s build <em>together.</em></h2>
-<a class="email" href="mailto:${email}">${email} ${out}</a> ${copy(email)}</div></section>
-<div class="bottom"><span>© ${date.getFullYear()} ${name}</span>${social}</div></footer>
+<footer id="contact" aria-labelledby="contact-title">
+  <div class="postcard">
+    <section class="note">
+      <h2 id="contact-title">Let&rsquo;s<br>talk<em>.</em></h2>
+      <p><strong>Hiring a full stack engineer?</strong><br>Tell me about your team and what you&rsquo;re building.</p>
+      <a href="/experience/">Explore my experience ${arrow}</a>
+    </section>
+    <div class="recipient">
+      <img class="postage" src="/assets/postage.svg" alt="" width="200" height="140" loading="lazy">
+      <address>
+        <span>${name}</span>
+        <a class="email" href="mailto:${email}">${email}</a>
+      </address>
+      <div class="post-actions">${copy(email)}<a rel="me" href="${profiles.LinkedIn}">LinkedIn ${out}</a>${cv}</div>
+    </div>
+  </div>
+  <div class="bottom"><span>&copy; ${date.getFullYear()} ${name}</span>${social}</div></footer>
 </body></html>`);
 }
 page('/', name+' | Full Stack Software Engineer', bio, `
@@ -89,9 +107,8 @@ page('/', name+' | Full Stack Software Engineer', bio, `
   <p>I build web apps and the systems behind them, from ride matching to AI trip planning.</p>
   <div class="cta"><a class="btn" href="/projects/">View projects ${arrow}</a><a class="btn light" data-review href="/experience/">${icon("brief")} Quick review</a>${copy(email)}</div>
 </div><img width="1376" height="1108" src="/assets/developer-blue.webp" alt="" fetchpriority="high"></section>
-<div class="facts"><span><b>${years}+ years</b> of experience</span><span><b>15+ projects</b> shipped</span><span>React · TypeScript · Node.js · PostgreSQL</span></div>
-<section><div class="heading"><h2>Selected projects<em>.</em></h2><a href="/projects/">All ${projects.length} projects ${arrow}</a></div><div class="gallery">${projects.slice(0,3).map(p=>preview(p,examples[p.id],object,arrow)).join('')}</div></section>
-<a class="teaser" href="/learn/"><b>Learn with me</b><span>SystemCraft &amp; Easy Explain Tech</span>${arrow}</a>`,person,'ProfilePage');
+${highlights(years,illustration,out)}
+${showcase({projects,examples,object,arrow,out,profiles,craft})}`,person,'ProfilePage');
 
 page('/projects/', 'Software projects | '+name, 'Explore eight software projects by Pavandeep Kumar, with visual walkthroughs, architecture and implementation details.', `
 <h1>Projects<em>.</em></h1>

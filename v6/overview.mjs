@@ -29,26 +29,13 @@ export function review({name,years,badge,cv,contact,email}){
   </dialog>`
 }
 
-export function dock(email, path){
+export function dock(path){
   return `<nav class="dock" aria-label="Shortcuts">
     <a href="/" ${path==='/'?'aria-current="page"':''}>${icon('home')}Home</a>
     <a href="/projects/" ${path.startsWith('/projects/')?'aria-current="page"':''}>${icon('projects')}Projects</a>
     <button data-review aria-haspopup="dialog">${icon('brief')}Review</button>
     <a href="/learn/" ${path==='/learn/'?'aria-current="page"':''}>${icon('learn')}Learn</a>
-    <a href="mailto:${email}">${icon('mail')}Email</a>
+    <a href="#contact">${icon('mail')}Contact</a>
   </nav>`
-}
-
-export function preview(p,example,object,arrow){
-  return `<article class="card preview" style="--tint:${p.tint}">
-    <a class="cover" href="${p.path}"><div><span class="label">${p.field}</span><h3>${p.title}</h3></div>${object(p.index)}</a>
-    <p>${p.summary}</p>
-    <div class="mini" hidden>
-      <span class="label">Interactive example</span>
-      <div role="status">${[1,2].map(i=>`<span data-alt="${example.after[i]}">${example.before[i]}</span>`).join(arrow)}</div>
-      <button data-action="${example.action}">${example.action}</button>
-    </div>
-    <a class="read" href="${p.path}">Case study ${arrow}</a>
-  </article>`
 }
 

@@ -20,6 +20,7 @@ if (filters) {
   const cards = [...document.querySelectorAll('.card')];
   const input = filters.querySelector('input');
   const buttons = filters.querySelectorAll('button');
+  input.value = new URLSearchParams(location.search).get('q') || '';
   function update() {
     const category = filters.querySelector('[aria-pressed=true]').textContent;
     const query = input.value.toLowerCase().trim();
@@ -34,7 +35,13 @@ if (filters) {
     buttons.forEach(el => el.setAttribute('aria-pressed', String(el === button)));
     update();
   };
-  input.oninput = update;
+  input.oninput = () => {
+    const url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q',input.value);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+    update();
+  };
   update();
 }
 
@@ -166,9 +173,9 @@ if (sky) {
   };
 }
 
-document.querySelectorAll('.mini').forEach(panel => {
-  panel.hidden = false;
+document.querySelectorAll('.demo').forEach(panel => {
   const button = panel.querySelector('button');
+  button.hidden = false;
   const values = [...panel.querySelectorAll('[data-alt]')];
   const before = values.map(el=>el.textContent);
   button.onclick = () => {

@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140">
+  <defs>
+    <mask id="edge">
+      <rect x="88" y="8" width="104" height="124" fill="white" stroke="black" stroke-width="6" stroke-dasharray=".1 7.9" stroke-linecap="round"/>
+    </mask>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#4290ee"/><stop offset="1" stop-color="#ceefff"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(5 140 70)">
+    <g mask="url(#edge)">
+      <rect width="200" height="140" fill="#fff"/>
+      <path fill="url(#sky)" d="M96 16h88v106H96z"/>
+      <circle cx="152" cy="56" r="20" fill="#ffdb78"/>
+      <path fill="#4269b9" d="M96 80V62h7V48h8v17h4V55h6v9h5V52h7v12h15v-6h6v-8h6v10h13V46h7v15h4v22z"/>
+      <path fill="#173c82" d="M96 72h88v52H96z"/>
+      <path fill="#54c1da" d="M96 77h88v26H96z"/>
+      <path d="M96 73l26-18 32 18 13-14 17 14M96 73l45-12 43 12M96 74h88" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M106 83h13m26 0h24m-9 8h20m-61 1h23m-10 6h19" stroke="#cbf2ff" stroke-width="2"/>
+      <text x="140" y="117" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="white" letter-spacing=".8" font-weight="bold">AHMEDABAD</text>
+    </g>
+  </g>
+  <g stroke="#21395a" opacity=".76" stroke-width="1.6" fill="none" transform="rotate(-9 48 60)">
+    <circle cx="48" cy="60" r="35"/><circle cx="48" cy="60" r="30"/>
+    <path d="M33 57l32-9-13 23-6-11 19-12m-19 12-1 8 5-4" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M80 47c20-16 32 15 55-1s29 9 41-1M82 56c20-16 32 15 55-1s29 9 41-1M83 65c20-16 32 15 55-1s29 9 41-1"/>
+  </g>
+</svg>
