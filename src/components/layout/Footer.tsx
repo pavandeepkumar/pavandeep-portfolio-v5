@@ -16,6 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
         </p>
 
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer">
+          <a href="#learn" className="hover:text-ink">Learn with me</a>
           <a href={profileData.contacts.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
             GitHub
           </a>

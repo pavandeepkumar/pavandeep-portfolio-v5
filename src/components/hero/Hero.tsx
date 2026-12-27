@@ -159,7 +159,7 @@ const Mark: React.FC<{ n: number; delay: number }> = ({ n, delay }) => {
 const CountUp: React.FC<{ value: string }> = ({ value }) => {
   const target = parseFloat(value);
   const suffix = value.replace(/^[\d.]+/, '');
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(target);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShown(target);
@@ -336,6 +336,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
               <button type="button" onClick={onOpenResume} className="link">
                 Resume (PDF) ↗<span className="sr-only"> opens in a new tab</span>
               </button>
+              <a href="#learn" className="link">Learn with me</a>
               <a href={`mailto:${profileData.contacts.email}`} className="link hidden sm:inline">
                 Email me
               </a>

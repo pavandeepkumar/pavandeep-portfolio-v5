@@ -43,7 +43,7 @@ function useSeen<T extends Element>(threshold = 0.35) {
 
 /** Counts from 0 to `to` once `run` turns true. */
 const Count: React.FC<{ to: number; run: boolean; ms?: number }> = ({ to, run, ms = 1400 }) => {
-  const [n, setN] = useState(reducedMotion() ? to : 0);
+  const [n, setN] = useState(to);
   useEffect(() => {
     if (!run || reducedMotion()) {
       if (run) setN(to);

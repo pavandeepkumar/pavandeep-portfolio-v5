@@ -1,0 +1,498 @@
+[
+  {
+    "id": "mitgo",
+    "title": "MitGo",
+    "year": "2024–2025",
+    "technologies": [
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "gRPC",
+      "Docker",
+      "Docker Compose",
+      "Nginx",
+      "Redis",
+      "FCM"
+    ],
+    "architecture": {
+      "description": "Decoupled poly-service architecture coordinated through a high-throughput API Gateway with internal gRPC channels for typed inter-service calls, and Redis for distributed location pub/sub.",
+      "flow": [
+        "Client Ride Request",
+        "API Gateway (Nginx Reverse Proxy)",
+        "Ride Service (Dispatches State Machine)",
+        "Driver Service via internal gRPC",
+        "Driver Location & Availability Match",
+        "Aggregated Response to Client & FCM Push"
+      ],
+      "components": [
+        {
+          "name": "API Gateway",
+          "role": "Routing, auth validation, TLS termination, rate-limiting",
+          "tech": "Nginx / NestJS Gateway"
+        },
+        {
+          "name": "Identity Service",
+          "role": "Authentication, token lifecycle, RBAC enforcement",
+          "tech": "NestJS / JWT"
+        },
+        {
+          "name": "Ride Service",
+          "role": "Ride state machine, fare calculation, dispatch logic",
+          "tech": "NestJS"
+        },
+        {
+          "name": "Location Service",
+          "role": "Geospatial queries, driver distance matrices",
+          "tech": "Redis Geo / NestJS"
+        },
+        {
+          "name": "Booking Service",
+          "role": "Trip reservations, scheduling, booking lifecycle",
+          "tech": "NestJS"
+        },
+        {
+          "name": "Payment Service",
+          "role": "Payment processing, ledger records, refunds",
+          "tech": "NestJS"
+        },
+        {
+          "name": "Chat & Notification",
+          "role": "Driver-passenger communication & push alerts",
+          "tech": "Socket.IO / FCM"
+        },
+        {
+          "name": "State Storage",
+          "role": "Persistent relational stores & transient caches",
+          "tech": "PostgreSQL / Redis"
+        }
+      ]
+    },
+    "solution": "Implemented idempotent state validation combined with Redis distributed locks and lightweight gRPC timeouts with circuit-breaker fallbacks, guaranteeing consistent ride reservations and clean rollbacks if driver confirmation times out.",
+    "whatIBuilt": [
+      "Engineered the modular backend service boundary decomposition and Protobuf contract definitions for service-to-service gRPC communication.",
+      "Constructed the core ride matching and state machine that coordinates between ride requests, driver availability queries, and trip lifecycle events.",
+      "Containerized all backend microservices using Docker and multi-stage Dockerfiles with optimized compose setups for local and staging environments.",
+      "Implemented real-time driver dispatch alerts and push notification flows leveraging Firebase Cloud Messaging (FCM) and Redis pub/sub."
+    ],
+    "tags": [
+      "Microservices",
+      "Backend",
+      "Distributed Systems"
+    ]
+  },
+  {
+    "id": "liftclub",
+    "title": "LiftClub",
+    "year": "2024",
+    "technologies": [
+      "React",
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "TypeScript",
+      "Tailwind CSS",
+      "Docker"
+    ],
+    "architecture": {
+      "description": "Role-Based Access Control (RBAC) hierarchy linking four distinct user archetypes (Passenger, Parent, Learner, Driver) into an orchestrated recurring booking pipeline.",
+      "flow": [
+        "Parent Profile Setup",
+        "Learner Linkage & Safety Parameters",
+        "Recurring Schedule Generation",
+        "Driver Assignment & Route Match",
+        "Trip Lifecycle (Pick-up → Tracking → Safe Drop-off)",
+        "Completion Receipt & Guardian Notification"
+      ],
+      "components": [
+        {
+          "name": "Role Engine",
+          "role": "Fine-grained RBAC for 4 distinct actor profiles",
+          "tech": "NestJS Guards"
+        },
+        {
+          "name": "Scheduler Engine",
+          "role": "Weekly recurring trip instantiation & route optimization",
+          "tech": "Node.js Cron / TypeORM"
+        },
+        {
+          "name": "Compliance Registry",
+          "role": "Driver license, vehicle roadworthiness, insurance tracking",
+          "tech": "PostgreSQL"
+        },
+        {
+          "name": "Guardian Dashboard",
+          "role": "Real-time learner trip monitor and booking controls",
+          "tech": "React / TypeScript"
+        }
+      ]
+    },
+    "solution": "Modeled recurring rides as master route templates that spawn isolated trip instances with override vectors, allowing per-day adjustments without modifying the parent recurring contract.",
+    "whatIBuilt": [
+      "Developed the end-to-end multi-role permission architecture separating guardian account controls from learner student access privileges.",
+      "Built recurring booking algorithms that generate scheduled batch itineraries while validating driver capacity and insurance status.",
+      "Designed database schemas with TypeORM covering vehicle inspection statuses, guardian authorizations, and trip milestone auditing.",
+      "Constructed responsive React interfaces for both guardians managing multiple children and drivers managing scheduled route stops."
+    ],
+    "tags": [
+      "Full Stack",
+      "Backend",
+      "Mobility"
+    ]
+  },
+  {
+    "id": "aunest",
+    "title": "Aunest",
+    "year": "2024–2025",
+    "technologies": [
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "Razorpay",
+      "REST APIs",
+      "Webhooks",
+      "Redis"
+    ],
+    "architecture": {
+      "description": "Event-driven, resilient payment and asset processing pipeline with cryptographic webhook verification, idempotent ledger updates, and transactional outbox patterns.",
+      "flow": [
+        "User Investment Order",
+        "NestJS Core Ledger Initiation",
+        "Payment Gateway Checkout (Razorpay)",
+        "Asynchronous Webhook Reception",
+        "Signature Verification & Idempotency Key Lock",
+        "Transaction Processing & Asset Provider Call",
+        "PostgreSQL ACID Ledger Commit"
+      ],
+      "components": [
+        {
+          "name": "Investment Core",
+          "role": "Digital Gold, Mutual Fund & ETF purchase logic",
+          "tech": "NestJS"
+        },
+        {
+          "name": "Webhook Gateway",
+          "role": "Cryptographic signature checking, deduplication",
+          "tech": "Express / Crypto"
+        },
+        {
+          "name": "Asset Provider Bridge",
+          "role": "External brokerage & gold custodian APIs",
+          "tech": "HTTP Client / Axios"
+        },
+        {
+          "name": "Audited Ledger",
+          "role": "Double-entry transaction records with immutable logs",
+          "tech": "PostgreSQL / TypeORM"
+        }
+      ]
+    },
+    "solution": "Designed an idempotent state machine where incoming webhook events must acquire a distributed Redis lock keyed by gateway transaction ID, verify current state in a PostgreSQL database transaction, and update atomically.",
+    "whatIBuilt": [
+      "Engineered the core NestJS backend integrating with Razorpay payment workflows and third-party investment partner APIs.",
+      "Implemented robust webhook ingestion with HMAC-SHA256 signature verification and distributed idempotency locking via Redis.",
+      "Designed database schemas with strict foreign key constraints and transactional integrity for Digital Gold, Mutual Funds, and ETF holdings.",
+      "Architected comprehensive error-logging and automated reconciliation jobs to catch delayed payment status transitions."
+    ],
+    "tags": [
+      "FinTech",
+      "Backend",
+      "Integrations"
+    ]
+  },
+  {
+    "id": "netparts",
+    "title": "Netparts",
+    "year": "2023–2024",
+    "technologies": [
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "React",
+      "Next.js",
+      "WebSockets",
+      "REST APIs",
+      "Tailwind CSS"
+    ],
+    "architecture": {
+      "description": "Optimized catalog indexing architecture with WebSocket bidirectional channels for instant customer-mechanic technical chat and real-time inventory reservations.",
+      "flow": [
+        "Vehicle Make / Model Filter",
+        "Indexed Catalog Query",
+        "Compatibility Verification Engine",
+        "Live Fitment Consultation (WebSockets)",
+        "Inventory Reservation & Cart Lock",
+        "Checkout & Fulfillment Dispatch"
+      ],
+      "components": [
+        {
+          "name": "Catalog Engine",
+          "role": "Parametric vehicle fitment queries & hierarchical categories",
+          "tech": "PostgreSQL Indexes"
+        },
+        {
+          "name": "Inventory Controller",
+          "role": "Real-time stock deduction and reserved cart expirations",
+          "tech": "NestJS / TypeORM"
+        },
+        {
+          "name": "Real-Time Chat",
+          "role": "Buyer-to-merchant technical fitment verification",
+          "tech": "WebSockets / Socket.IO"
+        },
+        {
+          "name": "Storefront UI",
+          "role": "Fast faceted search interface with zero layout shift",
+          "tech": "React / Next.js"
+        }
+      ]
+    },
+    "solution": "Normalized parts attributes while creating indexed denormalized compatibility lookup tables, cutting query execution times dramatically even under complex filter combinations.",
+    "whatIBuilt": [
+      "Structured the relational catalog schema supporting complex vehicle compatibility mappings with composite B-tree indexes.",
+      "Implemented real-time bidirectional WebSocket chat allowing automotive specialists to assist buyers with parts verification directly in the cart.",
+      "Constructed order management and stock decrementing logic with optimistic locking to prevent overselling on scarce legacy parts.",
+      "Developed administrative catalog management tools with batch CSV/Excel catalog ingestion routines."
+    ],
+    "tags": [
+      "Full Stack",
+      "E-Commerce",
+      "WebSockets"
+    ]
+  },
+  {
+    "id": "travel-buddy",
+    "title": "Travel Buddy",
+    "year": "2024–2025",
+    "technologies": [
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "React",
+      "Next.js",
+      "AI APIs",
+      "Tailwind CSS",
+      "TypeScript"
+    ],
+    "architecture": {
+      "description": "Generative AI assistant orchestration layer connected to real-time property inventory and booking APIs through structured function calling and prompt pipelines.",
+      "flow": [
+        "User Natural Language Inquiry",
+        "AI Assistant Prompt / Context Synthesis",
+        "Function Calling (Fetch Available Properties)",
+        "Relational Inventory Filter (PostgreSQL)",
+        "Synthesized Personalized Itinerary",
+        "Direct Booking Confirmation"
+      ],
+      "components": [
+        {
+          "name": "AI Reasoning Layer",
+          "role": "Conversational trip intent parsing & preference extraction",
+          "tech": "AI APIs / Prompt Pipelines"
+        },
+        {
+          "name": "Function Dispatcher",
+          "role": "Translating LLM tool calls into typed database queries",
+          "tech": "NestJS Services"
+        },
+        {
+          "name": "Property Core",
+          "role": "Host onboarding, room availability, and calendar rules",
+          "tech": "PostgreSQL / TypeORM"
+        },
+        {
+          "name": "Client Portal",
+          "role": "Interactive timeline itinerary and instant booking flow",
+          "tech": "React / Next.js"
+        }
+      ]
+    },
+    "solution": "Constrained the AI agent strictly to reasoning and intent extraction, mandating that all pricing, availability, and bookings are executed through deterministic, schema-validated NestJS backend APIs.",
+    "whatIBuilt": [
+      "Designed the backend architecture connecting AI model inference with relational property schemas and booking workflows.",
+      "Created structured tool-calling handlers enabling the AI agent to search real-time room availability, attractions, and activity slots.",
+      "Built the partner portal enabling property managers to onboard listings, configure seasonal pricing, and view reservations.",
+      "Engineered an interactive trip-planning frontend with streaming chat responses and visual itinerary card previews."
+    ],
+    "tags": [
+      "AI",
+      "Full Stack",
+      "LLM Workflows"
+    ]
+  },
+  {
+    "id": "reelflix",
+    "title": "Reelflix",
+    "year": "2024",
+    "technologies": [
+      "React",
+      "Next.js",
+      "NestJS",
+      "PostgreSQL",
+      "Redis",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "architecture": {
+      "description": "Virtual coin wallet ledger architecture paired with multi-layer Redis caching for high-read episode metadata and subscription state caching.",
+      "flow": [
+        "User Wallet Top-up (Razorpay / Gateway)",
+        "Virtual Coin Allocation in Ledger",
+        "Episode Unlock Request",
+        "Redis Cached Balance Check",
+        "Atomic Coin Deduction & Access Grant",
+        "Video Stream Delivery"
+      ],
+      "components": [
+        {
+          "name": "Coin Economy",
+          "role": "In-app virtual currency ledger and micro-purchases",
+          "tech": "PostgreSQL / Redis"
+        },
+        {
+          "name": "Subscription Module",
+          "role": "Tiered creator memberships and recurring access",
+          "tech": "NestJS"
+        },
+        {
+          "name": "Content Hierarchy",
+          "role": "Series, seasons, episodes, and access rule matrices",
+          "tech": "TypeORM"
+        },
+        {
+          "name": "Cache Layer",
+          "role": "High-frequency read acceleration for episode metadata",
+          "tech": "Redis"
+        }
+      ]
+    },
+    "solution": "Enforced atomic PostgreSQL balance decrements using row-level locking (`SELECT ... FOR UPDATE`) backed by Redis short-lived request deduplication keys.",
+    "whatIBuilt": [
+      "Architected the in-app coin wallet system supporting atomic episode unlocks with full audit history.",
+      "Implemented hierarchical content models structuring series, episodes, teaser previews, and paywalls.",
+      "Integrated Redis caching for trending series feeds and active user subscription status, reducing database query pressure.",
+      "Constructed the admin content ingestion studio for video uploads, thumbnail management, and pricing control."
+    ],
+    "tags": [
+      "SaaS",
+      "Full Stack",
+      "Backend"
+    ]
+  },
+  {
+    "id": "dtep",
+    "title": "DTEP",
+    "year": "2023–2024",
+    "technologies": [
+      "React",
+      "NestJS",
+      "PostgreSQL",
+      "TypeORM",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "architecture": {
+      "description": "Enterprise operations platform with strict role segmentation (stevedores, yard planners, crane operators, gate inspectors) managing container state transitions.",
+      "flow": [
+        "Vessel Inbound Manifest Ingestion",
+        "Container Allocation to Yard Block / Row / Tier",
+        "Crane Task Queue Dispatch",
+        "Gate Entry Verification & Inspection",
+        "Container Stacking & Relocation Auditing",
+        "Outbound Truck Release"
+      ],
+      "components": [
+        {
+          "name": "Yard Management",
+          "role": "3D spatial coordinate tracking for container stacks",
+          "tech": "PostgreSQL / Spatial logic"
+        },
+        {
+          "name": "Crane Dispatch",
+          "role": "Equipment task assignment and operator handoffs",
+          "tech": "NestJS Services"
+        },
+        {
+          "name": "RBAC Engine",
+          "role": "Shift-based role enforcement and audit trails",
+          "tech": "NestJS Guards"
+        },
+        {
+          "name": "Terminal Dashboard",
+          "role": "Real-time container movement visibility for port planners",
+          "tech": "React / TypeScript"
+        }
+      ]
+    },
+    "solution": "Implemented an append-only event logging table alongside the current state table, guaranteeing that every container relocation records the operating personnel, timestamp, and previous coordinates.",
+    "whatIBuilt": [
+      "Built backend modules managing container movements, yard slot assignments, and equipment maintenance schedules.",
+      "Constructed enterprise RBAC security restricting sensitive container release authorizations to verified terminal managers.",
+      "Designed PostgreSQL schema architecture tracking container inspection flags, hazardous cargo classifications, and customs clearances.",
+      "Delivered an operational desktop dashboard providing yard dispatchers with instant visibility into terminal throughput."
+    ],
+    "tags": [
+      "Enterprise",
+      "Backend",
+      "Logistics"
+    ]
+  },
+  {
+    "id": "naibeau",
+    "title": "Naibeau",
+    "year": "2023–2024",
+    "technologies": [
+      "NestJS",
+      "React",
+      "Vite",
+      "React Native",
+      "PostgreSQL",
+      "TypeORM",
+      "Tailwind CSS"
+    ],
+    "architecture": {
+      "description": "Unified backend API serving both customer-facing mobile clients and high-density administrative web panels with synchronized calendar slot locks.",
+      "flow": [
+        "Customer Service Selection",
+        "Stylist Availability Slot Lookup",
+        "Temporary Slot Lock (5 min grace)",
+        "Booking & Advance Payment",
+        "Stylist Schedule Update & Notification",
+        "Service Completion & Commission Calculation"
+      ],
+      "components": [
+        {
+          "name": "Customer Mobile App",
+          "role": "Discovery, stylist portfolio viewing, and appointment booking",
+          "tech": "React Native"
+        },
+        {
+          "name": "Partner Portal",
+          "role": "Stylist working hours, service pricing, and payout tracking",
+          "tech": "React / Vite"
+        },
+        {
+          "name": "Central Backend",
+          "role": "Dynamic slot availability engine and payment split rules",
+          "tech": "NestJS / PostgreSQL"
+        },
+        {
+          "name": "Admin Dashboard",
+          "role": "Platform-wide commission reporting and partner verification",
+          "tech": "React / Tailwind"
+        }
+      ]
+    },
+    "solution": "Designed an atomic booking reservation lock in PostgreSQL that holds the requested slot with an expiration timer during checkout, releasing it automatically if payment is abandoned.",
+    "whatIBuilt": [
+      "Developed the central NestJS REST API supporting customer booking, partner calendar management, and financial payouts.",
+      "Constructed the dynamic time-slot calculation engine accounting for individual stylist availability, service duration buffers, and holidays.",
+      "Built responsive web interfaces for salon owners to manage staff rotas, inventory products, and service menus.",
+      "Engineered partner earnings calculation logic with automated commission deductions and payout ledger records."
+    ],
+    "tags": [
+      "Full Stack",
+      "Mobile",
+      "Booking Engine"
+    ]
+  }
+]

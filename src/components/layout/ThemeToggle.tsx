@@ -23,7 +23,7 @@ const applyTheme = (theme: Theme) => {
 /** Light/dark switch. The initial theme is set in index.html before paint; this keeps it in sync. */
 export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
   const [theme, setTheme] = useState<Theme>(() =>
-    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
   );
 
   // Follow the system setting until the visitor picks a theme themselves.

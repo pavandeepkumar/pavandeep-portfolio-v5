@@ -46,7 +46,10 @@ export const profileData = {
   ],
   contacts: {
     email: 'pavandeepkumarmlk@gmail.com',
-    linkedin: 'https://linkedin.com/in/pavandeepkumar',
+    linkedin: 'https://in.linkedin.com/in/pavandeepkumar',
+    instagram: 'https://www.instagram.com/easy.explain.tech',
+    youtube: 'https://www.youtube.com/@easy-explain-tech',
+    systemcraft: 'https://systemcraft.pavandeep.in/',
     linkedinHandle: 'linkedin.com/in/pavandeepkumar',
     github: 'https://github.com/pavandeepkumar',
     githubHandle: 'github.com/pavandeepkumar',

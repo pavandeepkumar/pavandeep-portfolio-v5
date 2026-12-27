@@ -279,3 +279,28 @@
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
+
+.lab-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid #527270;
+  border-radius: 999px;
+  padding: 0.7rem 0.9rem;
+  font-size: 14px;
+  cursor: pointer;
+}
+.lab-button:hover, .lab-button[aria-pressed="true"] {
+  color: #ffcc98;
+  border-color: currentColor;
+  background: #ffcc9812;
+}
+@keyframes route-packets {
+  to { stroke-dashoffset: -72; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab-packets { animation: route-packets 2s linear 2; }
+}
+@media (scripting: none) {
+  .lab-button { display: none; }
+}
