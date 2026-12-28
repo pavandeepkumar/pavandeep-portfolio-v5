@@ -11,7 +11,7 @@ function blocks(layer) {
   })
 }
 
-export const riverfront = `<div class="river" aria-hidden="true">
+export const riverfront = `
 <svg class="city" viewBox="0 0 1600 228" preserveAspectRatio="none">
   <defs><pattern id="office" width="15" height="20" patternUnits="userSpaceOnUse"><path d="M4 6h13M4 16h13" stroke="var(--lit)" stroke-width="3" stroke-dasharray="3 2" opacity=".5"/></pattern></defs>
   <g fill="var(--far)" color="var(--far)">${blocks(0)}</g>
@@ -35,5 +35,5 @@ export const riverfront = `<div class="river" aria-hidden="true">
     ${repeat(20,i=>`<path d="M${i*32-110} 160v-${(1-Math.abs(i-9.5)/10)*58}"/>`)}
   </g>
 </svg>
-</div>`
+`
 

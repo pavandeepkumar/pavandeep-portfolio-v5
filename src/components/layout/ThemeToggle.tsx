@@ -20,15 +20,15 @@ const applyTheme = (theme: Theme) => {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
 };
 
-/** Light/dark switch. The initial theme is set in index.html before paint; this keeps it in sync. */
 export const ThemeToggle: React.FC<{ className?: string }> = ({ className = '' }) => {
-  const [theme, setTheme] = useState<Theme>(() =>
-    typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
-  );
+  const [theme, setTheme] = useState<Theme>('dark');
 
   // Follow the system setting until the visitor picks a theme themselves.
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const initial = readSaved() ?? (mq.matches ? 'light' : 'dark');
+    applyTheme(initial);
+    setTheme(initial);
     const onChange = (e: MediaQueryListEvent) => {
       if (readSaved()) return;
       const next: Theme = e.matches ? 'light' : 'dark';

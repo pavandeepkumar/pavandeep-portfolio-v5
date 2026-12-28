@@ -88,7 +88,8 @@ export const ArchitectureFlow: React.FC = () => {
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches), []);
   const playing = auto && inView && !paused && !reduced;
 
   useEffect(() => {
