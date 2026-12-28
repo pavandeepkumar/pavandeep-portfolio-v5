@@ -21,7 +21,7 @@
       "appointment-booking-system"
     ],
     "source": "https://www.postgresql.org/docs/current/transaction-iso.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Book one seat",
       "action": "Add a second passenger",
@@ -36,7 +36,8 @@
         "1 receipt"
       ],
       "note": "A conditional update accepts only the first writer. The second request sees zero available seats."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Faster PostgreSQL reads with denormalization and Redis",
@@ -60,7 +61,7 @@
       "postgresql-indexing-explain-analyze"
     ],
     "source": "https://www.postgresql.org/docs/current/using-explain.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Read a cold cache",
       "action": "Repeat the search",
@@ -75,7 +76,8 @@
         "0 data queries"
       ],
       "note": "The repeated page comes from Redis. The count excludes the revision lookup and assumes an unchanged catalogue."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Stripe authorization vs capture for a delayed order",
@@ -99,7 +101,7 @@
       "distributed-payment-failures"
     ],
     "source": "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Approve the order",
       "action": "Let the hold expire",
@@ -114,7 +116,8 @@
         "New consent"
       ],
       "note": "An expired authorization releases the hold. The seller must resolve payment again before fulfilling the order."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "NestJS microservices with gRPC and Redis",
@@ -139,7 +142,7 @@
       "ride-sharing-system-design"
     ],
     "source": "https://docs.nestjs.com/microservices/grpc",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Look up ride",
       "action": "Use a stale summary",
@@ -154,7 +157,8 @@
         "Old value"
       ],
       "note": "A stale lookup cannot grant capacity. The command checks durable state."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Real-time GPS tracking with Socket.IO",
@@ -178,7 +182,7 @@
       "stream-ai-responses-sse"
     ],
     "source": "https://socket.io/docs/v4/delivery-guarantees/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Receive position 42",
       "action": "Skip a position",
@@ -193,7 +197,8 @@
         "Get snapshot"
       ],
       "note": "A sequence gap triggers a fresh snapshot before the map moves."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Idempotent webhooks in NestJS",
@@ -218,7 +223,7 @@
       "distributed-payment-failures"
     ],
     "source": "https://docs.stripe.com/webhooks",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Credit once",
       "action": "Repeat delivery",
@@ -233,7 +238,8 @@
         "1 credit"
       ],
       "note": "One accepted payment identity creates one credit even after redelivery."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Role-based access control in NestJS",
@@ -257,7 +263,7 @@
       "order-state-machine"
     ],
     "source": "https://docs.nestjs.com/security/authorization",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Approve order",
       "action": "Switch terminal",
@@ -272,7 +278,8 @@
         "Denied"
       ],
       "note": "The role matches in both cases. Changing the resource scope prevents the update."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Building an AI agent with Google ADK tools",
@@ -296,7 +303,7 @@
       "postgresql-geolocation-search"
     ],
     "source": "https://google.github.io/adk-docs/tools-custom/function-tools/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Find a room",
       "action": "Remove inventory",
@@ -311,7 +318,8 @@
         "No price"
       ],
       "note": "A missing quote leaves the room card without a price."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Stream large JSON files in Node.js",
@@ -335,7 +343,7 @@
       "postgresql-indexing-explain-analyze"
     ],
     "source": "https://nodejs.org/api/stream.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Import 250 rows",
       "action": "Add one record",
@@ -350,7 +358,8 @@
         "2 batches"
       ],
       "note": "The final partial batch contains a single record and must be flushed."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Reliable order state machines in PostgreSQL",
@@ -374,7 +383,7 @@
       "transactional-outbox-notifications"
     ],
     "source": "https://www.postgresql.org/docs/current/sql-update.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Dispatch order",
       "action": "Cancel concurrently",
@@ -389,7 +398,8 @@
         "Conflict"
       ],
       "note": "Only a legal transition from the expected state can append history."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Multi-tenant SaaS with PostgreSQL row security",
@@ -413,7 +423,7 @@
       "appointment-booking-system"
     ],
     "source": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Read schedule",
       "action": "Change account",
@@ -428,7 +438,8 @@
         "Hidden"
       ],
       "note": "The same query for a salon A record returns no rows in scope B."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Stripe Connect destination charges for marketplaces",
@@ -452,7 +463,7 @@
       "distributed-payment-failures"
     ],
     "source": "https://docs.stripe.com/connect/destination-charges",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Collect payment",
       "action": "Reverse transfer",
@@ -467,7 +478,8 @@
         "Share $0"
       ],
       "note": "The full refund here includes transfer reversal and fee refund. Processing fees are excluded."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Redis cache invalidation and stale refills",
@@ -491,7 +503,7 @@
       "concurrent-postgresql-updates"
     ],
     "source": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Fill version 7",
       "action": "Publish a new price",
@@ -506,7 +518,8 @@
         "Key v7"
       ],
       "note": "The slow reader fills the old key. New readers ask for version 8."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "BullMQ background jobs in NestJS",
@@ -531,7 +544,7 @@
       "transactional-outbox-notifications"
     ],
     "source": "https://docs.bullmq.io/patterns/idempotent-jobs",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Send one job",
       "action": "Crash after send",
@@ -546,7 +559,8 @@
         "Same key"
       ],
       "note": "The worker retries the same delivery identity after the first response is lost."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "gRPC vs REST for microservices",
@@ -570,7 +584,7 @@
       "nginx-grpc-api-gateway"
     ],
     "source": "https://grpc.io/docs/guides/deadlines/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Return summary",
       "action": "Delay the service",
@@ -585,7 +599,8 @@
         "Deadline"
       ],
       "note": "A bounded RPC leaves the edge enough time to report a timeout."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Concurrent database updates without lost writes",
@@ -609,7 +624,7 @@
       "optimistic-vs-pessimistic-locking"
     ],
     "source": "https://www.postgresql.org/docs/current/sql-insert.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Add two units",
       "action": "Reduce spare capacity",
@@ -624,7 +639,8 @@
         "Rejected"
       ],
       "note": "The second planner sees the first update and cannot exceed six units."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "TypeORM transactions across repositories",
@@ -648,7 +664,7 @@
       "optimistic-vs-pessimistic-locking"
     ],
     "source": "https://typeorm.io/docs/advanced-topics/transactions/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Store a receipt",
       "action": "Fail the second insert",
@@ -663,7 +679,8 @@
         "Rollback both"
       ],
       "note": "The exception crosses the callback boundary. Neither write survives."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Optimistic vs pessimistic locking in PostgreSQL",
@@ -687,7 +704,7 @@
       "concurrent-postgresql-updates"
     ],
     "source": "https://www.postgresql.org/docs/current/explicit-locking.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Save a revision",
       "action": "Edit in another tab",
@@ -702,7 +719,8 @@
         "Conflict"
       ],
       "note": "The editor must reconcile with the newer revision before saving."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Designing a ride-sharing dispatch system",
@@ -727,7 +745,7 @@
       "prevent-double-booking-postgresql"
     ],
     "source": "https://redis.io/docs/latest/commands/geosearch/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Offer a ride",
       "action": "Add another rider",
@@ -742,7 +760,8 @@
         "1 driver"
       ],
       "note": "Only one active assignment can commit for the driver."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Payment failures in distributed systems",
@@ -766,7 +785,7 @@
       "idempotent-nestjs-webhooks"
     ],
     "source": "https://docs.stripe.com/api/idempotent_requests",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Collect payment",
       "action": "Lose the response",
@@ -781,7 +800,8 @@
         "Check status"
       ],
       "note": "A missing response triggers reconciliation with the same provider reference."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Verify Razorpay webhooks in NestJS",
@@ -806,7 +826,7 @@
       "distributed-payment-failures"
     ],
     "source": "https://razorpay.com/docs/webhooks/validate-test/",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Verify delivery",
       "action": "Modify signed bytes",
@@ -821,7 +841,8 @@
         "Stop"
       ],
       "note": "The signature depends on the original bytes. Reject the changed delivery before processing."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Persistent multi-step React forms",
@@ -845,7 +866,7 @@
       "multi-tenant-saas-postgresql"
     ],
     "source": "https://zustand.docs.pmnd.rs/reference/middlewares/persist.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Resume draft",
       "action": "Edit in a second tab",
@@ -860,7 +881,8 @@
         "Resolve edits"
       ],
       "note": "The stored revision is behind the server. Protect both edits until the user resolves the difference."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Stream AI responses with server-sent events",
@@ -885,7 +907,7 @@
       "socket-io-gps-tracking"
     ],
     "source": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Finish the stream",
       "action": "Disconnect after card",
@@ -900,7 +922,8 @@
         "One card"
       ],
       "note": "Resume after event 18 and deduplicate any repeated events."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Geolocation search with PostgreSQL and PostGIS",
@@ -924,7 +947,7 @@
       "ride-sharing-system-design"
     ],
     "source": "https://postgis.net/docs/ST_DWithin.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Search nearby",
       "action": "Narrow the radius",
@@ -939,7 +962,8 @@
         "Excluded"
       ],
       "note": "Only candidates inside the radius proceed to distance ordering."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Deploy NestJS services with Docker and Amazon ECS",
@@ -964,7 +988,7 @@
       "nestjs-grpc-redis"
     ],
     "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Deploy a version",
       "action": "Fail readiness",
@@ -979,7 +1003,8 @@
         "Keep A"
       ],
       "note": "The example assumes an existing healthy deployment and rollback enabled."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "NGINX as a gRPC API gateway",
@@ -1003,7 +1028,7 @@
       "grpc-vs-rest-microservices"
     ],
     "source": "https://nginx.org/en/docs/http/ngx_http_grpc_module.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Route an RPC",
       "action": "Delay the upstream",
@@ -1018,7 +1043,8 @@
         "No response"
       ],
       "note": "The gateway stops waiting after a silent interval. The caller still needs its own deadline."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Appointment booking with PostgreSQL ranges",
@@ -1042,7 +1068,7 @@
       "multi-tenant-saas-postgresql"
     ],
     "source": "https://www.postgresql.org/docs/current/rangetypes.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Book at 11",
       "action": "Start at 10.45",
@@ -1057,7 +1083,8 @@
         "Overlap"
       ],
       "note": "A shared endpoint is valid. An interval that starts before the other one ends is rejected."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Zustand vs TanStack Query for shared state",
@@ -1081,7 +1108,7 @@
       "redis-cache-invalidation"
     ],
     "source": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Select three items",
       "action": "Assign one elsewhere",
@@ -1096,7 +1123,8 @@
         "Review 1"
       ],
       "note": "Keep the three local selections and surface the missing availability."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "PostgreSQL indexing with EXPLAIN ANALYZE",
@@ -1120,7 +1148,7 @@
       "postgresql-geolocation-search"
     ],
     "source": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Filter a supplier",
       "action": "Add ordered index",
@@ -1135,7 +1163,8 @@
         "First 20"
       ],
       "note": "This illustrative plan avoids a separate sort. Check the real planner before keeping an index."
-    }
+    },
+    "date": "2026-12-28"
   },
   {
     "title": "Reliable notifications with a transactional outbox",
@@ -1159,7 +1188,7 @@
       "order-state-machine"
     ],
     "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
-    "status": "draft",
+    "status": "published",
     "demo": {
       "reset": "Notify once",
       "action": "Stop the relay",
@@ -1174,6 +1203,7 @@
         "Retry"
       ],
       "note": "A committed event survives the crash. A retry must still use its original delivery identity."
-    }
+    },
+    "date": "2026-12-28"
   }
 ]

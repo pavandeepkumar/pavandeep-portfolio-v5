@@ -6,7 +6,7 @@
 - [x] Write three extended guides
 - [x] Complete batches 4–10, 11–20 and 21–30
 - [x] Check local blog routes, metadata, diagrams and selected browser interactions
-- [ ] Obtain author approval and publication dates for each draft
+- [x] Author approved all 30 guides for publication on 2026-12-28 UTC
 - [ ] Check live indexing and field performance after a separately authorized deployment
 
 ## Local verification
