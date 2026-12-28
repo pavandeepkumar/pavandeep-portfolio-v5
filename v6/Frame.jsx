@@ -8,6 +8,7 @@ export function seo(path, title, description) {
     title,
     description,
     alternates: { canonical: origin + path },
+    twitter: {card:'summary_large_image',title,description,images:[origin+'/assets/developer-blue.webp']},
     openGraph: {
       title,
       description,
@@ -23,13 +24,15 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
   const schema = {
     '@context': 'https://schema.org',
     '@type': type,
+    '@id': alternates.canonical+'#page',
     name: title,
     description,
     url: alternates.canonical,
     mainEntity: entity,
-    isPartOf: { '@type': 'WebSite', name, url: origin + '/' },
+    isPartOf: { '@type': 'WebSite', '@id':origin+'/#website', name, url: origin + '/' },
     author: person,
   }
+  const contactPage = type === "ContactPage"
   const path = new URL(alternates.canonical).pathname
   return (
     <div className={path === '/' ? 'landing' : undefined}>
@@ -76,8 +79,8 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
       <main className="wrap" id="main">
         {children}
       </main>
-      <footer id="contact" aria-labelledby="contact-title">
-        <div className="postcard">
+      <footer id={contactPage ? undefined : "contact"} aria-labelledby={contactPage ? undefined : "contact-title"}>
+        {!contactPage && <div className="postcard">
           <section className="note">
             <h2 id="contact-title">
               Let’s
@@ -114,8 +117,12 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
               {cv}
             </div>
           </div>
-        </div>
+        </div>}
         <div className="bottom">
+          <Link href="/about/">About</Link>
+          <Link href="/contact/">Contact</Link>
+          <Link href="/privacy/">Privacy</Link>
+          <Link href="/terms/">Terms</Link>
           <span>
             © {date.getFullYear()} {name}
           </span>

@@ -555,3 +555,14 @@ dialog .more{font-size:15px;color:var(--accent)}
 @media(min-width:861px) and (max-width:995px){.bar .actions>a:first-child{display:none}.bar nav{gap:14px}.bar .btn{padding:9px 13px}}
 
 .project-reading{margin:44px 0;display:grid;gap:16px}.project-reading a{color:var(--accent)}
+
+.utility-crumbs{font-size:14px;margin:30px 0;color:#53627d}
+.identity-page{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:5%;margin:45px 0}
+.identity-page img{width:100%;height:auto}
+.identity-page h1,.policy-page h1{font-size:clamp(42px,5vw,64px);margin:15px 0}
+.identity-page p,.policy-page p{font-size:18px;line-height:1.7;margin:18px 0}
+.policy-page{max-width:780px;margin:55px auto}
+.policy-page h2{font-size:32px;margin-top:32px}
+.policy-page p a{color:var(--accent)}
+@media(min-width:861px) and (max-width:1120px){.bar nav{gap:12px}.bar .actions>a:first-child{display:none}}
+@media(max-width:740px){.identity-page{display:flex;flex-direction:column}.identity-page img{max-width:320px;margin-top:30px}.bottom{border-radius:22px}}

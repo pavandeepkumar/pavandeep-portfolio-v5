@@ -1,0 +1,62 @@
+.utility main{--surface:white;--shade:#f1f5ff;--edge:#dbe3f2;--primary:#184fd7;--muted:#52617c;padding-bottom:40px}
+.utility-crumbs{font-size:14px;margin:30px 0;color:#53627d}
+.utility-crumbs>span{margin-right:6px}
+.utility-crumbs>span>span,.utility-crumbs a{margin-left:5px}
+.utility main h1{margin:0;font-size:clamp(35px,4.4vw,60px)}
+.utility-title,.utility-filters,.panel-head,.panel-head div,.bench-top,.bench-top span,.operations{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.utility-sub{font-size:18px;margin:13px 0 26px;max-width:750px}
+.utility-sub a,.explain-tools a{color:var(--accent)}
+.utility-filters a,.bench button,.operations select{border-radius:12px;background:var(--surface);border:1px solid var(--edge);padding:10px 16px;font-size:15px;color:inherit;min-height:43px}
+.utility-filters [aria-current],.bench .primary-action{color:white;background:#184fd7;border-color:transparent}
+.utility-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px;margin:26px 0 48px}
+.utility-grid a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:13px;padding:27px;border:1px solid var(--edge);border-radius:23px;background:white;box-shadow:0 5px 20px #11234805}
+.utility-grid a:hover{transform:translateY(-3px);border-color:#6393f3}
+.utility-grid strong,.utility-grid p{grid-column:1/-1}
+.utility-grid strong{font-size:24px;letter-spacing:-.04em}
+.utility-grid p{font-weight:400}
+.utility-icon{width:56px;height:56px;border-radius:17px;background:#e4edff;display:grid;place-items:center;color:#2158d3;flex:none}
+.utility-icon svg{width:29px;height:29px}
+.utility-grid a:nth-child(2n) .utility-icon{background:#e0f8ee;color:#07654b}
+.utility-grid a:nth-child(3n) .utility-icon{background:#efe9ff;color:#6444bd}
+.utility main h2{font-size:clamp(25px,2.5vw,32px);margin-bottom:20px}
+.bench{border-radius:22px;border:1px solid var(--edge);overflow:hidden;background:var(--surface);box-shadow:0 12px 38px #1836770a}
+.bench-top,.panel-head{justify-content:space-between}
+.bench-top{background:var(--shade);padding:10px 23px;font-size:14px;font-weight:600;color:var(--primary)}
+.bench button:not(.primary-action){border:none;background:none;font-size:14px;padding:6px;color:var(--primary)}
+.bench button:disabled{opacity:.55;cursor:default}
+.bench button:not(:disabled):hover{background:var(--shade)}
+.bench button.primary-action:hover{background:#123ba7}
+.panels,.explain-tools{display:grid;grid-template-columns:1fr 1fr}
+.panels>div{padding:14px 24px 24px;min-width:0}
+.panels>div+div{border-left:1px solid var(--edge)}
+.panel-head{font-weight:650;margin-bottom:10px}
+.panel-head div{gap:6px}
+.bench textarea,.bench input,.bench select{color:inherit;background:var(--surface);border:1px solid var(--edge);border-radius:13px}
+.bench textarea,.bench input{padding:16px;width:100%;font:16px/1.6 Consolas,monospace;display:block;margin-bottom:8px}
+.bench textarea{min-height:230px;resize:vertical}
+.bench textarea[readonly]{background:var(--shade)}
+.bench small,.bench p{color:var(--muted)}
+.bench p.notice{color:#975311}
+.operations{margin-top:14px}
+.explain-tools{gap:8%;margin:48px 0;line-height:1.75;font-size:17px}
+.explain-tools ol{padding-left:22px}
+.explain-tools li{margin-bottom:10px}
+.explain-tools li::marker{color:var(--primary);font-weight:700}
+.explain-tools details{margin:16px 0}
+.explain-tools summary{cursor:pointer;font-weight:650}
+@media(prefers-color-scheme:dark){
+.bench{--surface:#101b33;--shade:#1b2944;--edge:#39496a;--primary:#a5caff;--muted:#c5d2e9;background:var(--surface);color:#f1f5ff;color-scheme:dark}
+.bench p.notice{color:#ffd28c}
+}
+@media(max-width:760px){
+.panels,.explain-tools{grid-template-columns:1fr;gap:0}
+.explain-tools{display:block}.explain-tools section{margin-bottom:30px}
+.panels>div{padding:12px 15px 18px}
+.panels>div+div{border:0;border-top:1px solid var(--edge)}
+.bench-top{padding:7px 12px;gap:4px;font-size:13px}
+.bench textarea{min-height:150px}
+.utility-title .utility-icon{display:none}
+.utility-sub{font-size:16px}
+.utility-filters{gap:6px}.utility-filters a{font-size:13px;padding:9px}
+.panel-head{gap:3px}.panel-head div{gap:0}
+}

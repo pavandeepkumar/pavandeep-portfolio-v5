@@ -1,3 +1,4 @@
+import {tools,toolPath} from '@/tools/registry'
 import Link from 'next/link'
 import {notFound} from 'next/navigation'
 import { ArrowRight, ArrowLeft, ArrowUpRight } from 'lucide-react'
@@ -24,6 +25,7 @@ export async function generateMetadata({params}){return meta(await findPost(para
 export default async function Article({params}){
   const p=await findPost(params)
   const source=sourceFor(p)
+  const utility=tools.find(t=>t.article===p.slug)
   const project=projects.find(item=>item.id===p.project)
   const related=p.related.map(slug=>visible.find(q=>q.slug===slug)).filter(Boolean)
   const index=visible.indexOf(p)
@@ -50,6 +52,7 @@ export default async function Article({params}){
         <div className="prose">
           <p className="evidence">{p.draft?'Draft for technical review. ':''}Educational example{project?<> inspired by the domain of <Link href={project.path}>{project.title}</Link></>:null}. Code and sample data are illustrative.</p>
           <ArticleBody post={p} source={source}/>
+          {utility && <Link href={toolPath(utility)} className="teaser">Try the {utility.name} <ArrowRight/></Link>}
           <h2 id="references">References</h2>
           {[p.source,...(p.slug==='postgresql-denormalization-redis'?['https://redis.io/docs/latest/develop/use-cases/cache-aside/']:[]),...(p.slug==='zustand-vs-tanstack-query'?['https://zustand.docs.pmnd.rs/reference/middlewares/persist.html']:[])].map(href=>
             <Link key={href} className="ref-source" href={href}>{new URL(href).hostname} · {new URL(href).pathname.split('/').filter(Boolean).at(-1).replace(/[-_]/g,' ').replace('.html','')} <ArrowUpRight/></Link>)}

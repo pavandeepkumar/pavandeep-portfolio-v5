@@ -1,3 +1,4 @@
+import { Crumbs } from '@/tools/Shell'
 import { visible } from '@/blog/data'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -43,9 +44,7 @@ export default async function CaseStudy({ params }) {
   }
   return (
     <Frame metadata={metadataFor(p)} entity={entity}>
-      <Link className="back" href="/projects/">
-        ← All projects
-      </Link>
+      <Crumbs items={[['Projects','/projects/'],[p.title,p.path]]}/>
       <section className="case-hero" style={{ '--tint': p.tint }}>
         <div>
           <span className="label">

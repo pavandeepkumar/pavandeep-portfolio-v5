@@ -11,6 +11,7 @@ const nav = {
   '/experience/': 'Experience',
   '/learn/': 'Learn',
   '/blog/': 'Blog',
+  '/tools/': 'Tools',
   '/versions/': 'Versions',
 }
 
@@ -46,7 +47,7 @@ export function Navigation({ path }) {
           </nav>
           <div className="actions">
             {cv}
-            <Link className="btn" href="#contact" onClick={() => setOpen(false)}>
+            <Link className="btn" href={path === '/contact/' ? '#reach-me' : '#contact'} onClick={() => setOpen(false)}>
               Contact {arrow}
             </Link>
           </div>
@@ -85,7 +86,7 @@ export function Navigation({ path }) {
           <Icon id="learn" />
           Learn
         </Link>
-        <Link href="#contact" onClick={() => setOpen(false)}>
+        <Link href={path === '/contact/' ? '#reach-me' : '#contact'} onClick={() => setOpen(false)}>
           <Icon id="mail" />
           Contact
         </Link>
