@@ -1,0 +1,35 @@
+## The decision
+
+A catalogue writer updates a price and deletes its Redis entry. An older reader finishes a database query a moment later and restores the obsolete value under the same key. Deleting after commit narrowed one race and left another open.
+
+<Experiment />
+
+## Separate data generations
+
+1. Reproduce the race with a paused reader before choosing an invalidation policy. Decide whether the interface can tolerate a short stale interval and whether checkout uses an independent authoritative read.
+2. Use a monotonically increasing revision committed with the price. Fetch the trusted revision first and cache the matching projection under a revision-specific key. Retry the read if that revision disappeared.
+3. Expire old generations so abandoned keys cannot accumulate forever. Publish revision changes in order or use an authoritative pointer. Never let a late reader move the pointer backwards.
+
+~~~js
+const key = JSON.stringify([tenant, partId, revision])
+const cached = await redis.get(key)
+if (cached !== null) return JSON.parse(cached)
+const row = await readAtRevision(tenant, partId, revision)
+if (!row) return retryLatest()
+await redis.set(key, JSON.stringify(row), { EX: 60 })
+return row
+~~~
+
+## Costs and safeguards
+
+The pointer lookup costs a read. Delete-after-write plus a short expiry is cheaper for low-risk text. Bound retries when writes are frequent, include access scope in the key and avoid storing private discounts in a shared projection.
+
+## Test the failure path
+
+Pause reader A at revision 7. Commit revision 8 and fill its key. Resume A, then read as B. Verify B still sees revision 8 and measure how many obsolete keys survive each expiry window.
+
+## Frequently asked questions
+
+### Can a lock around the fill fix this?
+
+Only if the update participates in the same coordination protocol. A lock among readers mainly reduces duplicate work during a miss.

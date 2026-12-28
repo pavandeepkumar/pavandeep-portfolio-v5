@@ -1,0 +1,33 @@
+## The decision
+
+A marketplace collects payment from a customer and owes a share to a seller. The order total, the seller transfer and the platform fee are different accounting facts. A support team needs to trace each independently when a buyer requests a refund.
+
+<Experiment />
+
+## Draw the money movement
+
+1. Use destination charges when the platform creates the charge for one connected account and that flow fits the business arrangement. Resolve the connected account from trusted seller records and check its capabilities.
+2. Create the PaymentIntent on the platform with a destination and an optional application fee. Store the intent, charge, transfer and fee identifiers as they become available. The example assumes a configured marketplace and USD minor units.
+3. On a refund, decide explicitly whether to reverse the transfer and refund the application fee. Reconcile the resulting balance transactions, including processing fees, rather than inferring the result from a local order flag.
+
+~~~js
+await stripe.paymentIntents.create({
+  amount: 5000, currency: 'usd',
+  application_fee_amount: 500,
+  transfer_data: { destination: seller.accountId }
+}, { idempotencyKey: attempt.id })
+~~~
+
+## Costs and safeguards
+
+Direct charges use a different account context. Separate charges and transfers may suit multiple sellers but require additional reconciliation. Restrict refund authority and move reporting queries away from checkout latency.
+
+## Test the failure path
+
+In test mode compare a full refund with and without transfer reversal. Confirm the platform and connected balances independently. Simulate duplicate refund submission and check the refund operation key.
+
+## Frequently asked questions
+
+### Is the seller’s transfer a payout?
+
+A transfer affects a connected balance. A payout moves available funds out to an external account and follows a separate lifecycle.

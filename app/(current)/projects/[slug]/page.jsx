@@ -1,3 +1,5 @@
+import { visible } from '@/blog/data'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Frame, { seo } from '@/v6/Frame'
 import { projects, name, origin, person } from '@/v6/content'
@@ -41,9 +43,9 @@ export default async function CaseStudy({ params }) {
   }
   return (
     <Frame metadata={metadataFor(p)} entity={entity}>
-      <a className="back" href="/projects/">
+      <Link className="back" href="/projects/">
         ← All projects
-      </a>
+      </Link>
       <section className="case-hero" style={{ '--tint': p.tint }}>
         <div>
           <span className="label">
@@ -100,9 +102,11 @@ export default async function CaseStudy({ params }) {
           </details>
         </div>
       </section>
-      <a className="teaser" href={next.path}>
+      {visible.some(article=>article.project===p.id) && <section className="project-reading"><h2>Further reading</h2>
+      {visible.filter(article=>article.project===p.id).slice(0,3).map(article=><Link key={article.slug} href={'/blog/'+article.slug+'/'}>{article.title} {arrow}</Link>)}</section>}
+      <Link className="teaser" href={next.path}>
         Next project <b>{next.title}</b> {arrow}
-      </a>
+      </Link>
     </Frame>
   )
 }

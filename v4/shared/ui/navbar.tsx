@@ -116,14 +116,14 @@ export function Navbar() {
                 </Button>
                 <div className="flex gap-4">
                   <Button variant="outline" className="flex-1" asChild>
-                    <a href={siteConfig.links.github} target="_blank">
+                    <Link href={siteConfig.links.github} target="_blank">
                       GitHub
-                    </a>
+                    </Link>
                   </Button>
                   <Button variant="outline" className="flex-1" asChild>
-                    <a href={siteConfig.links.linkedin} target="_blank">
+                    <Link href={siteConfig.links.linkedin} target="_blank">
                       LinkedIn
-                    </a>
+                    </Link>
                   </Button>
                 </div>
               </div>

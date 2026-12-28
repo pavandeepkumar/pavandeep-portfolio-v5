@@ -1,0 +1,33 @@
+## The decision
+
+A dispatcher can approve a freight order at one terminal. A role check by itself says little about whether the next order belongs to that terminal. Enforce the action at the route and the resource boundary inside the data operation.
+
+<Experiment />
+
+## Place a guard at each boundary
+
+1. Authenticate first. Read permissions from a trusted identity and attach the required role to the handler using NestJS metadata. Configure a guard that fails closed when required permissions are missing.
+2. Resolve the terminal from the principal and bind it to the update. Combining scope and allowed state in one predicate closes the gap between checking an order and changing it.
+3. Record the actor, decision and order identifier in an access-controlled audit trail. Use a consistent response for unavailable records to avoid exposing another tenant’s order IDs.
+
+~~~sql
+UPDATE freight_orders
+SET status = 'approved'
+WHERE id = $1 AND terminal_id = $2
+  AND status = 'submitted'
+RETURNING id;
+~~~
+
+## Costs and safeguards
+
+Per-role lists are easy to review at first. When exceptions depend on region, owner or time, a policy function is easier to audit than a growing role matrix. Index the scoped lookup and bound any permission cache lifetime.
+
+## Test the failure path
+
+Test three identities against the same order. A viewer receives a denial. A dispatcher from another terminal updates no rows. An authorized dispatcher can approve exactly once. Revoke the role and repeat.
+
+## Frequently asked questions
+
+### Should the interface hide disallowed actions?
+
+Yes, for clarity. Repeat authorization on every server request because UI state can outlive the permission that created it.

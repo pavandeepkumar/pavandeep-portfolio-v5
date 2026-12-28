@@ -1,3 +1,4 @@
+import Link from 'next/link'
 ﻿import { useState } from 'react';
 import { ArrowUpRight, Github, Instagram, Linkedin, Youtube, Power, Zap, Layers, Play } from 'lucide-react';
 import { profileData } from '../data/profile';
@@ -97,7 +98,7 @@ export function Learning() {
             </div>
             <p className="mt-1 text-sm text-[#bed1cd]">{served < demand ? demand - served + ' requests drop each second. Bring the third server back online.' : 'The load balancer splits traffic evenly. Each active server is at ' + load + '%.'}</p>
           </div>
-          <a href={systemcraft} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#84f8cc] px-5 py-3 text-sm font-medium text-[#102726] hover:bg-white">Explore SystemCraft <ArrowUpRight size={17} /></a>
+          <Link href={systemcraft} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-[#84f8cc] px-5 py-3 text-sm font-medium text-[#102726] hover:bg-white">Explore SystemCraft <ArrowUpRight size={17} /></Link>
         </div>
       </article>
       <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-5 rounded-2xl border border-line bg-raised p-6 sm:px-9 lg:px-11">
@@ -112,17 +113,17 @@ export function Learning() {
           </div>
         </div>
         {channels.map(({ name, url, Icon, handle }) => (
-          <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-ink hover:text-accent">
+          <Link key={name} href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-ink hover:text-accent">
             <Icon aria-hidden="true" />
             <span>{name}<span className="block text-sm text-muted">{handle}</span></span>
             <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
+          </Link>
         ))}
       </div>
       <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
         <span>Pavandeep Kumar</span>
-        <a className="inline-flex items-center gap-2 text-ink hover:text-accent" href={linkedin} rel="me"><Linkedin size={16} />LinkedIn</a>
-        <a className="inline-flex items-center gap-2 text-ink hover:text-accent" href={github} rel="me"><Github size={16} />GitHub</a>
+        <Link className="inline-flex items-center gap-2 text-ink hover:text-accent" href={linkedin} rel="me"><Linkedin size={16} />LinkedIn</Link>
+        <Link className="inline-flex items-center gap-2 text-ink hover:text-accent" href={github} rel="me"><Github size={16} />GitHub</Link>
       </div>
     </Section>
   );

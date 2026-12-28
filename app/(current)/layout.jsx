@@ -14,6 +14,7 @@ export default function Layout({ children }) {
   return (
     <html lang="en">
       <head>
+        <link rel="alternate" type="application/rss+xml" title="Pavandeep Kumar’s engineering blog" href="/rss.xml" />
         <link
           rel="preload"
           href="/assets/geist-latin-wght-normal.woff2"

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Plane } from 'lucide-react';
 import { profileData } from '../../data/profile';
@@ -324,7 +325,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </ol>
 
             <div className="anim-in mt-8 flex flex-wrap items-center gap-x-7 gap-y-4 text-sm" style={stagger(440)}>
-              <a
+              <Link
                 href="#projects"
                 className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-medium text-bg transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:shadow-[0_8px_24px_-8px_var(--color-accent)]"
               >
@@ -332,14 +333,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
                 <span className="transition-transform group-hover:translate-y-0.5" aria-hidden="true">
                   ↓
                 </span>
-              </a>
+              </Link>
               <button type="button" onClick={onOpenResume} className="link">
                 Resume (PDF) ↗<span className="sr-only"> opens in a new tab</span>
               </button>
-              <a href="#learn" className="link">Learn with me</a>
-              <a href={`mailto:${profileData.contacts.email}`} className="link hidden sm:inline">
+              <Link href="#learn" className="link">Learn with me</Link>
+              <Link href={`mailto:${profileData.contacts.email}`} className="link hidden sm:inline">
                 Email me
-              </a>
+              </Link>
             </div>
           </div>
 

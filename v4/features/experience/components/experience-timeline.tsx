@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { experiences } from '@/v4/data/experiences'
 import { Badge } from '@/v4/components/ui/badge'
 import { Card, CardContent } from '@/v4/components/ui/card'
@@ -40,14 +41,14 @@ export function ExperienceTimeline() {
               </div>
 
               {exp.companyUrl && (
-                <a
+                <Link
                   href={exp.companyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center text-sm font-semibold text-primary hover:underline gap-1 pt-2 md:pt-0"
                 >
                   Visit Company <ExternalLink className="h-3 w-3" />
-                </a>
+                </Link>
               )}
             </div>
 

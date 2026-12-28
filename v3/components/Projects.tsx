@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Button } from '@/v3/components/ui/button'
 import { ExternalLink, Github } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -170,9 +171,9 @@ const Projects = () => {
                 </div>
 
                 <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors duration-300">
-                  <a href={`/v3/project/${project.id}/`} onClick={(event) => event.stopPropagation()}>
+                  <Link href={`/v3/project/${project.id}/`} onClick={(event) => event.stopPropagation()}>
                     {project.title}
-                  </a>
+                  </Link>
                 </h3>
 
                 <p className="text-muted-foreground mb-4 leading-relaxed line-clamp-3 group-hover:text-foreground/80 transition-colors duration-300">

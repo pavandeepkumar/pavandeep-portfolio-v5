@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { origin, name, email, years, date, profiles, person } from './content'
 import { Icon, arrow, out, cv, badge } from './ui'
 import { CopyEmail, Navigation, ReviewDialog } from './Controls'
@@ -36,9 +37,9 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }}
       />
-      <a href="#main" className="skip">
+      <Link href="#main" className="skip">
         Skip to content
-      </a>
+      </Link>
       <Navigation path={path} />
       <ReviewDialog>
         <form method="dialog">
@@ -61,13 +62,13 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
           <dt>Notice period</dt>
           <dd>Negotiable</dd>
         </dl>
-        <a className="more" href="/experience/">
+        <Link className="more" href="/experience/">
           Full experience and skills →
-        </a>
+        </Link>
         <div className="cta">
-          <a className="btn" href={'mailto:' + email}>
+          <Link className="btn" href={'mailto:' + email}>
             Let’s talk {out}
-          </a>
+          </Link>
           {cv}
           <CopyEmail />
         </div>
@@ -88,7 +89,7 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
               <br />
               Tell me about your team and what you’re building.
             </p>
-            <a href="/experience/">Explore my experience {arrow}</a>
+            <Link href="/experience/">Explore my experience {arrow}</Link>
           </section>
           <div className="recipient">
             <img
@@ -101,15 +102,15 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
             />
             <address>
               <span>{name}</span>
-              <a className="email" href={'mailto:' + email}>
+              <Link className="email" href={'mailto:' + email}>
                 {email}
-              </a>
+              </Link>
             </address>
             <div className="post-actions">
               <CopyEmail />
-              <a rel="me" href={profiles.LinkedIn}>
+              <Link rel="me" href={profiles.LinkedIn}>
                 LinkedIn {out}
-              </a>
+              </Link>
               {cv}
             </div>
           </div>
@@ -121,9 +122,9 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
           {Object.entries(profiles)
             .filter(([label]) => label !== 'LinkedIn')
             .map(([label, url]) => (
-              <a key={label} rel="me" href={url}>
+              <Link key={label} rel="me" href={url}>
                 {label} {out}
-              </a>
+              </Link>
             ))}
         </div>
       </footer>

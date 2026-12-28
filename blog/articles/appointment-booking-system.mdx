@@ -1,0 +1,39 @@
+## The decision
+
+A stylist has an appointment from 10 to 11. A second appointment at 11 is fine, but one at 10:45 is not. Comparing only start times misses overlaps. Checking a calendar before insert also leaves a race between two receptionists.
+
+<Experiment />
+
+## Represent occupancy as an interval
+
+1. Choose the salon time zone for interpreting local input and resolve ambiguous daylight-saving times. Store actual instants with time zone. Define intervals as start-inclusive and end-exclusive so adjoining bookings can share a boundary.
+2. Use an exclusion constraint combining staff equality with range overlap. This illustrative table stores active appointments only. The btree_gist extension supplies equality support for scalar staff IDs.
+3. Insert in a transaction and handle an exclusion violation as a conflict. Scope every operation to the authorized salon. If history stays in this table, use an appropriate partial constraint for blocking states.
+
+~~~sql
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+CREATE TABLE appointments (
+  staff_id bigint NOT NULL,
+  starts_at timestamptz NOT NULL,
+  ends_at timestamptz NOT NULL,
+  CHECK (starts_at < ends_at),
+  EXCLUDE USING gist (
+    staff_id WITH =,
+    tstzrange(starts_at, ends_at, '[)') WITH &&
+  )
+);
+~~~
+
+## Costs and safeguards
+
+Fixed time slots simplify a grid but become awkward for variable services and cleanup time. Range indexes add write overhead. Include any required buffer in the occupied interval and restrict visibility of customer details.
+
+## Test the failure path
+
+Insert adjacent appointments, an overlapping interval and a zero-length appointment. Try a simultaneous overlap from two connections. Check that different staff can serve the same hour and that cancellation frees capacity.
+
+## Frequently asked questions
+
+### What if a room is required too?
+
+Model the room as a second constrained resource. Allocate both resources in the same transaction and handle contention in a consistent order.

@@ -1,0 +1,35 @@
+## The decision
+
+An order commits and the process stops before sending its notification. The database is correct but nobody receives the update. Sending first creates the opposite risk, where a recipient hears about a transaction that later rolls back.
+
+<Experiment />
+
+## Commit the intent alongside the change
+
+1. Give the event a stable ID and save a minimal payload in an outbox within the order transaction. The example inserts only when a guarded state transition actually changes a row.
+2. A relay claims a bounded set of pending rows and records a lease. Commit the lease before calling the queue or provider. Make expired leases available after a crash.
+3. Mark the event sent using its lease identity. Deduplicate at the consumer by event and destination. Preserve an order revision when recipients need to process changes in sequence.
+
+~~~sql
+WITH changed AS (
+  UPDATE orders SET state = 'ready'
+  WHERE id = $1 AND tenant_id = $2 AND state = 'packing'
+  RETURNING id
+)
+INSERT INTO outbox (event_id, order_id, kind)
+SELECT $3, id, 'order.ready' FROM changed;
+~~~
+
+## Costs and safeguards
+
+A change-data-capture relay avoids polling but adds operational dependencies. For polling, index pending work and track its oldest age. Limit payload access, resolve recipient permissions at send time and retain failed events only as long as needed.
+
+## Test the failure path
+
+Abort before commit and assert no event exists. Stop a relay after provider acceptance but before the sent marker. Recover the lease and verify that a repeat delivery cannot create a second business action.
+
+## Frequently asked questions
+
+### Does an outbox guarantee exactly one email?
+
+It closes the database-to-intent gap. Actual delivery still depends on retries, provider behavior and the deduplication capabilities of the recipient.

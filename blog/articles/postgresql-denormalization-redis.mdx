@@ -1,0 +1,72 @@
+## What a parts listing really needs
+
+A parts buyer filters by vehicle and expects a small list of compatible products. The catalogue might represent fitment, manufacturers and stock in separate relations. The buyer only needs a few fields from each. Reconstructing every detail for every result makes the query harder to reason about.
+
+Start by writing down what can be slightly old. The part label might tolerate a short delay. A checkout price or promise of stock needs a fresh decision. In this example the cache is used only for browsing.
+
+<Experiment />
+
+## Measure a useful baseline
+
+Choose one popular vehicle and one rare vehicle. On a test database with representative distributions, run the same projection and limit for each. Look at actual rows, loops, sort nodes and shared buffers. Never compare a warm cache result to a cold database run and attribute the entire difference to denormalization.
+
+~~~sql
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT p.id, p.label, p.price_cents
+FROM fitment f JOIN parts p ON p.id = f.part_id
+WHERE f.vehicle_id = 42
+ORDER BY p.id
+LIMIT 20;
+~~~
+
+Test an index on the pair of vehicle and part IDs before adding a second store. If the query already meets the target, keep the simpler path. EXPLAIN ANALYZE executes the statement, so start with a safe read on a representative copy.
+
+## Build a read model when the join dominates
+
+A read model stores a projection shaped for one access pattern. Give each fitment pair a single row. Store a revision from the source so a late update cannot silently replace newer data.
+
+~~~sql
+CREATE TABLE part_cards (
+  vehicle_id bigint NOT NULL,
+  part_id bigint NOT NULL,
+  label text NOT NULL,
+  price_cents integer NOT NULL,
+  revision bigint NOT NULL,
+  PRIMARY KEY (vehicle_id, part_id)
+);
+~~~
+
+Updating one part now fans out to every compatible vehicle. A worker can maintain this asynchronously if the UI tolerates lag. Record the source revision, handle removals and periodically compare a sample to a fresh join. For rarely repeated searches a well-indexed join may cost less than maintaining this table.
+
+## Put a boundary around the cache
+
+1. Derive a key from the authorized catalogue, vehicle, currency, revision and page. Include every filter that changes the response.
+2. Read Redis. On a miss, query the projection and store a short-lived serialized page. In the example the revision comes from a trusted publication pointer.
+3. Advance the pointer only when the new projection is complete. Revalidate selected items from the price and stock authorities at checkout.
+
+~~~js
+const key = JSON.stringify([catalogue, vehicle, currency, revision, page])
+const hit = await redis.get(key)
+if (hit !== null) return JSON.parse(hit)
+const cards = await loadCards({ catalogue, vehicle, currency, revision, page })
+await redis.set(key, JSON.stringify(cards), { EX: 30 })
+return cards
+~~~
+
+The 30 seconds are an illustrative expiry. A reader that finishes late still writes under the old revision. A new reader asks for a different key. Versioned entries cost memory until they expire. The pointer lookup also costs work, so count it when measuring end-to-end latency.
+
+## Verify stale reads and outages
+
+Pause an old reader before its cache write, publish a different price and then resume it. Request the new revision and assert that the old price cannot leak across keys. Repeat the query as a second tenant. Check that different currencies never share entries.
+
+During a Redis interruption, bound the fallback rate and coalesce identical requests. Sending every miss to the database simultaneously can make a cache outage a database outage. Measure tail latency, hit rate, projection lag and writes per part separately.
+
+## Frequently asked questions
+
+### Why keep normalized tables?
+
+They provide a consistent place to validate writes and rebuild a projection. A disposable read model is much easier to repair than two independently editable prices.
+
+### Does an expiry guarantee freshness?
+
+Expiry bounds the life of a particular cache entry. A stale projection can fill a new entry with old information. Track the source revision through both layers.

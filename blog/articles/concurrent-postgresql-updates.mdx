@@ -1,0 +1,33 @@
+## The decision
+
+Two planners add cargo to one departure. Both read a reserved count of four and each saves five. The screen looks plausible even though one allocation disappeared. The key distinction is whether the database sees a delta or a precomputed replacement.
+
+<Experiment />
+
+## Apply the change where the value lives
+
+1. Represent the action as a positive quantity with an allocation ID. Validate the quantity and authorize the planner for the departure. A unique allocation record makes a network retry identifiable.
+2. Issue an atomic increment with the capacity check in its predicate. Under Read Committed, a waiting updater evaluates the condition on the new row after the other writer commits.
+3. Insert the allocation record in the same transaction. Roll back if the allocation already exists and return its prior result after checking the parameters. A no-match result needs an authorized lookup before displaying a reason.
+
+~~~sql
+UPDATE departures
+SET reserved = reserved + $1
+WHERE id = $2 AND terminal_id = $3
+  AND $1 > 0 AND reserved + $1 <= capacity
+RETURNING reserved, capacity;
+~~~
+
+## Costs and safeguards
+
+A row lock followed by a computation helps when several checks share the row. With independent additions, one guarded expression reduces round trips. For multiple resource rows lock in a consistent order and handle transaction retries.
+
+## Test the failure path
+
+Start with four reserved out of six. Add one concurrently from two connections and expect six. Repeat at five and expect one rejection. Replay one allocation ID and verify the total stays unchanged.
+
+## Frequently asked questions
+
+### What if capacity is reduced at the same time?
+
+Guard the capacity update too. A table constraint requiring reserved to stay between zero and capacity protects every write path.

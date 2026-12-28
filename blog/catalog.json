@@ -1,0 +1,1179 @@
+[
+  {
+    "title": "Prevent double booking with PostgreSQL transactions",
+    "slug": "prevent-double-booking-postgresql",
+    "category": "Database Engineering",
+    "project": "mitgo",
+    "tags": [
+      "PostgreSQL",
+      "Concurrency"
+    ],
+    "keyword": "prevent double booking PostgreSQL",
+    "intent": "Reserve a final seat safely",
+    "description": "Run two bookings against the last seat. See how a conditional update, a transaction and a unique request ID keep the seat count consistent.",
+    "nodes": [
+      "Passenger A",
+      "Last seat",
+      "Passenger B"
+    ],
+    "related": [
+      "concurrent-postgresql-updates",
+      "appointment-booking-system"
+    ],
+    "source": "https://www.postgresql.org/docs/current/transaction-iso.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Book one seat",
+      "action": "Add a second passenger",
+      "before": [
+        "1 request",
+        "1 seat free",
+        "1 receipt"
+      ],
+      "after": [
+        "2 requests",
+        "0 seats free",
+        "1 receipt"
+      ],
+      "note": "A conditional update accepts only the first writer. The second request sees zero available seats."
+    }
+  },
+  {
+    "title": "Faster PostgreSQL reads with denormalization and Redis",
+    "slug": "postgresql-denormalization-redis",
+    "category": "Database Engineering",
+    "project": "netparts",
+    "tags": [
+      "PostgreSQL",
+      "Redis"
+    ],
+    "keyword": "PostgreSQL query optimization",
+    "intent": "Diagnose a slow catalogue",
+    "description": "Trace a parts search from a normalized join to a read model and a Redis cache. Compare work per request and test a stale price.",
+    "nodes": [
+      "Catalogue API",
+      "Redis",
+      "PostgreSQL"
+    ],
+    "related": [
+      "redis-cache-invalidation",
+      "postgresql-indexing-explain-analyze"
+    ],
+    "source": "https://www.postgresql.org/docs/current/using-explain.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Read a cold cache",
+      "action": "Repeat the search",
+      "before": [
+        "1 page request",
+        "Cache miss",
+        "1 data query"
+      ],
+      "after": [
+        "1 page request",
+        "Cache hit",
+        "0 data queries"
+      ],
+      "note": "The repeated page comes from Redis. The count excludes the revision lookup and assumes an unchanged catalogue."
+    }
+  },
+  {
+    "title": "Stripe authorization vs capture for a delayed order",
+    "slug": "stripe-authorization-vs-capture",
+    "category": "Payment Engineering",
+    "project": "",
+    "tags": [
+      "Stripe",
+      "Payments"
+    ],
+    "keyword": "Stripe authorization vs capture",
+    "intent": "Choose when to charge",
+    "description": "Follow a manual-capture PaymentIntent through authorization, confirmation and cancellation. Explore a hold that expires before fulfillment.",
+    "nodes": [
+      "Checkout",
+      "Card hold",
+      "Capture"
+    ],
+    "related": [
+      "stripe-connect-marketplace",
+      "distributed-payment-failures"
+    ],
+    "source": "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method",
+    "status": "draft",
+    "demo": {
+      "reset": "Approve the order",
+      "action": "Let the hold expire",
+      "before": [
+        "Confirmed",
+        "Authorized",
+        "Captured"
+      ],
+      "after": [
+        "Confirmed",
+        "Expired",
+        "New consent"
+      ],
+      "note": "An expired authorization releases the hold. The seller must resolve payment again before fulfilling the order."
+    }
+  },
+  {
+    "title": "NestJS microservices with gRPC and Redis",
+    "slug": "nestjs-grpc-redis",
+    "category": "Microservices",
+    "project": "mitgo",
+    "tags": [
+      "NestJS",
+      "gRPC",
+      "Redis"
+    ],
+    "keyword": "NestJS gRPC microservices",
+    "intent": "Design a service contract",
+    "description": "Separate a ride lookup from a reservation. Define a gRPC contract and decide when a cached Redis response is safe to use.",
+    "nodes": [
+      "Gateway",
+      "Ride service",
+      "Redis"
+    ],
+    "related": [
+      "grpc-vs-rest-microservices",
+      "ride-sharing-system-design"
+    ],
+    "source": "https://docs.nestjs.com/microservices/grpc",
+    "status": "draft",
+    "demo": {
+      "reset": "Look up ride",
+      "action": "Use a stale summary",
+      "before": [
+        "GetSummary",
+        "Available",
+        "1 seat"
+      ],
+      "after": [
+        "Reserve",
+        "Conflict",
+        "Old value"
+      ],
+      "note": "A stale lookup cannot grant capacity. The command checks durable state."
+    }
+  },
+  {
+    "title": "Real-time GPS tracking with Socket.IO",
+    "slug": "socket-io-gps-tracking",
+    "category": "Real-Time Systems",
+    "project": "dtep",
+    "tags": [
+      "Socket.IO",
+      "Realtime"
+    ],
+    "keyword": "Socket.IO GPS tracking",
+    "intent": "Recover missing map updates",
+    "description": "Keep a live map from jumping backwards. Pair position sequence numbers with a snapshot when a tracking client reconnects.",
+    "nodes": [
+      "GPS device",
+      "Socket.IO",
+      "Live map"
+    ],
+    "related": [
+      "ride-sharing-system-design",
+      "stream-ai-responses-sse"
+    ],
+    "source": "https://socket.io/docs/v4/delivery-guarantees/",
+    "status": "draft",
+    "demo": {
+      "reset": "Receive position 42",
+      "action": "Skip a position",
+      "before": [
+        "Fix 42",
+        "After 41",
+        "Move marker"
+      ],
+      "after": [
+        "Fix 44",
+        "Missing 43",
+        "Get snapshot"
+      ],
+      "note": "A sequence gap triggers a fresh snapshot before the map moves."
+    }
+  },
+  {
+    "title": "Idempotent webhooks in NestJS",
+    "slug": "idempotent-nestjs-webhooks",
+    "category": "Backend Engineering",
+    "project": "aunest",
+    "tags": [
+      "NestJS",
+      "Webhooks",
+      "PostgreSQL"
+    ],
+    "keyword": "idempotent webhooks NestJS",
+    "intent": "Handle duplicate delivery",
+    "description": "Compare event deduplication with payment deduplication. Use one database transaction to make retries safe after a lost response.",
+    "nodes": [
+      "Provider",
+      "NestJS",
+      "Ledger"
+    ],
+    "related": [
+      "razorpay-webhook-verification",
+      "distributed-payment-failures"
+    ],
+    "source": "https://docs.stripe.com/webhooks",
+    "status": "draft",
+    "demo": {
+      "reset": "Credit once",
+      "action": "Repeat delivery",
+      "before": [
+        "Event A",
+        "New receipt",
+        "1 credit"
+      ],
+      "after": [
+        "Event A",
+        "Already stored",
+        "1 credit"
+      ],
+      "note": "One accepted payment identity creates one credit even after redelivery."
+    }
+  },
+  {
+    "title": "Role-based access control in NestJS",
+    "slug": "nestjs-role-based-access-control",
+    "category": "Backend Engineering",
+    "project": "dtep",
+    "tags": [
+      "NestJS",
+      "Authorization"
+    ],
+    "keyword": "NestJS role based access control",
+    "intent": "Enforce access by role and resource",
+    "description": "Protect a dispatch endpoint with a role guard and an ownership check. Test the gap between holding a role and accessing a specific order.",
+    "nodes": [
+      "Operator",
+      "Role guard",
+      "Order scope"
+    ],
+    "related": [
+      "multi-tenant-saas-postgresql",
+      "order-state-machine"
+    ],
+    "source": "https://docs.nestjs.com/security/authorization",
+    "status": "draft",
+    "demo": {
+      "reset": "Approve order",
+      "action": "Switch terminal",
+      "before": [
+        "Terminal A",
+        "Dispatcher",
+        "Allowed"
+      ],
+      "after": [
+        "Terminal B",
+        "Dispatcher",
+        "Denied"
+      ],
+      "note": "The role matches in both cases. Changing the resource scope prevents the update."
+    }
+  },
+  {
+    "title": "Building an AI agent with Google ADK tools",
+    "slug": "google-adk-tool-calling",
+    "category": "AI Engineering",
+    "project": "travel-buddy",
+    "tags": [
+      "Google ADK",
+      "AI"
+    ],
+    "keyword": "Google ADK function tools",
+    "intent": "Connect an agent to trusted data",
+    "description": "Design a room lookup tool for an AI concierge. Constrain its inputs and handle unavailable inventory without inventing prices.",
+    "nodes": [
+      "Question",
+      "ADK tool",
+      "Room records"
+    ],
+    "related": [
+      "stream-ai-responses-sse",
+      "postgresql-geolocation-search"
+    ],
+    "source": "https://google.github.io/adk-docs/tools-custom/function-tools/",
+    "status": "draft",
+    "demo": {
+      "reset": "Find a room",
+      "action": "Remove inventory",
+      "before": [
+        "Two guests",
+        "Quote found",
+        "Show price"
+      ],
+      "after": [
+        "Two guests",
+        "No quote",
+        "No price"
+      ],
+      "note": "A missing quote leaves the room card without a price."
+    }
+  },
+  {
+    "title": "Stream large JSON files in Node.js",
+    "slug": "nodejs-large-json-streams",
+    "category": "Backend Engineering",
+    "project": "netparts",
+    "tags": [
+      "Node.js",
+      "Streams"
+    ],
+    "keyword": "Node.js stream large JSON",
+    "intent": "Import a large supplier file",
+    "description": "Read NDJSON incrementally, limit outstanding writes and recover from malformed catalogue rows without skipping valid data.",
+    "nodes": [
+      "Feed",
+      "Line reader",
+      "Batch write"
+    ],
+    "related": [
+      "nestjs-bullmq-background-jobs",
+      "postgresql-indexing-explain-analyze"
+    ],
+    "source": "https://nodejs.org/api/stream.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Import 250 rows",
+      "action": "Add one record",
+      "before": [
+        "250 rows",
+        "250 valid",
+        "1 batch"
+      ],
+      "after": [
+        "251 rows",
+        "251 valid",
+        "2 batches"
+      ],
+      "note": "The final partial batch contains a single record and must be flushed."
+    }
+  },
+  {
+    "title": "Reliable order state machines in PostgreSQL",
+    "slug": "order-state-machine",
+    "category": "System Design",
+    "project": "dtep",
+    "tags": [
+      "PostgreSQL",
+      "Workflows"
+    ],
+    "keyword": "order state machine design",
+    "intent": "Prevent invalid order transitions",
+    "description": "Model a dispatch decision as a conditional transition. Resolve racing cancellation requests and record who changed an order.",
+    "nodes": [
+      "Request",
+      "State guard",
+      "Audit log"
+    ],
+    "related": [
+      "concurrent-postgresql-updates",
+      "transactional-outbox-notifications"
+    ],
+    "source": "https://www.postgresql.org/docs/current/sql-update.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Dispatch order",
+      "action": "Cancel concurrently",
+      "before": [
+        "Dispatch",
+        "Submitted",
+        "Dispatched"
+      ],
+      "after": [
+        "Cancel",
+        "Already sent",
+        "Conflict"
+      ],
+      "note": "Only a legal transition from the expected state can append history."
+    }
+  },
+  {
+    "title": "Multi-tenant SaaS with PostgreSQL row security",
+    "slug": "multi-tenant-saas-postgresql",
+    "category": "System Design",
+    "project": "naibeau",
+    "tags": [
+      "PostgreSQL",
+      "Authorization"
+    ],
+    "keyword": "multi tenant SaaS architecture",
+    "intent": "Isolate tenant data",
+    "description": "Scope salon records by tenant across queries, pooled connections and cache keys. Test isolation under connection reuse.",
+    "nodes": [
+      "Salon user",
+      "Tenant scope",
+      "Appointments"
+    ],
+    "related": [
+      "nestjs-role-based-access-control",
+      "appointment-booking-system"
+    ],
+    "source": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Read schedule",
+      "action": "Change account",
+      "before": [
+        "Salon A",
+        "Scope A",
+        "Visible"
+      ],
+      "after": [
+        "Salon B",
+        "Scope B",
+        "Hidden"
+      ],
+      "note": "The same query for a salon A record returns no rows in scope B."
+    }
+  },
+  {
+    "title": "Stripe Connect destination charges for marketplaces",
+    "slug": "stripe-connect-marketplace",
+    "category": "Payment Engineering",
+    "project": "",
+    "tags": [
+      "Stripe",
+      "Payments"
+    ],
+    "keyword": "Stripe Connect marketplace payments",
+    "intent": "Choose how to route funds",
+    "description": "Trace a destination charge through a platform, a seller and a refund. Work out which transfers and fees must be reconciled.",
+    "nodes": [
+      "Customer",
+      "Platform",
+      "Seller"
+    ],
+    "related": [
+      "stripe-authorization-vs-capture",
+      "distributed-payment-failures"
+    ],
+    "source": "https://docs.stripe.com/connect/destination-charges",
+    "status": "draft",
+    "demo": {
+      "reset": "Collect payment",
+      "action": "Reverse transfer",
+      "before": [
+        "Pays $50",
+        "Fee $5",
+        "Share $45"
+      ],
+      "after": [
+        "Refund $50",
+        "Fee returned",
+        "Share $0"
+      ],
+      "note": "The full refund here includes transfer reversal and fee refund. Processing fees are excluded."
+    }
+  },
+  {
+    "title": "Redis cache invalidation and stale refills",
+    "slug": "redis-cache-invalidation",
+    "category": "Database Engineering",
+    "project": "netparts",
+    "tags": [
+      "Redis",
+      "Cache"
+    ],
+    "keyword": "Redis cache invalidation strategies",
+    "intent": "Prevent a stale cache refill",
+    "description": "Reproduce a reader overwriting a newer catalogue entry and compare delete-after-write with immutable versioned keys.",
+    "nodes": [
+      "Old reader",
+      "Price update",
+      "Cache refill"
+    ],
+    "related": [
+      "postgresql-denormalization-redis",
+      "concurrent-postgresql-updates"
+    ],
+    "source": "https://redis.io/docs/latest/develop/use-cases/cache-aside/",
+    "status": "draft",
+    "demo": {
+      "reset": "Fill version 7",
+      "action": "Publish a new price",
+      "before": [
+        "Reads v7",
+        "Version 7",
+        "Key v7"
+      ],
+      "after": [
+        "Still on v7",
+        "Version 8",
+        "Key v7"
+      ],
+      "note": "The slow reader fills the old key. New readers ask for version 8."
+    }
+  },
+  {
+    "title": "BullMQ background jobs in NestJS",
+    "slug": "nestjs-bullmq-background-jobs",
+    "category": "Backend Engineering",
+    "project": "dtep",
+    "tags": [
+      "BullMQ",
+      "NestJS",
+      "Redis"
+    ],
+    "keyword": "BullMQ NestJS background jobs",
+    "intent": "Retry jobs without duplicate effects",
+    "description": "Queue a dispatch notice, inspect retries and handle a worker crash between provider acceptance and job completion.",
+    "nodes": [
+      "NestJS API",
+      "BullMQ",
+      "Worker"
+    ],
+    "related": [
+      "idempotent-nestjs-webhooks",
+      "transactional-outbox-notifications"
+    ],
+    "source": "https://docs.bullmq.io/patterns/idempotent-jobs",
+    "status": "draft",
+    "demo": {
+      "reset": "Send one job",
+      "action": "Crash after send",
+      "before": [
+        "Event A",
+        "Attempt 1",
+        "Accepted"
+      ],
+      "after": [
+        "Event A",
+        "Attempt 2",
+        "Same key"
+      ],
+      "note": "The worker retries the same delivery identity after the first response is lost."
+    }
+  },
+  {
+    "title": "gRPC vs REST for microservices",
+    "slug": "grpc-vs-rest-microservices",
+    "category": "Microservices",
+    "project": "mitgo",
+    "tags": [
+      "gRPC",
+      "API design"
+    ],
+    "keyword": "gRPC vs REST",
+    "intent": "Choose an API boundary",
+    "description": "Compare a public ride lookup and an internal availability check using the same deadline, failure budget and compatibility test.",
+    "nodes": [
+      "Web client",
+      "REST edge",
+      "gRPC call"
+    ],
+    "related": [
+      "nestjs-grpc-redis",
+      "nginx-grpc-api-gateway"
+    ],
+    "source": "https://grpc.io/docs/guides/deadlines/",
+    "status": "draft",
+    "demo": {
+      "reset": "Return summary",
+      "action": "Delay the service",
+      "before": [
+        "Get ride",
+        "HTTP 200",
+        "Reply"
+      ],
+      "after": [
+        "Get ride",
+        "Timeout",
+        "Deadline"
+      ],
+      "note": "A bounded RPC leaves the edge enough time to report a timeout."
+    }
+  },
+  {
+    "title": "Concurrent database updates without lost writes",
+    "slug": "concurrent-postgresql-updates",
+    "category": "Database Engineering",
+    "project": "dtep",
+    "tags": [
+      "PostgreSQL",
+      "Concurrency"
+    ],
+    "keyword": "concurrent database updates",
+    "intent": "Fix lost increments",
+    "description": "Replay two simultaneous capacity changes. Compare a read followed by an absolute write with an atomic SQL expression.",
+    "nodes": [
+      "Planner A",
+      "Capacity row",
+      "Planner B"
+    ],
+    "related": [
+      "prevent-double-booking-postgresql",
+      "optimistic-vs-pessimistic-locking"
+    ],
+    "source": "https://www.postgresql.org/docs/current/sql-insert.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Add two units",
+      "action": "Reduce spare capacity",
+      "before": [
+        "Adds 1",
+        "4 of 6",
+        "Adds 1"
+      ],
+      "after": [
+        "Adds 1",
+        "5 of 6",
+        "Rejected"
+      ],
+      "note": "The second planner sees the first update and cannot exceed six units."
+    }
+  },
+  {
+    "title": "TypeORM transactions across repositories",
+    "slug": "typeorm-transactions",
+    "category": "Database Engineering",
+    "project": "aunest",
+    "tags": [
+      "TypeORM",
+      "PostgreSQL"
+    ],
+    "keyword": "TypeORM transactions",
+    "intent": "Keep multiple writes atomic",
+    "description": "Follow two repository writes on the same connection and test the rollback when the second operation fails.",
+    "nodes": [
+      "Service",
+      "Entity manager",
+      "Two tables"
+    ],
+    "related": [
+      "idempotent-nestjs-webhooks",
+      "optimistic-vs-pessimistic-locking"
+    ],
+    "source": "https://typeorm.io/docs/advanced-topics/transactions/",
+    "status": "draft",
+    "demo": {
+      "reset": "Store a receipt",
+      "action": "Fail the second insert",
+      "before": [
+        "Save",
+        "One connection",
+        "Commit both"
+      ],
+      "after": [
+        "Save",
+        "Error",
+        "Rollback both"
+      ],
+      "note": "The exception crosses the callback boundary. Neither write survives."
+    }
+  },
+  {
+    "title": "Optimistic vs pessimistic locking in PostgreSQL",
+    "slug": "optimistic-vs-pessimistic-locking",
+    "category": "Database Engineering",
+    "project": "mitgo",
+    "tags": [
+      "Concurrency",
+      "PostgreSQL"
+    ],
+    "keyword": "optimistic vs pessimistic locking",
+    "intent": "Choose a conflict strategy",
+    "description": "Use version checks for long edits and row locks for short critical sections. Compare how each handles a stale reservation.",
+    "nodes": [
+      "Editor",
+      "Version check",
+      "Commit"
+    ],
+    "related": [
+      "prevent-double-booking-postgresql",
+      "concurrent-postgresql-updates"
+    ],
+    "source": "https://www.postgresql.org/docs/current/explicit-locking.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Save a revision",
+      "action": "Edit in another tab",
+      "before": [
+        "Sends v3",
+        "Matches v3",
+        "Save v4"
+      ],
+      "after": [
+        "Sends v3",
+        "Already v4",
+        "Conflict"
+      ],
+      "note": "The editor must reconcile with the newer revision before saving."
+    }
+  },
+  {
+    "title": "Designing a ride-sharing dispatch system",
+    "slug": "ride-sharing-system-design",
+    "category": "Engineering Case Studies",
+    "project": "mitgo",
+    "tags": [
+      "System design",
+      "Redis",
+      "Realtime"
+    ],
+    "keyword": "ride sharing system design",
+    "intent": "Trace a dispatch decision",
+    "description": "Separate proximity search from a durable assignment. Follow two ride requests as they compete for one available driver.",
+    "nodes": [
+      "Redis GEO",
+      "Offer",
+      "Assignment"
+    ],
+    "related": [
+      "socket-io-gps-tracking",
+      "prevent-double-booking-postgresql"
+    ],
+    "source": "https://redis.io/docs/latest/commands/geosearch/",
+    "status": "draft",
+    "demo": {
+      "reset": "Offer a ride",
+      "action": "Add another rider",
+      "before": [
+        "1 candidate",
+        "1 offer",
+        "1 driver"
+      ],
+      "after": [
+        "1 candidate",
+        "2 offers",
+        "1 driver"
+      ],
+      "note": "Only one active assignment can commit for the driver."
+    }
+  },
+  {
+    "title": "Payment failures in distributed systems",
+    "slug": "distributed-payment-failures",
+    "category": "Payment Engineering",
+    "project": "aunest",
+    "tags": [
+      "Payments",
+      "Workflows"
+    ],
+    "keyword": "distributed payment failures",
+    "intent": "Reconcile an unknown payment",
+    "description": "A timeout leaves the payment outcome uncertain. Model a pending operation, safe retries and a reconciliation path.",
+    "nodes": [
+      "Checkout",
+      "Provider",
+      "Reconciliation"
+    ],
+    "related": [
+      "stripe-authorization-vs-capture",
+      "idempotent-nestjs-webhooks"
+    ],
+    "source": "https://docs.stripe.com/api/idempotent_requests",
+    "status": "draft",
+    "demo": {
+      "reset": "Collect payment",
+      "action": "Lose the response",
+      "before": [
+        "Attempt A",
+        "Confirmed",
+        "Paid"
+      ],
+      "after": [
+        "Attempt A",
+        "Unknown",
+        "Check status"
+      ],
+      "note": "A missing response triggers reconciliation with the same provider reference."
+    }
+  },
+  {
+    "title": "Verify Razorpay webhooks in NestJS",
+    "slug": "razorpay-webhook-verification",
+    "category": "Payment Engineering",
+    "project": "aunest",
+    "tags": [
+      "Webhooks",
+      "NestJS",
+      "Payments"
+    ],
+    "keyword": "Razorpay webhook verification",
+    "intent": "Validate incoming payment events",
+    "description": "Preserve the signed bytes in NestJS, verify a Razorpay delivery with the SDK and check its order before applying any credit.",
+    "nodes": [
+      "Raw body",
+      "SDK verification",
+      "Order check"
+    ],
+    "related": [
+      "idempotent-nestjs-webhooks",
+      "distributed-payment-failures"
+    ],
+    "source": "https://razorpay.com/docs/webhooks/validate-test/",
+    "status": "draft",
+    "demo": {
+      "reset": "Verify delivery",
+      "action": "Modify signed bytes",
+      "before": [
+        "Original",
+        "Valid",
+        "Check order"
+      ],
+      "after": [
+        "Changed",
+        "Invalid",
+        "Stop"
+      ],
+      "note": "The signature depends on the original bytes. Reject the changed delivery before processing."
+    }
+  },
+  {
+    "title": "Persistent multi-step React forms",
+    "slug": "persistent-react-forms",
+    "category": "Frontend Engineering",
+    "project": "travel-buddy",
+    "tags": [
+      "React",
+      "Zustand"
+    ],
+    "keyword": "persistent multi step React form",
+    "intent": "Resume interrupted onboarding",
+    "description": "Restore a listing draft after a refresh. Version stored fields and resolve conflicts when another tab edits the same record.",
+    "nodes": [
+      "Form",
+      "Draft storage",
+      "Resume"
+    ],
+    "related": [
+      "zustand-vs-tanstack-query",
+      "multi-tenant-saas-postgresql"
+    ],
+    "source": "https://zustand.docs.pmnd.rs/reference/middlewares/persist.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Resume draft",
+      "action": "Edit in a second tab",
+      "before": [
+        "Revision 3",
+        "Revision 3",
+        "Restore"
+      ],
+      "after": [
+        "Revision 3",
+        "Revision 4",
+        "Resolve edits"
+      ],
+      "note": "The stored revision is behind the server. Protect both edits until the user resolves the difference."
+    }
+  },
+  {
+    "title": "Stream AI responses with server-sent events",
+    "slug": "stream-ai-responses-sse",
+    "category": "AI Engineering",
+    "project": "travel-buddy",
+    "tags": [
+      "AI",
+      "Streams",
+      "Realtime"
+    ],
+    "keyword": "stream AI responses SSE",
+    "intent": "Build a resumable response",
+    "description": "Deliver text and structured results over SSE. Recover a disconnected stream with event IDs and a terminal message.",
+    "nodes": [
+      "Agent",
+      "SSE stream",
+      "React UI"
+    ],
+    "related": [
+      "google-adk-tool-calling",
+      "socket-io-gps-tracking"
+    ],
+    "source": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+    "status": "draft",
+    "demo": {
+      "reset": "Finish the stream",
+      "action": "Disconnect after card",
+      "before": [
+        "Room event",
+        "Event 19",
+        "Complete"
+      ],
+      "after": [
+        "Room event",
+        "Replay 19",
+        "One card"
+      ],
+      "note": "Resume after event 18 and deduplicate any repeated events."
+    }
+  },
+  {
+    "title": "Geolocation search with PostgreSQL and PostGIS",
+    "slug": "postgresql-geolocation-search",
+    "category": "Database Engineering",
+    "project": "travel-buddy",
+    "tags": [
+      "PostgreSQL",
+      "PostGIS"
+    ],
+    "keyword": "PostgreSQL geolocation search",
+    "intent": "Build a nearby search",
+    "description": "Filter places by distance in meters, order the matches and check the geography index with a real execution plan.",
+    "nodes": [
+      "Coordinates",
+      "Radius filter",
+      "Ranked places"
+    ],
+    "related": [
+      "postgresql-indexing-explain-analyze",
+      "ride-sharing-system-design"
+    ],
+    "source": "https://postgis.net/docs/ST_DWithin.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Search nearby",
+      "action": "Narrow the radius",
+      "before": [
+        "Place at 2 km",
+        "5 km",
+        "Included"
+      ],
+      "after": [
+        "Place at 2 km",
+        "1 km",
+        "Excluded"
+      ],
+      "note": "Only candidates inside the radius proceed to distance ordering."
+    }
+  },
+  {
+    "title": "Deploy NestJS services with Docker and Amazon ECS",
+    "slug": "deploy-nestjs-docker-ecs",
+    "category": "DevOps and Cloud",
+    "project": "",
+    "tags": [
+      "Docker",
+      "AWS",
+      "NestJS"
+    ],
+    "keyword": "deploy NestJS Docker AWS",
+    "intent": "Roll out a service safely",
+    "description": "Build a reproducible container, test readiness and plan a reversible deployment when new tasks cannot serve traffic.",
+    "nodes": [
+      "Container",
+      "ECS tasks",
+      "Load balancer"
+    ],
+    "related": [
+      "nginx-grpc-api-gateway",
+      "nestjs-grpc-redis"
+    ],
+    "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Deploy a version",
+      "action": "Fail readiness",
+      "before": [
+        "Image B",
+        "Healthy",
+        "Route to B"
+      ],
+      "after": [
+        "Image B",
+        "Unhealthy",
+        "Keep A"
+      ],
+      "note": "The example assumes an existing healthy deployment and rollback enabled."
+    }
+  },
+  {
+    "title": "NGINX as a gRPC API gateway",
+    "slug": "nginx-grpc-api-gateway",
+    "category": "DevOps and Cloud",
+    "project": "",
+    "tags": [
+      "NGINX",
+      "gRPC"
+    ],
+    "keyword": "NGINX gRPC gateway",
+    "intent": "Route an RPC through a gateway",
+    "description": "Route a unary RPC through NGINX without changing its method path. Check upstream protocol, deadlines and error visibility.",
+    "nodes": [
+      "RPC client",
+      "NGINX",
+      "Upstream"
+    ],
+    "related": [
+      "nestjs-grpc-redis",
+      "grpc-vs-rest-microservices"
+    ],
+    "source": "https://nginx.org/en/docs/http/ngx_http_grpc_module.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Route an RPC",
+      "action": "Delay the upstream",
+      "before": [
+        "GetRide",
+        "Path matched",
+        "Response"
+      ],
+      "after": [
+        "GetRide",
+        "Read timeout",
+        "No response"
+      ],
+      "note": "The gateway stops waiting after a silent interval. The caller still needs its own deadline."
+    }
+  },
+  {
+    "title": "Appointment booking with PostgreSQL ranges",
+    "slug": "appointment-booking-system",
+    "category": "System Design",
+    "project": "naibeau",
+    "tags": [
+      "PostgreSQL",
+      "Concurrency"
+    ],
+    "keyword": "appointment booking system design",
+    "intent": "Stop overlapping appointments",
+    "description": "Use half-open time ranges to allow back-to-back bookings while excluding overlapping appointments for the same staff member.",
+    "nodes": [
+      "Calendar",
+      "Time range",
+      "Staff schedule"
+    ],
+    "related": [
+      "prevent-double-booking-postgresql",
+      "multi-tenant-saas-postgresql"
+    ],
+    "source": "https://www.postgresql.org/docs/current/rangetypes.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Book at 11",
+      "action": "Start at 10.45",
+      "before": [
+        "10 to 11",
+        "11 to 12",
+        "Allowed"
+      ],
+      "after": [
+        "10 to 11",
+        "10.45 to 12",
+        "Overlap"
+      ],
+      "note": "A shared endpoint is valid. An interval that starts before the other one ends is rejected."
+    }
+  },
+  {
+    "title": "Zustand vs TanStack Query for shared state",
+    "slug": "zustand-vs-tanstack-query",
+    "category": "Frontend Engineering",
+    "project": "dtep",
+    "tags": [
+      "React",
+      "Zustand"
+    ],
+    "keyword": "Zustand vs TanStack Query",
+    "intent": "Separate draft and server state",
+    "description": "Decide where to store selected container IDs and current availability. Handle a refetch that removes a selected item.",
+    "nodes": [
+      "Local cart",
+      "Query cache",
+      "Server"
+    ],
+    "related": [
+      "persistent-react-forms",
+      "redis-cache-invalidation"
+    ],
+    "source": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults",
+    "status": "draft",
+    "demo": {
+      "reset": "Select three items",
+      "action": "Assign one elsewhere",
+      "before": [
+        "3 selected",
+        "3 available",
+        "Ready"
+      ],
+      "after": [
+        "3 selected",
+        "2 available",
+        "Review 1"
+      ],
+      "note": "Keep the three local selections and surface the missing availability."
+    }
+  },
+  {
+    "title": "PostgreSQL indexing with EXPLAIN ANALYZE",
+    "slug": "postgresql-indexing-explain-analyze",
+    "category": "Database Engineering",
+    "project": "netparts",
+    "tags": [
+      "PostgreSQL",
+      "Indexes"
+    ],
+    "keyword": "PostgreSQL EXPLAIN ANALYZE",
+    "intent": "Evaluate a query plan",
+    "description": "Match a composite index to a filtered catalogue query. Inspect row estimates, sorting and buffer use before keeping it.",
+    "nodes": [
+      "Predicate",
+      "Index scan",
+      "Top results"
+    ],
+    "related": [
+      "postgresql-denormalization-redis",
+      "postgresql-geolocation-search"
+    ],
+    "source": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Filter a supplier",
+      "action": "Add ordered index",
+      "before": [
+        "Supplier 42",
+        "Scan and sort",
+        "First 20"
+      ],
+      "after": [
+        "Supplier 42",
+        "Ordered scan",
+        "First 20"
+      ],
+      "note": "This illustrative plan avoids a separate sort. Check the real planner before keeping an index."
+    }
+  },
+  {
+    "title": "Reliable notifications with a transactional outbox",
+    "slug": "transactional-outbox-notifications",
+    "category": "System Design",
+    "project": "dtep",
+    "tags": [
+      "Workflows",
+      "BullMQ"
+    ],
+    "keyword": "reliable notification system",
+    "intent": "Close the gap between commit and send",
+    "description": "Commit an order change and its notification together, then relay the event with retries and a stable deduplication key.",
+    "nodes": [
+      "Order write",
+      "Outbox",
+      "Delivery"
+    ],
+    "related": [
+      "nestjs-bullmq-background-jobs",
+      "order-state-machine"
+    ],
+    "source": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+    "status": "draft",
+    "demo": {
+      "reset": "Notify once",
+      "action": "Stop the relay",
+      "before": [
+        "Ready",
+        "Event saved",
+        "Sent"
+      ],
+      "after": [
+        "Ready",
+        "Lease expires",
+        "Retry"
+      ],
+      "note": "A committed event survives the crash. A retry must still use its original delivery identity."
+    }
+  }
+]

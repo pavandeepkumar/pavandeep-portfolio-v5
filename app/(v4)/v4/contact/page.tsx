@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import EmailDraft from '@/app/EmailDraft'
 import { Button } from '@/v4/components/ui/button'
 import { Input } from '@/v4/components/ui/input'
@@ -37,12 +38,12 @@ export default function ContactPage() {
               <div>
                 <h3 className="font-bold text-lg">Direct Email</h3>
                 <p className="text-muted-foreground">Always ready for a technical chat.</p>
-                <a
+                <Link
                   href={siteConfig.links.email}
                   className="text-primary font-medium hover:underline mt-1 block"
                 >
                   {siteConfig.links.email.replace('mailto:', '')}
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -64,14 +65,14 @@ export default function ContactPage() {
               <div>
                 <h3 className="font-bold text-lg">LinkedIn</h3>
                 <p className="text-muted-foreground">Professional network and insights.</p>
-                <a
+                <Link
                   href={siteConfig.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary font-medium hover:underline mt-1 block"
                 >
                   linkedin.com/in/pavandeepkumar
-                </a>
+                </Link>
               </div>
             </div>
           </div>

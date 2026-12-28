@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React, { useState } from 'react';
 import { Check } from 'lucide-react';
 import { profileData } from '../../data/profile';
@@ -104,22 +105,22 @@ export const ContactSection: React.FC = () => {
         {/* Direct channels */}
         <div className="lg:col-span-5">
           <p className="eyebrow">Email</p>
-          <a
+          <Link
             href={`mailto:${profileData.contacts.email}`}
             className="mt-2 block break-all font-serif text-2xl text-ink transition-colors hover:text-accent sm:text-[28px]"
           >
             {profileData.contacts.email}
-          </a>
+          </Link>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <button type="button" onClick={copyEmail} className="font-mono text-xs text-muted hover:text-ink" aria-live="polite">
               {copied ? 'copied ✓' : 'copy address'}
             </button>
-            <a href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="link">
+            <Link href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="link">
               LinkedIn ↗
-            </a>
-            <a href={profileData.contacts.github} target="_blank" rel="noopener noreferrer" className="link">
+            </Link>
+            <Link href={profileData.contacts.github} target="_blank" rel="noopener noreferrer" className="link">
               GitHub ↗
-            </a>
+            </Link>
           </div>
 
           <dl className="mt-6 grid grid-cols-2 gap-2">

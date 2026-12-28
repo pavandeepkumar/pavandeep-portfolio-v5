@@ -1,0 +1,36 @@
+## The decision
+
+A traveller wants nearby places within walking distance. Matching a city name misses places just across a boundary, while sorting the entire catalogue by distance wastes work. Start with the geometry of the question and specify units.
+
+<Experiment />
+
+## Filter by radius before ranking
+
+1. Use a geography point column in SRID 4326 and build a GiST index. Validate longitude and latitude ranges at the API boundary. Longitude comes first when constructing a point.
+2. Use ST_DWithin on geography values with a radius in meters. Bound the radius and enforce listing visibility in the same query. Keep the indexed expression consistent with the column.
+3. Order the reduced candidate set by distance and a deterministic identifier for ties. Return a limited projection. Approximate walking distance and actual route time are separate product features.
+
+~~~sql
+CREATE INDEX places_location ON places USING gist (location);
+WITH target AS (
+  SELECT ST_SetSRID(ST_MakePoint($1, $2), 4326)::geography AS p
+)
+SELECT id, ST_Distance(location, p) AS meters
+FROM places, target
+WHERE published AND ST_DWithin(location, p, $3)
+ORDER BY meters, id LIMIT 20;
+~~~
+
+## Costs and safeguards
+
+A simple distance formula can work for a small dataset. A geography index helps selective radius queries but consumes storage and write capacity. Avoid storing precise search origins in analytics logs and check actual plan choices at several radii.
+
+## Test the failure path
+
+Seed a point inside the radius, one outside and two equally distant points. Swap the inputs deliberately and confirm validation where possible. Compare a broad regional search with a short local search under EXPLAIN.
+
+## Frequently asked questions
+
+### Why does the planner sometimes scan the whole table?
+
+A small table or a radius covering most rows may make a scan cheaper. Inspect row counts and buffers before forcing an index.

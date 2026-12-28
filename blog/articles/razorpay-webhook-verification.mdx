@@ -1,0 +1,35 @@
+## The decision
+
+A payment webhook reaches a NestJS endpoint with a valid provider signature. Parsing it and then serializing the object again can change whitespace or key order. Signature verification needs the original byte sequence and the correct webhook secret.
+
+<Experiment />
+
+## Verify before applying a business effect
+
+1. Enable raw body capture on the Nest application. Set an appropriate request size limit and read the signature from the expected header. A missing signature or missing bytes should end processing.
+2. Use the official Node SDK utility with the raw body, configured webhook secret and supplied signature. Keep secrets outside source control. The excerpt assumes a RawBodyRequest and imported SDK helper.
+3. After verification validate the event type, merchant account, provider order, amount and currency. Insert the event ID from the delivery into a durable inbox and guard the credit separately by payment identity.
+
+~~~ts
+const app = await NestFactory.create(AppModule, { rawBody: true })
+// In the controller, with a configured webhook secret
+const signature = req.get('x-razorpay-signature')
+if (!req.rawBody || !signature ||
+    !validateWebhookSignature(req.rawBody, signature, secret)) {
+  throw new UnauthorizedException()
+}
+~~~
+
+## Costs and safeguards
+
+Authenticity and deduplication answer different questions. A real provider can retry a valid event. Keep verification fast, acknowledge only durable acceptance and plan how old deliveries will be verified during a secret rotation.
+
+## Test the failure path
+
+Use a provider test fixture and verify the original bytes. Change one whitespace character while retaining the previous signature and expect rejection. Deliver the original twice and check for one financial effect.
+
+## Frequently asked questions
+
+### Is the webhook secret the checkout key?
+
+Configure the secret specifically for the webhook endpoint. Keep test and live delivery configuration separate.

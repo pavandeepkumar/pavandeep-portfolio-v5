@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Frame, { seo } from '@/v6/Frame'
 import { name, bio, years, projects, craft, profiles } from '@/v6/content'
 import { Artwork, Illustration, arrow, out, badge } from '@/v6/ui'
@@ -28,9 +29,9 @@ export default function Home() {
           </h1>
           <p>I build web apps and the systems behind them, from ride matching to AI trip planning.</p>
           <div className="cta">
-            <a className="btn" href="/projects/">
+            <Link className="btn" href="/projects/">
               View projects {arrow}
-            </a>
+            </Link>
             <ReviewButton />
             <CopyEmail />
           </div>
@@ -38,30 +39,30 @@ export default function Home() {
         <img width="1376" height="1108" src="/assets/developer-blue.webp" alt="" fetchPriority="high" />
       </section>
       <section className="highlights" aria-label="Career highlights">
-        <a className="milestone" href="/experience/">
+        <Link className="milestone" href="/experience/">
           <Illustration index={9} />
           <span>
             <strong>{years}+ years</strong>of experience
           </span>
           {out}
-        </a>
-        <a className="milestone" href="/projects/">
+        </Link>
+        <Link className="milestone" href="/projects/">
           <Illustration index={24} />
           <span>
             <strong>15+ projects</strong>shipped
           </span>
           {out}
-        </a>
+        </Link>
         <div className="stations" role="group" aria-label="Browse projects by technology">
           {Object.entries(marks).map(([tech, mark]) => (
-            <a
+            <Link
               key={tech}
               href={'/projects/?q=' + encodeURIComponent(tech)}
               aria-label={'View ' + tech + ' projects'}
             >
               <svg viewBox="0 0 32 32" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mark }} />
               {tech}
-            </a>
+            </Link>
           ))}
         </div>
       </section>
@@ -70,9 +71,9 @@ export default function Home() {
           <h2 id="selected-title">
             Selected projects<em>.</em>
           </h2>
-          <a href="/projects/">
+          <Link href="/projects/">
             All {projects.length} projects {arrow}
-          </a>
+          </Link>
         </div>
         <div className="demo-grid">
           {projects
@@ -92,7 +93,7 @@ export default function Home() {
           <h2 id="study-title">
             Learn with me<em>.</em>
           </h2>
-          <a href="/learn/">Open the lab {arrow}</a>
+          <Link href="/learn/">Open the lab {arrow}</Link>
         </div>
         <div className="lessons">
           <article className="systems">
@@ -101,8 +102,8 @@ export default function Home() {
             <h3>SystemCraft</h3>
             <p>Send a burst of traffic, stop a server and watch the load shift.</p>
             <div>
-              <a href="/learn/">Try the simulator {arrow}</a>
-              <a href={craft}>SystemCraft {out}</a>
+              <Link href="/learn/">Try the simulator {arrow}</Link>
+              <Link href={craft}>SystemCraft {out}</Link>
             </div>
           </article>
           <article className="videos">
@@ -111,12 +112,13 @@ export default function Home() {
             <h3>Easy Explain Tech</h3>
             <p>See how everyday technology works in short, visual explanations.</p>
             <div>
-              <a href={profiles.YouTube}>YouTube {out}</a>
-              <a href={profiles.Instagram}>Instagram {out}</a>
+              <Link href={profiles.YouTube}>YouTube {out}</Link>
+              <Link href={profiles.Instagram}>Instagram {out}</Link>
             </div>
           </article>
         </div>
       </section>
+      <Link className="teaser" href="/blog/">Engineering blog <b>Explore visual guides</b> {arrow}</Link>
     </Frame>
   )
 }

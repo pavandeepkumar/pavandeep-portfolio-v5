@@ -40,18 +40,18 @@ export function ProductDetail({ product }: ProductDetailProps) {
           <div className="flex flex-wrap gap-3">
             {product.links.github && (
               <Button size="lg" variant="outline" asChild>
-                <a href={product.links.github} target="_blank" rel="noopener noreferrer">
+                <Link href={product.links.github} target="_blank" rel="noopener noreferrer">
                   <Github className="mr-2 h-5 w-5" />
                   Source Code
-                </a>
+                </Link>
               </Button>
             )}
             {product.links.live && (
               <Button size="lg" asChild>
-                <a href={product.links.live} target="_blank" rel="noopener noreferrer">
+                <Link href={product.links.live} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="mr-2 h-5 w-5" />
                   Live Preview
-                </a>
+                </Link>
               </Button>
             )}
           </div>

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Frame, { seo } from '@/v6/Frame'
 import { name, years, profiles, roles, email } from '@/v6/content'
 import { badge, out, arrow, cv, Tags } from '@/v6/ui'
@@ -28,9 +29,9 @@ export default function Experience() {
           </p>
           <div className="cta">
             {cv}
-            <a className="btn" href={'mailto:' + email}>
+            <Link className="btn" href={'mailto:' + email}>
               Let’s talk {out}
-            </a>
+            </Link>
           </div>
         </div>
         <div>
@@ -50,7 +51,7 @@ export default function Experience() {
               'AI tool calling',
             ]}
           />
-          <a href={profiles.LinkedIn}>LinkedIn {out}</a>
+          <Link href={profiles.LinkedIn}>LinkedIn {out}</Link>
         </div>
       </div>
       <h2 className="company">Devstree IT Services Pvt. Ltd.</h2>
@@ -61,9 +62,9 @@ export default function Experience() {
             <h3>{role}</h3>
             <p>{desc}</p>
             {id && (
-              <a href={'/projects/' + id + '/'}>
+              <Link href={'/projects/' + id + '/'}>
                 See {title} {arrow}
-              </a>
+              </Link>
             )}
           </div>
         </div>

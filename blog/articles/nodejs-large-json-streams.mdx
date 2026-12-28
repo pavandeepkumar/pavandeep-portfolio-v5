@@ -1,0 +1,39 @@
+## The decision
+
+A supplier sends a catalogue larger than the importer’s comfortable heap budget. Reading bytes incrementally helps only if parsing and database writes are bounded too. A list of unresolved promises can consume the memory saved by streaming.
+
+<Experiment />
+
+## Choose a record boundary first
+
+1. Agree on NDJSON, where each nonempty line contains a JSON value. A JSON array spanning the whole file requires a streaming array parser. Splitting chunks on commas will corrupt strings and nested objects.
+2. Use a line reader with a fixed batch limit. Await persistence before taking the next batch. The example assumes a trusted upper bound on each line and an idempotent writeBatch function.
+3. Commit each batch with a checkpoint keyed by feed revision and row identity. On malformed data record the line number and a sanitized reason. Decide whether to stop or quarantine based on the feed contract.
+
+~~~js
+const lines = createInterface({ input: createReadStream(file), crlfDelay: Infinity })
+let rows = []
+for await (const line of lines) {
+  if (!line.trim()) continue
+  rows.push(validate(JSON.parse(line)))
+  if (rows.length === 250) {
+    await writeBatch(rows)
+    rows = []
+  }
+}
+if (rows.length) await writeBatch(rows)
+~~~
+
+## Costs and safeguards
+
+Larger batches reduce round trips but increase rollback work. Limit individual record size before buffering untrusted input and reject unexpected fields. For whole-file atomicity, write to staging and switch the visible revision after validation.
+
+## Test the failure path
+
+Use 251 records, a multibyte label split across chunks and one broken line. Delay the database and monitor outstanding writes. Restart after a committed batch and compare unique record counts.
+
+## Frequently asked questions
+
+### Will a stream always use constant memory?
+
+Only with bounded records and downstream work. A single enormous line or an unbounded producer queue can still exhaust the process.

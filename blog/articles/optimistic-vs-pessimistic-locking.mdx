@@ -1,0 +1,31 @@
+## The decision
+
+A dispatcher leaves an edit form open while another operator updates the same ride. Holding a database lock throughout that thinking time would occupy a connection and block work. A final-seat transaction, by contrast, makes a short decision that may benefit from waiting.
+
+<Experiment />
+
+## Decide who pays for contention
+
+1. Return a revision with the editable fields. On save compare the submitted revision to the current revision while enforcing ownership. If no row matches, reload the current state and let the editor reconcile changes.
+2. For a short decision that must inspect the latest data, begin a transaction and select the row FOR UPDATE. Validate, write and commit without waiting on a remote API or user.
+3. Set a lock wait policy and retry only when the command remains valid. Lock multiple resources in a consistent order. Expose a conflict to the reader when silently retrying would overwrite their intent.
+
+~~~sql
+UPDATE rides SET pickup = $1, revision = revision + 1
+WHERE id = $2 AND owner_id = $3 AND revision = $4
+RETURNING revision;
+~~~
+
+## Costs and safeguards
+
+Optimistic checks avoid waiting during user edits at the cost of rejected stale attempts. Pessimistic locking queues conflicting work and can deadlock. Track conflict frequency and wait duration separately before choosing a default.
+
+## Test the failure path
+
+Save two edits with the same revision and verify only one succeeds. For the lock variant pause the first transaction and check that the second waits or reaches its configured timeout. Repeat after rollback.
+
+## Frequently asked questions
+
+### Can a timestamp replace the revision?
+
+Only if every write advances it reliably at the required precision. An integer revision is easier to reason about in a concurrency test.

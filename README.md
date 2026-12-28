@@ -40,3 +40,7 @@ pnpm start --hostname 127.0.0.1 --port 3002
 With the production server running, use `node scripts/check-portfolio.mjs` in a second terminal. It checks version routes, local links, previews, indexing rules and the v6 alias.
 
 For a future Vercel deployment use the repository root and the Next.js framework preset. Remove old Vite or v6 build and output overrides. No separate project or build command is needed for an archive.
+
+## Engineering blog
+
+Open /blog/ in development to review drafts. Use the catalogue and matching MDX files under blog. See docs/ARTICLE_TEMPLATE.md for the review process and docs/BLOG_MASTER_PLAN.md for outlines. Run pnpm test for content checks. Leave BLOG_PREVIEW unset in any hosted environment. Drafts are excluded from the default production build, RSS and sitemap.

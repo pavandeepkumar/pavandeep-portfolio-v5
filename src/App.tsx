@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
@@ -22,12 +23,12 @@ const openResume = () => {
 export default function App() {
   return (
     <div className="min-h-screen bg-bg text-body">
-      <a
+      <Link
         href="#projects"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-ink focus:px-3 focus:py-2 focus:text-bg"
       >
         Skip to work
-      </a>
+      </Link>
 
       <Navbar onOpenResume={openResume} />
 

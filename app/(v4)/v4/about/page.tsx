@@ -113,12 +113,12 @@ export default function AboutPage() {
             </p>
           </div>
           <Button variant="outline" className="rounded-full" asChild>
-            <a
+            <Link
               href="https://drive.google.com/file/d/1HFs8q56v4iO6ya9bCt45zmfgLf0ajRUH/view"
               target="_blank"
             >
               Download Resume
-            </a>
+            </Link>
           </Button>
         </div>
 

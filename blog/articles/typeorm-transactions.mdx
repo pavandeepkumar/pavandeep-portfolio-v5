@@ -1,0 +1,35 @@
+## The decision
+
+A local investment instruction needs a receipt and a matching ledger entry. If one repository uses a transaction and another uses its default connection, an exception can leave half the intended result. The boundary is the database connection used by each operation.
+
+<Experiment />
+
+## Follow the manager through every call
+
+1. Validate the request and create a stable operation ID. Add a unique constraint on that identity within the correct account scope. Keep external provider calls separate from local persistence.
+2. Pass the transaction manager into helpers or obtain every repository from it. Await all writes before the callback returns. Propagate an error so the transaction rolls back.
+3. Return the committed identifier to the caller. If the response is lost, a retry should find the existing operation and verify its amount and owner before reusing it.
+
+~~~ts
+const receipt = await dataSource.transaction(async manager => {
+  const saved = await manager.getRepository(Receipt).save(input)
+  await manager.getRepository(Entry).insert({
+    receiptId: saved.id, amount: saved.amount
+  })
+  return saved
+})
+~~~
+
+## Costs and safeguards
+
+A QueryRunner gives explicit control of the connection but requires release on every path. The callback API fits short writes. Minimize time holding pooled connections and derive account ownership from the authenticated principal.
+
+## Test the failure path
+
+Force a constraint violation on the second insert. Query the database from a fresh connection and expect neither row. Repeat with a helper intentionally using the wrong manager to ensure the test detects a leaked write.
+
+## Frequently asked questions
+
+### Does a transaction roll back a payment provider call?
+
+Only work participating in the database transaction rolls back. Reconcile an external effect using its own identifier and provider state.

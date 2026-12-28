@@ -1,0 +1,33 @@
+## The decision
+
+A passenger opens a ride while another passenger books its final seat. A nearby cache can answer a browsing question quickly. Only the booking service knows whether it can still accept a passenger. Naming these two operations separately prevents a caller from treating a search result as permission to book.
+
+<Experiment />
+
+## Separate the read from the command
+
+1. Define a protobuf message with a ride ID and an explicit revision. Keep wire field numbers stable and reserve numbers for removed fields. Generate matching client types or bind the same proto file on both sides.
+2. Bind the query to a NestJS handler. The illustrative reader loads a tenant-scoped summary from Redis, falling back to the authoritative store on a miss. A missing ride should become an explicit RPC error.
+3. Send reservations to a separate command that checks current capacity in a transaction. Give every RPC a deadline and make a retried command carry its original request ID.
+
+~~~ts
+@GrpcMethod('Rides', 'GetSummary')
+getSummary(input: RideKey, metadata: Metadata) {
+  const scope = this.identity.requireScope(metadata)
+  return this.reader.lookup(scope, input.rideId)
+}
+~~~
+
+## Costs and safeguards
+
+A direct database read avoids stale summaries. A cache helps repeated lookups but adds invalidation and another timeout. Derive scope from an authenticated caller and keep private passenger fields out of the projection.
+
+## Test the failure path
+
+Seed one free seat in Redis and none in the database. A search may show one seat while the reservation must fail. Repeat with Redis unavailable and check that fallback work respects the original deadline.
+
+## Frequently asked questions
+
+### Can Redis publish the booking decision?
+
+It can distribute updates after commit. A subscriber that was offline still needs a way to reconstruct the current state.

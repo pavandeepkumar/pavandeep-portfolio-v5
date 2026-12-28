@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Zap } from 'lucide-react';
 import { Container } from './Section';
@@ -100,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               floating ? 'h-14 max-w-none! sm:px-5!' : 'h-16'
             }`}
           >
-            <a href="#hero" className="group flex items-center gap-2.5 text-ink" onClick={() => setMenuOpen(false)}>
+            <Link href="#hero" className="group flex items-center gap-2.5 text-ink" onClick={() => setMenuOpen(false)}>
               <span className="whitespace-nowrap font-serif text-[21px] leading-none">Pavandeep Kumar</span>
               <span
                 className={`hidden whitespace-nowrap font-mono text-[11px] text-faint transition-all duration-300 xl:inline ${
@@ -109,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               >
                 engineer, Ahmedabad
               </span>
-            </a>
+            </Link>
 
             <nav
               ref={navRef}
@@ -127,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
-                  <a
+                  <Link
                     key={link.id}
                     ref={(el) => {
                       linkRefs.current[link.id] = el;
@@ -143,7 +144,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                   >
                     {isActive && <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />}
                     {link.label}
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
@@ -219,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                     className="anim-in border-b border-line"
                     style={{ '--d': `${i * 60}ms` } as React.CSSProperties}
                   >
-                    <a
+                    <Link
                       href={`#${link.id}`}
                       onClick={() => setMenuOpen(false)}
                       className="group flex items-baseline justify-between py-4 text-ink"
@@ -228,7 +229,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
                         {link.label}
                       </span>
                       <span className="font-mono text-xs text-faint">{String(i + 1).padStart(2, '0')}</span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ol>

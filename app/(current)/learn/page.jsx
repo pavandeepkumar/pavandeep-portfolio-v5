@@ -1,12 +1,14 @@
+import Link from 'next/link'
+import { ArrowRight, ArrowUpRight, BookOpen, Play, Instagram } from 'lucide-react'
 import Frame, { seo } from '@/v6/Frame'
 import { name, craft, profiles, person } from '@/v6/content'
-import { out } from '@/v6/ui'
 import Lab from './Lab'
+import s from './learn.module.css'
 
 export const metadata = seo(
   '/learn/',
   'Learn system design with ' + name,
-  'Explore SystemCraft simulations and Easy Explain Tech videos by Pavandeep Kumar. Try a load balancing exercise in your browser.',
+  'Experiment with load balancing in a live simulation, read visual engineering guides and watch Easy Explain Tech videos by Pavandeep Kumar.',
 )
 
 export default function Learn() {
@@ -19,20 +21,26 @@ export default function Learn() {
   }
   return (
     <Frame metadata={metadata} entity={entity}>
-      <h1>
-        Learn with me<em>.</em>
-      </h1>
-      <Lab />
-      <div className="story">
-        <h2>Easy Explain Tech</h2>
-        <div>
-          <p>I explain how technology works in short videos. Follow along on YouTube or Instagram.</p>
-          <div className="cta">
-            <a href={profiles.YouTube}>YouTube {out}</a>
-            <a href={profiles.Instagram}>Instagram {out}</a>
-          </div>
-        </div>
+      <div className={s.heading}>
+        <h1>Learn with me<em>.</em></h1>
+        <p>Try a simulation, watch a short video or dive into a technical guide.</p>
       </div>
+      <Lab />
+      <section className={s.resources} aria-label="More ways to learn">
+        <article>
+          <span className={s.eyebrow}><Play/> Short videos</span>
+          <h2>Easy Explain Tech</h2>
+          <p>Everyday tech explained in bite-sized videos.</p>
+          <div><Link href={profiles.YouTube}>YouTube <ArrowUpRight/></Link>
+            <Link href={profiles.Instagram}><Instagram/>Instagram</Link></div>
+        </article>
+        <article>
+          <span className={s.eyebrow}><BookOpen/> Visual guides</span>
+          <h2>Engineering blog</h2>
+          <p>Trace real problems with diagrams and code examples.</p>
+          <div><Link href="/blog/">Browse guides <ArrowRight/></Link></div>
+        </article>
+      </section>
     </Frame>
   )
 }

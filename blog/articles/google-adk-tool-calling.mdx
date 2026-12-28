@@ -1,0 +1,37 @@
+## The decision
+
+A travel assistant can write a confident answer even when the inventory service has no current quote. A useful tool contract lets the agent distinguish an available room from missing evidence, and lets the interface render the price independently of generated prose.
+
+<Experiment />
+
+## Make the tool answer a narrow question
+
+1. Expose one lookup with typed dates and a listing identifier. Inject the authorized inventory client on the server. Keep unrestricted query strings, customer identity and arbitrary destinations out of the model-facing interface.
+2. Return an explicit status and a price in minor units with its currency and quote ID. Register the function in the ADK agent’s tools list. A tool failure needs a different result from a confirmed sellout.
+3. Validate tool output before building the room card. Display numeric fields from that validated response and require a fresh quote before a booking action.
+
+~~~python
+def room_quote(listing_id: str, arrival: str) -> dict:
+    """Find an authorized quote for one listing and arrival date."""
+    day = date.fromisoformat(arrival)
+    quote = inventory.lookup(listing_id, day)
+    if quote is None:
+        return {"status": "unavailable"}
+    return quote.public_fields()
+
+agent = Agent(name="concierge", model=model_id, tools=[room_quote])
+~~~
+
+## Costs and safeguards
+
+A fixed search form costs fewer model calls and suits exact queries. Tool calling helps with ambiguous requests but introduces extra latency. Cap tool calls per turn and treat listing descriptions as untrusted content.
+
+## Test the failure path
+
+Return an empty result, a timeout and a listing with misleading instructions. Assert that no numeric price appears without a valid quote, and that a different tenant’s inventory cannot be read.
+
+## Frequently asked questions
+
+### Should the model submit the booking?
+
+Keep booking behind a separate authenticated confirmation that displays the final terms. A conversational suggestion alone should have no side effect.

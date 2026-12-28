@@ -1,0 +1,32 @@
+## The decision
+
+A map shows a nearby driver to two riders. Both clients send a request. The location index can produce the same candidate for both, which is a valid search result. The important decision is which request gets a durable assignment.
+
+<Experiment />
+
+## Separate discovery from assignment
+
+1. Filter active drivers by region and proximity. Track when a driver last reported a position and exclude stale entries. A geospatial index only reveals candidates, not their current commitment.
+2. Issue a short-lived offer scoped to a ride and a driver. Validate the accepting identity and offer expiry. At acceptance claim the assignment in the database, checking the ride and driver together.
+3. Publish the result after commit. Losing callers can try the next eligible candidate. On reconnect fetch the current assignment so missing a socket message cannot erase an accepted trip.
+
+~~~sql
+CREATE UNIQUE INDEX one_active_ride_per_driver
+ON assignments (driver_id) WHERE ended_at IS NULL;
+CREATE UNIQUE INDEX one_driver_per_active_ride
+ON assignments (ride_id) WHERE ended_at IS NULL;
+~~~
+
+## Costs and safeguards
+
+This model assumes an exclusive dispatch product. A carpool needs a seat model instead. Limit candidate counts and minimize disclosure of exact locations until necessary. One-at-a-time offers reduce races but can increase wait time.
+
+## Test the failure path
+
+Arrange for two offers to be accepted simultaneously. Assert a single active assignment and a retryable loss for the other rider. Reject an expired offer even if its driver appears free again.
+
+## Frequently asked questions
+
+### Can the nearest driver be the wrong choice?
+
+Straight-line distance ignores road layout and availability. Use it to narrow the candidate set before a costlier travel-time estimate.

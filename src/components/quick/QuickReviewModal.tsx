@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Clock } from 'lucide-react';
@@ -75,15 +76,15 @@ export const QuickReviewModal: React.FC<QuickReviewModalProps> = ({ open, onClos
             >
               View resume ↗<span className="sr-only"> opens in a new tab</span>
             </button>
-            <a href={`mailto:${profileData.contacts.email}`} className="link text-sm">
+            <Link href={`mailto:${profileData.contacts.email}`} className="link text-sm">
               {profileData.contacts.email}
-            </a>
-            <a href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
+            </Link>
+            <Link href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
               LinkedIn
-            </a>
-            <a href="#quick-review" onClick={onClose} className="link text-sm">
+            </Link>
+            <Link href="#quick-review" onClick={onClose} className="link text-sm">
               Full page
-            </a>
+            </Link>
           </div>
 
           <p className="mt-5 text-[13px] leading-relaxed text-faint">{quickVerdict}</p>

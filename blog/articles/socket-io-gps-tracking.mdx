@@ -1,0 +1,34 @@
+## The decision
+
+A vessel disappears from a live map for a moment. When the connection returns, an old GPS fix arrives after a newer snapshot. Drawing every packet in arrival order moves the vessel backwards. Socket.IO preserves ordering on a connection, but default delivery does not guarantee that a disconnected listener receives missed messages.
+
+<Experiment />
+
+## Give each position a durable order
+
+1. Assign a sequence number per tracked journey on the server. Validate the device and its association with the journey before accepting coordinates. A device clock alone cannot establish a trustworthy order.
+2. Join a room after checking access. Buffer new fixes while fetching a snapshot that carries a sequence number. Apply only later fixes and request a new snapshot on a gap.
+3. Render the latest accepted position. Keep a separate last-seen time so the map can show that a location is stale even if no new packet arrives.
+
+~~~js
+function accept(current, fix) {
+  if (fix.trip !== current.trip) return current
+  if (fix.seq <= current.seq) return current
+  if (fix.seq !== current.seq + 1) return requestSnapshot(current.trip)
+  return fix
+}
+~~~
+
+## Costs and safeguards
+
+Polling is attractive when positions change slowly. A stream reduces repeated reads but needs disconnect recovery. Limit updates to a reasonable display cadence and minimize coordinate retention. Room names alone do not enforce access.
+
+## Test the failure path
+
+Feed the reducer positions 41, 42, 42 and 44. Check that the duplicate does nothing and the gap requests a snapshot. Deliver 43 after a snapshot of 44 and verify that the marker stays put.
+
+## Frequently asked questions
+
+### Why keep a snapshot when events have sequence numbers?
+
+The sequence tells you that something is missing. A snapshot supplies a bounded recovery path without replaying an entire voyage.

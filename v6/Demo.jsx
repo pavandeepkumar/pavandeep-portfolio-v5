@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import { arrow } from './ui'
 
@@ -15,10 +16,10 @@ export default function Demo({ id, tint, field, path, title, summary, example, c
       <div className="demo-body">
         <span className="label">{field}</span>
         <h3>
-          <a href={path}>
+          <Link href={path}>
             {title}
             {arrow}
-          </a>
+          </Link>
         </h3>
         <p>{summary}</p>
         <div className="demo-status" role="status">
@@ -30,9 +31,9 @@ export default function Demo({ id, tint, field, path, title, summary, example, c
           <button id={'try-' + id} onClick={() => setActive(!active)}>
             {active ? 'Reset example ↺' : example.action}
           </button>
-          <a href={path} aria-label={title + ' case study'}>
+          <Link href={path} aria-label={title + ' case study'}>
             Case study {arrow}
-          </a>
+          </Link>
         </div>
       </div>
     </article>

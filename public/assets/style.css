@@ -550,3 +550,8 @@ dialog .more{font-size:15px;color:var(--accent)}
 @media(min-width:861px) and (max-width:1060px){.bar nav{gap:15px}.bar .actions{gap:12px}.bar{font-size:14px}}
 
 .orbit>span:last-child,.scene-art{display:contents}
+
+@media(min-width:861px){.bar nav{gap:clamp(15px,1.8vw,28px)}}
+@media(min-width:861px) and (max-width:995px){.bar .actions>a:first-child{display:none}.bar nav{gap:14px}.bar .btn{padding:9px 13px}}
+
+.project-reading{margin:44px 0;display:grid;gap:16px}.project-reading a{color:var(--accent)}

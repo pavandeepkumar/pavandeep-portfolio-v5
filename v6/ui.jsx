@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { paths } from './icons'
 import { resume } from './content'
 
@@ -13,9 +14,9 @@ export const arrow = <Icon id="arrow" />
 export const out = <i className="out">{arrow}</i>
 export const badge = <span className="status">Open to work</span>
 export const cv = (
-  <a href={resume} target="_blank" rel="noopener">
+  <Link href={resume} target="_blank" rel="noopener">
     Résumé {out}
-  </a>
+  </Link>
 )
 
 export function Illustration({ index }) {

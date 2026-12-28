@@ -1,0 +1,33 @@
+## The decision
+
+Two operators view a submitted order. One dispatches it while the other tries to cancel. A free-form status field lets the last writer erase a legitimate decision. A state machine makes the legal predecessor part of the write.
+
+<Experiment />
+
+## Turn a command into a guarded transition
+
+1. Write a small transition table. In this example submitted can become dispatched or cancelled. Dispatched requires a separate return workflow. Name the responsible actor for every edge.
+2. Check the role and scope, then update only an order still in the expected state. Use a revision when a record can leave and later return to the same state.
+3. Append transition history and a pending notification in the same transaction. A zero-row update deserves a fresh read under the same authorization rules before reporting a conflict.
+
+~~~sql
+UPDATE orders
+SET state = 'dispatched', revision = revision + 1
+WHERE id = $1 AND tenant_id = $2
+  AND state = 'submitted' AND revision = $3
+RETURNING id, revision;
+~~~
+
+## Costs and safeguards
+
+A transition library helps visualize complicated branches. It cannot serialize competing database writes on its own. Keep the transaction small and restrict direct updates that could skip the history table.
+
+## Test the failure path
+
+Issue dispatch and cancel against the same revision. Assert one transition, one audit entry and one notification intent. Simulate a lost response and use a command ID to identify a retry of the winning action.
+
+## Frequently asked questions
+
+### How should partial orders work?
+
+Track line decisions individually and define the aggregate rule explicitly. Test mixed accepted and rejected lines before using the parent status for billing.

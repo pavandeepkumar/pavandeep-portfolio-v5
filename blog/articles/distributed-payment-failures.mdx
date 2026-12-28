@@ -1,0 +1,33 @@
+## The decision
+
+A checkout request times out after leaving the service. The customer sees no receipt. The provider may have accepted the payment, rejected it or never received it. Marking the order failed immediately can turn one slow response into a duplicate charge.
+
+<Experiment />
+
+## Keep unknown outcomes visible
+
+1. Create an attempt linked to the authorized order and immutable amount. Persist the operation key before contacting the provider. Use the same key for retries of the same operation where supported.
+2. Record an uncertain state on timeout. Retrieve the provider object by a saved reference or wait for a verified notification. Avoid automatic retries past the provider’s idempotency window without reconciliation.
+3. Make every completion channel use the same guarded transition. Commit the local effect and its downstream intent together. Route conflicting amounts or unresolved attempts to a review queue.
+
+~~~sql
+UPDATE payment_attempts SET state = 'confirmed'
+WHERE id = $1 AND provider_ref = $2
+  AND amount_minor = $3 AND currency = $4
+  AND state IN ('pending', 'unknown')
+RETURNING order_id;
+~~~
+
+## Costs and safeguards
+
+A synchronous happy path is easy to display. Recovery requires a durable status page and a worker with bounded backoff. Restrict status lookups to the order owner and alert on the age of unresolved attempts rather than retrying continuously.
+
+## Test the failure path
+
+Drop the response after a test provider accepts the request. Deliver a webhook during a reconciliation read. Verify one fulfillment intent, an unchanged amount and a final receipt visible on refresh.
+
+## Frequently asked questions
+
+### Does a timeout mean it is safe to start over?
+
+It only means the caller stopped waiting. Establish the previous attempt’s outcome before offering a new payment.

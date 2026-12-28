@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { Icon, arrow, cv } from './ui'
 import { name, email } from './content'
@@ -9,6 +10,7 @@ const nav = {
   '/projects/': 'Projects',
   '/experience/': 'Experience',
   '/learn/': 'Learn',
+  '/blog/': 'Blog',
   '/versions/': 'Versions',
 }
 
@@ -31,22 +33,22 @@ export function Navigation({ path }) {
     <>
       <header>
         <div className="wrap bar">
-          <a href="/" className="brand">
+          <Link href="/" className="brand">
             <img src="/assets/pk.svg" width="41" height="41" alt="" />
             {name}
-          </a>
+          </Link>
           <nav id="navigation" className={open ? 'open' : ''}>
             {Object.entries(nav).map(([href, label]) => (
-              <a key={href} href={href} aria-current={current(href)}>
+              <Link key={href} onClick={()=>setOpen(false)} href={href} aria-current={current(href)}>
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
           <div className="actions">
             {cv}
-            <a className="btn" href="#contact" onClick={() => setOpen(false)}>
+            <Link className="btn" href="#contact" onClick={() => setOpen(false)}>
               Contact {arrow}
-            </a>
+            </Link>
           </div>
           <button
             ref={menu}
@@ -60,14 +62,14 @@ export function Navigation({ path }) {
         </div>
       </header>
       <nav className="dock ready" aria-label="Shortcuts">
-        <a href="/" aria-current={current('/')}>
+        <Link href="/" aria-current={current('/')}>
           <Icon id="home" />
           Home
-        </a>
-        <a href="/projects/" aria-current={current('/projects/')}>
+        </Link>
+        <Link href="/projects/" aria-current={current('/projects/')}>
           <Icon id="projects" />
           Projects
-        </a>
+        </Link>
         <button
           data-review
           aria-haspopup="dialog"
@@ -79,14 +81,14 @@ export function Navigation({ path }) {
           <Icon id="brief" />
           Review
         </button>
-        <a href="/learn/" aria-current={current('/learn/')}>
+        <Link href="/learn/" aria-current={current('/learn/')}>
           <Icon id="learn" />
           Learn
-        </a>
-        <a href="#contact" onClick={() => setOpen(false)}>
+        </Link>
+        <Link href="#contact" onClick={() => setOpen(false)}>
           <Icon id="mail" />
           Contact
-        </a>
+        </Link>
       </nav>
     </>
   )
@@ -102,9 +104,9 @@ function showReview(event) {
 
 export function ReviewButton() {
   return (
-    <a className="btn light" data-review href="/experience/" aria-haspopup="dialog" onClick={showReview}>
+    <Link className="btn light" data-review href="/experience/" aria-haspopup="dialog" onClick={showReview}>
       <Icon id="brief" /> Quick review
-    </a>
+    </Link>
   )
 }
 

@@ -1,0 +1,35 @@
+## The decision
+
+A planner selects three containers and another operator assigns one of them. The next refresh must update availability without silently losing the planner’s choices. A single mutable copy of the server response makes it hard to know which facts changed.
+
+<Experiment />
+
+## Separate user intent from server facts
+
+1. Store the selected IDs and local filters in a small Zustand store. Scope persisted state to the signed-in account. Avoid copying complete server records into the cart.
+2. Use a TanStack Query key that includes every relevant scope and filter. Set freshness based on business tolerance. Derive the visible selection by joining IDs against an authoritative availability lookup for those IDs.
+3. Show missing or unavailable selections explicitly. A paged table may omit a selected row without it becoming unavailable. Recheck all requested IDs during a conditional server mutation and invalidate the affected queries after success.
+
+~~~tsx
+const ids = useCart(s => s.selectedIds)
+const selected = [...ids].sort()
+const availability = useQuery({
+  queryKey: ['availability', tenantId, selected],
+  queryFn: () => fetchAvailability(tenantId, selected),
+  enabled: selected.length > 0
+})
+~~~
+
+## Costs and safeguards
+
+Plain component state is sufficient for a short isolated workflow. A store helps when multiple screens share edits. Bound selection size, clear account-specific caches on logout and never use client availability as authorization.
+
+## Test the failure path
+
+Select three items, remove one from the server and refetch. Assert the selection remains visible with a conflict marker. Change pages, disconnect and switch tenants. A failed lookup must never appear as confirmed availability.
+
+## Frequently asked questions
+
+### Should the query cache hold unsaved edits?
+
+Optimistic mutations can belong there when they mirror a pending server action. An unsubmitted planning cart has a separate lifecycle.

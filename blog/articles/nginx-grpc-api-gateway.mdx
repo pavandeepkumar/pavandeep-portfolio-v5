@@ -1,0 +1,34 @@
+## The decision
+
+A gateway routes browser traffic correctly but a unary RPC never reaches its handler. The request contains a service and method path, and the upstream expects HTTP/2 framing. Treating the endpoint as an ordinary JSON proxy loses essential protocol behavior.
+
+<Experiment />
+
+## Preserve the method path
+
+1. Check the fully qualified service name in the proto file. Route the matching prefix to the gRPC upstream. The fragment assumes a current NGINX build with HTTP/2 and gRPC support inside an existing TLS server.
+2. Use grpc_pass for gRPC and configure the upstream transport appropriately. The local example uses a loopback service. Across hosts use an authenticated encrypted channel and verify the upstream identity.
+3. Align idle timeouts with the expected RPC behavior. The client should still set an overall deadline. Preserve trace context and record the gRPC status because the transport status alone can conceal a failed method.
+
+~~~nginx
+http2 on;
+location /rides.Rides/ {
+  grpc_pass grpc://127.0.0.1:50051;
+  grpc_connect_timeout 2s;
+  grpc_read_timeout 10s;
+}
+~~~
+
+## Costs and safeguards
+
+Direct service discovery removes a hop. A gateway centralizes edge policy but also concentrates connections and potential failures. Authenticate callers before forwarding identity and avoid automatic replay of non-idempotent commands.
+
+## Test the failure path
+
+Check the configuration syntax, then exercise a known RPC, an unknown method and a delayed response. Confirm errors remain visible at the client. Repeat with a streaming call whose idle interval exceeds the configured timeout.
+
+## Frequently asked questions
+
+### Is a read timeout a deadline?
+
+It limits the idle time between reads. A stream that keeps producing bytes can continue beyond that interval.

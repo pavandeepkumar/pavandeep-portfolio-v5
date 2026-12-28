@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react';
 import { Clock } from 'lucide-react';
 import { Section } from '../layout/Section';
@@ -49,12 +50,12 @@ export const QuickReview: React.FC<QuickReviewProps> = ({ onOpenResume }) => (
         >
           View resume ↗<span className="sr-only"> opens in a new tab</span>
         </button>
-        <a href={`mailto:${profileData.contacts.email}`} className="link text-sm">
+        <Link href={`mailto:${profileData.contacts.email}`} className="link text-sm">
           {profileData.contacts.email}
-        </a>
-        <a href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
+        </Link>
+        <Link href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
           LinkedIn
-        </a>
+        </Link>
       </div>
 
       <p className="mt-5 max-w-2xl text-[13px] leading-relaxed text-faint">{quickVerdict}</p>

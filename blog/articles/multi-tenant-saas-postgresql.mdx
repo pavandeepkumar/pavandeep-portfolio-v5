@@ -1,0 +1,32 @@
+## The decision
+
+Two salon teams use the same service and both have a customer named Priya. A missing filter on an appointment list could expose an entirely different schedule. Treat the tenant as part of record identity from authentication through background work.
+
+<Experiment />
+
+## Make tenant scope unavoidable
+
+1. Resolve the active salon from a verified membership. Give dependent tables composite foreign keys that include the tenant ID so cross-salon references cannot be inserted accidentally.
+2. Set a transaction-local tenant parameter on the same database connection used for the queries. The policy below assumes UUID tenant IDs and a restricted runtime role.
+3. Use the same scope in object storage paths, queued jobs and Redis keys. Validate membership again when running delayed work that depends on a user’s privileges.
+
+~~~sql
+ALTER TABLE appointments ENABLE ROW LEVEL SECURITY;
+CREATE POLICY salon_scope ON appointments
+USING (tenant_id = nullif(current_setting('app.tenant', true), '')::uuid)
+WITH CHECK (tenant_id = nullif(current_setting('app.tenant', true), '')::uuid);
+~~~
+
+## Costs and safeguards
+
+Table owners and roles with bypass privileges generally bypass these policies. Test as the actual runtime role and prevent arbitrary SQL execution. A database per tenant offers stronger operational separation but increases migration overhead. Lead common indexes with the scope used in list queries.
+
+## Test the failure path
+
+Borrow one pooled connection for salon A and then B. Query overlapping appointment IDs. Repeat without setting the tenant and attempt a cross-salon insert. The missing context must expose no rows.
+
+## Frequently asked questions
+
+### Does row security replace authorization?
+
+It adds a data boundary. The application must still decide whether a staff member may cancel, reschedule or view a given appointment.

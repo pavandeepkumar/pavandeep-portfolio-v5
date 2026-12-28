@@ -1,0 +1,35 @@
+## The decision
+
+A host fills out a long listing form, refreshes on the last step and finds the early fields gone. Saving everything indiscriminately has its own cost. Another user on a shared device could see an old draft, or a retired field might return after a schema change.
+
+<Experiment />
+
+## Persist only what can be resumed
+
+1. Choose a stable identifier for the account and draft. Save an allowlist of nonsensitive fields with a schema version, current step and server revision. Keep credentials and private uploads out of local storage.
+2. Hydrate after the component mounts. Block autosave until hydration finishes so default empty values cannot overwrite the stored draft. Parse stored data through a runtime validator and handle denied storage.
+3. Debounce edits and flush at explicit step boundaries. Compare the last server revision on submit. On conflict show the newer record and let the author decide which fields to keep.
+
+~~~js
+const key = JSON.stringify(['draft', accountId, listingId])
+const saved = { version: 2, step, title, revision }
+try {
+  localStorage.setItem(key, JSON.stringify(saved))
+} catch {
+  showSaveWarning()
+}
+~~~
+
+## Costs and safeguards
+
+A server draft works across devices and can enforce authorization. A local draft is immediate but tied to an origin and browser. Keep writes small because localStorage is synchronous. Clear scoped data on logout and after confirmed submission.
+
+## Test the failure path
+
+Refresh before and after hydration. Open a second tab, edit both and submit using the same revision. Test corrupted storage and an older schema. Verify that signing in as another user never restores the previous account’s draft.
+
+## Frequently asked questions
+
+### Can file inputs be restored this way?
+
+Persist authorized upload references after a successful upload. A file input cannot be restored by copying its local path into a JSON object.

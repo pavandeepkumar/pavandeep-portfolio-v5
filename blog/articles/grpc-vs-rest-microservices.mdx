@@ -1,0 +1,34 @@
+## The decision
+
+A ride summary is consumed by browsers and an internal dispatch service. A public interface needs stable URLs and straightforward inspection. The internal caller wants generated contracts and a bounded time budget. The same domain object can justify two different transports.
+
+<Experiment />
+
+## Compare the same operation
+
+1. Define equivalent fields and missing-resource semantics. Map HTTP 404 to a missing ride and gRPC NOT_FOUND to the same domain outcome. Keep authorization identical on both paths.
+2. Choose an explicit deadline for the internal call. Reserve part of the inbound budget for response serialization and propagate cancellation to downstream work when supported.
+3. Compare representative payloads on warm connections with the same concurrency and authentication. Record bytes, tail latency and client complexity. Include error responses in the comparison.
+
+~~~protobuf
+syntax = "proto3";
+service Rides {
+  rpc GetRide (RideKey) returns (RideSummary);
+}
+message RideKey { string id = 1; }
+message RideSummary { string id = 1; uint32 seats = 2; }
+~~~
+
+## Costs and safeguards
+
+REST can take advantage of browser and HTTP caching conventions. gRPC brings typed stubs and streaming but requires compatible tooling. Strip untrusted identity metadata at the edge and authenticate service calls independently.
+
+## Test the failure path
+
+Run an older client against an additive schema change. Then delay the upstream beyond the deadline and verify the gateway returns promptly. Check that neither transport retries a mutating request without a stable operation ID.
+
+## Frequently asked questions
+
+### Should an existing REST API be rewritten for speed?
+
+First profile serialization against database work and network time. Changing transports has little effect when another stage dominates.

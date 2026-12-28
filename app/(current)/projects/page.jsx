@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import Frame, { seo } from '@/v6/Frame'
 import { projects, name, origin } from '@/v6/content'
 import { Tags, Artwork, out } from '@/v6/ui'
@@ -39,7 +40,7 @@ export default function Projects() {
       </h1>
       <Filter list={list}>
         {projects.map((p) => (
-          <a key={p.id} className="card" style={{ '--tint': p.tint }} href={p.path}>
+          <Link key={p.id} className="card" style={{ '--tint': p.tint }} href={p.path}>
             <div className="cover">
               <div>
                 <span className="label">{p.field}</span>
@@ -52,7 +53,7 @@ export default function Projects() {
               <Tags items={p.stack} />
               {out}
             </div>
-          </a>
+          </Link>
         ))}
       </Filter>
     </Frame>

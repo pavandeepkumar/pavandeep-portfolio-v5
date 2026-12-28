@@ -1,6 +1,7 @@
+import Link from 'next/link'
 export default function ArchiveLink() {
   return (
-    <a
+    <Link
       href="/versions/"
       style={{
         position: 'fixed',
@@ -18,6 +19,6 @@ export default function ArchiveLink() {
       }}
     >
       ← All versions
-    </a>
+    </Link>
   )
 }

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react';
 import { profileData } from '../../data/profile';
 import { Container } from './Section';
@@ -16,20 +17,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenResume }) => {
         </p>
 
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer">
-          <a href="/versions/" className="hover:text-ink">All versions</a>
-          <a href="#learn" className="hover:text-ink">Learn with me</a>
-          <a href={profileData.contacts.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+          <Link href="/versions/" className="hover:text-ink">All versions</Link>
+          <Link href="#learn" className="hover:text-ink">Learn with me</Link>
+          <Link href={profileData.contacts.github} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
             GitHub
-          </a>
-          <a href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
+          </Link>
+          <Link href={profileData.contacts.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-ink">
             LinkedIn
-          </a>
+          </Link>
           <button type="button" onClick={onOpenResume} className="hover:text-ink">
             Resume
           </button>
-          <a href="#hero" className="hover:text-ink">
+          <Link href="#hero" className="hover:text-ink">
             Back to top ↑
-          </a>
+          </Link>
         </nav>
       </Container>
     </footer>

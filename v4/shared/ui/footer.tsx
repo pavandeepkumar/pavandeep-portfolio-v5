@@ -23,29 +23,29 @@ export function Footer() {
               products that solve real-world problems.
             </p>
             <div className="flex gap-4">
-              <a
+              <Link
                 href={siteConfig.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-muted hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <Github className="h-5 w-5" />
-              </a>
-              <a
+              </Link>
+              <Link
                 href={siteConfig.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg bg-muted hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <Linkedin className="h-5 w-5" />
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href={siteConfig.links.email}
                 className="p-2 rounded-lg bg-muted hover:bg-primary hover:text-primary-foreground transition-all"
               >
                 <Mail className="h-5 w-5" />
-              </a>
+              </Link>
             </div>
           </div>
 

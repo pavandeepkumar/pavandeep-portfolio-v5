@@ -1,0 +1,34 @@
+## The decision
+
+A catalogue page requests the newest twenty items from one supplier. An index on supplier alone can find matching rows, yet the database may still sort thousands of candidates. A useful index reflects both the filter and the requested order.
+
+<Experiment />
+
+## Read the plan from the inside out
+
+1. Run the exact query with representative values on a safe database. Compare estimated rows with actual rows per loop. Large discrepancies can indicate stale statistics or correlated predicates.
+2. Try a B-tree with the equality column first and the order columns next. A stable ID provides a tie breaker for identical timestamps. Recheck whether the scan can stop early at the limit.
+3. Compare buffers, loops, sort memory and elapsed time across repeated runs. Include a rare supplier and a common one. Keep a record of the write and storage cost before deciding to retain the index.
+
+~~~sql
+CREATE INDEX parts_recent ON parts
+  (supplier_id, created_at DESC, id DESC);
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, created_at, label FROM parts
+WHERE supplier_id = 42
+ORDER BY created_at DESC, id DESC LIMIT 20;
+~~~
+
+## Costs and safeguards
+
+A covering index may avoid heap visits under suitable visibility conditions but duplicates payload fields. A sequential scan may be sensible on tiny tables. EXPLAIN ANALYZE executes the statement. Use safe reads and remove customer literals before sharing plans.
+
+## Test the failure path
+
+Compare an unindexed fixture with the candidate index after gathering statistics. Verify identical result ordering and try a large limit. Watch for a sort moving to disk rather than focusing only on the scan name.
+
+## Frequently asked questions
+
+### Does seeing Index Scan prove an improvement?
+
+An index that visits most of a table can perform more random work than a scan. Compare total work and latency under similar conditions.

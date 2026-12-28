@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import React from 'react';
 import { profileData } from '../../data/profile';
 import { projectsData } from '../../data/projects';
@@ -100,9 +101,9 @@ export const ResumeSection: React.FC<ResumeSectionProps> = ({ onOpenResume }) =>
           >
             View resume ↗<span className="sr-only"> opens in a new tab</span>
           </button>
-          <a href={profileData.resumeDownloadUrl} target="_blank" rel="noopener noreferrer" className="link">
+          <Link href={profileData.resumeDownloadUrl} target="_blank" rel="noopener noreferrer" className="link">
             Download PDF
-          </a>
+          </Link>
         </div>
       </Container>
     </section>

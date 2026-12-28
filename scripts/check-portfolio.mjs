@@ -30,7 +30,12 @@ for (const path of pending) {
     assert.match(html, /name="robots" content="noindex/, path)
   } else {
     assert.ok(html.includes('rel="canonical" href="https://pavandeep.in'+path+'"'), path)
-    assert.ok(sitemap.includes('<loc>https://pavandeep.in'+path+'</loc>'), path)
+    const excluded = /name="robots" content="noindex/.test(html)
+    assert.equal(sitemap.includes('<loc>https://pavandeep.in'+path+'</loc>'), !excluded, path)
+    if(path.startsWith('/blog/') && html.includes('class="experiment-blog')){
+      assert.ok(html.includes('BlogPosting') && html.includes('BreadcrumbList'), path)
+      assert.ok(html.includes('Copy code'),path)
+    }
   }
   for (const link of html.matchAll(/(?:href|src)="(\/(?!\/)[^"]*)"/g)) {
     const url = new URL(link[1], base)

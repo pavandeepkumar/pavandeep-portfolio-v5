@@ -1,0 +1,37 @@
+## The decision
+
+An assistant streams text followed by a room card. The browser disconnects after rendering the card but before the final event. If the client starts a new generation, the user may see duplicate answers and the application may pay for two runs.
+
+<Experiment />
+
+## Keep one event stream per generation
+
+1. Create an authenticated generation resource before opening EventSource. Scope the stream to the requesting user and keep credentials out of logged URLs. Assign a monotonically increasing event ID within that generation.
+2. Serve text/event-stream with complete events separated by a blank line. Send typed events for text, validated results and completion. The wire example shows a single event with its final blank line.
+3. On reconnect use Last-Event-ID to replay subsequent events from a bounded history. Deduplicate on the client, close on completion and fall back to a saved snapshot if the requested history has expired.
+
+~~~text
+id: 18
+event: room
+data: {"listing":"demo-7","available":true}
+
+id: 19
+event: done
+data: {}
+
+
+~~~
+
+## Costs and safeguards
+
+SSE suits one-way updates over HTTP. Bidirectional sessions may justify WebSockets. Configure proxies to avoid buffering, batch small text fragments and stop abandoned work. Render received prose as text and validate structured cards separately.
+
+## Test the failure path
+
+Disconnect after event 18. Request a replay and verify a single card and a closed stream after 19. Repeat with an expired cursor and a different user. Inspect arrival times at the browser through the actual proxy.
+
+## Frequently asked questions
+
+### Can EventSource send the question as a POST?
+
+The native constructor opens a GET stream. Create the generation with a separate request or use a streaming fetch response with explicit parsing.

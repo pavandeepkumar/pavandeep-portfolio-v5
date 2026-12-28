@@ -1,0 +1,66 @@
+## A customer agrees before the seller does
+
+Suppose a marketplace needs a seller to confirm inventory before accepting an order. Charging immediately can lead to unnecessary refunds. Waiting to start payment until after confirmation may require the customer to come back. A manual capture flow can bridge that gap for eligible payment methods.
+
+Authorization reserves purchasing power for a limited period. Capture asks the provider to collect an authorized amount. A buyer can see a pending entry during the hold, so the checkout should explain the distinction. This is an educational Stripe example, independent of any portfolio client’s provider.
+
+<Experiment />
+
+## Create a payment attempt
+
+Store an order ID, amount in minor units, currency and a unique attempt ID. Derive the amount on the server. Authenticate the buyer and authorize access to the order before creating the attempt. The following excerpt assumes a configured server-side Stripe client and a supported card payment.
+
+~~~js
+const intent = await stripe.paymentIntents.create({
+  amount: order.totalMinor,
+  currency: order.currency,
+  payment_method_types: ['card'],
+  capture_method: 'manual',
+  metadata: { order_id: order.id }
+}, { idempotencyKey: 'create-' + attempt.id })
+~~~
+
+Save the returned PaymentIntent ID against the attempt. Use Stripe’s client integration for confirmation and any required customer action. The create response alone cannot tell the warehouse to ship. Keep secret keys on the server and avoid logging client secrets or payment details.
+
+## Make one decision per hold
+
+<PaymentSequence />
+
+1. Read the current PaymentIntent after confirmation. For this flow, check for requires_capture and the amount available to capture. Record the actual authorization deadline when supplied on the charge.
+2. Let an authorized seller accept or decline. Claim the decision with a conditional local update so acceptance and cancellation cannot both proceed.
+3. On acceptance, request capture using a new stable operation key. On rejection, cancel the still-cancellable hold. Keep the outcome pending until the provider confirms it.
+
+~~~js
+const result = await stripe.paymentIntents.capture(
+  attempt.intentId,
+  { amount_to_capture: attempt.approvedMinor },
+  { idempotencyKey: 'capture-' + attempt.id }
+)
+if (result.status === 'succeeded') {
+  await recordPaidOnce(attempt.id, result.id)
+}
+~~~
+
+Validate the approved amount and currency against the provider and the order. The helper represents a durable, idempotent local transition. A signed webhook and this response may arrive in either order. Both should converge on the same payment record.
+
+## When a decision arrives late
+
+If capture times out, retrieve the same intent and reconcile its state. A second independent payment attempt can charge the customer twice. If the hold expired, follow a new authorization flow with appropriate consent. Never assume one fixed window for all networks, payment types or merchant configurations.
+
+For inventory that is confirmed immediately, automatic capture is simpler. For longer fulfillment windows consider collecting a payment method for a later authorized payment, with consent and a plan for customer authentication. A longer queue cannot extend a card authorization.
+
+## Test the timeline
+
+Use a test environment and exercise successful confirmation, additional customer action, decline, cancellation, expiry and a lost capture response. Simulate two staff members accepting the order simultaneously. Count provider operations by attempt ID and assert a single paid transition.
+
+Track pending holds by remaining time. Prioritize work close to expiry, keep external calls outside database locks and alert on unresolved outcomes. A fast HTTP response says little about whether the order completed.
+
+## Frequently asked questions
+
+### Does a partial capture leave the rest available?
+
+For most payments a partial capture releases the remainder. Only rely on multiple captures if the account and payment method explicitly support them.
+
+### Can a browser redirect confirm payment?
+
+Treat the redirect as a reason to refresh the order. The server checks provider state or a verified event before updating fulfillment.

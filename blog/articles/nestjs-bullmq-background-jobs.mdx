@@ -1,0 +1,33 @@
+## The decision
+
+A dispatch operation should finish even when the notification provider is slow. Moving delivery to a worker shortens the request path, but creates a new question. What happens when the provider accepts a message and the worker stops before acknowledging its job?
+
+<Experiment />
+
+## Give the effect a stable identity
+
+1. Create an outbox row alongside the dispatch change. A relay adds a BullMQ job using a stable ID for the event and recipient. Include identifiers in the payload and resolve contact details with limited worker permissions.
+2. Inject the queue through NestJS and configure bounded retries for transient failures. Treat invalid recipients as permanent failures. Queue retention affects how long duplicate job IDs are recognized.
+3. Have the worker send a provider idempotency key if supported and record a receipt. Where the outcome is unknown, reconcile by provider reference or make duplicate risk visible to operators.
+
+~~~ts
+await this.notices.add('dispatch', { eventId, recipientId }, {
+  jobId: deliveryId,
+  attempts: 4,
+  backoff: { type: 'exponential', delay: 1000 }
+})
+~~~
+
+## Costs and safeguards
+
+Inline delivery is simpler for a low-volume internal tool. A queue absorbs bursts but needs retention limits, concurrency controls and monitoring of the oldest waiting job. Keep secrets and full message bodies out of queue logs.
+
+## Test the failure path
+
+Terminate a worker immediately after a test provider accepts a message. Retry the job and verify that the same delivery key reaches the provider. Also replay after the completed job has been removed.
+
+## Frequently asked questions
+
+### Does a unique job ID guarantee one send?
+
+It helps suppress duplicate enqueues while that ID exists. A worker can execute an existing job more than once.

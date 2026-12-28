@@ -1,0 +1,36 @@
+## The decision
+
+A provider receives no acknowledgement after your ledger commits, so it sends the notification again. A second event may even describe the same payment using a new event ID. The business invariant is one credit for the intended payment operation.
+
+<Experiment />
+
+## Use two identities for two different jobs
+
+1. Verify the provider signature on the original bytes before interpreting the payload. Match the provider account, currency, amount and order to a server-owned record. Reject unrelated event types before processing credits.
+2. Add a unique receipt key for the provider account and event ID. In the same transaction insert the credit under a second key that represents the business effect. This example assumes one full credit per payment.
+3. Make the balance update depend on a row returned by the insert. Acknowledge only after the transaction commits. If the service defers work, first store a durable inbox entry with retry state.
+
+~~~sql
+WITH added AS (
+  INSERT INTO credits (provider_account, payment_id, amount)
+  VALUES ($1, $2, $3)
+  ON CONFLICT (provider_account, payment_id) DO NOTHING
+  RETURNING amount
+)
+UPDATE balances SET amount = amount + added.amount
+FROM added WHERE balances.id = $4;
+~~~
+
+## Costs and safeguards
+
+Require an existing locked balance row or abort if a new credit cannot update its account. A cache key with a short expiry loses protection against late replays. Durable keys cost index space but protect restarts and parallel workers.
+
+## Test the failure path
+
+Send two simultaneous copies and then two distinct events for the same payment. Check the receipt count separately from the ledger total. Force a failure before commit and verify that the retry can finish.
+
+## Frequently asked questions
+
+### What about a refund?
+
+Give the refund its own verified operation identity and direction. Reusing the payment key would hide legitimate adjustments.

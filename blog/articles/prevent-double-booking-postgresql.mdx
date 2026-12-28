@@ -1,0 +1,71 @@
+## The last seat is a write problem
+
+Two passengers can both see one seat left on a shared ride. The map might be a second behind, or both people might have opened it at exactly the same instant. Both screens are reasonable. Only the operation that allocates capacity can promise a seat.
+
+Imagine the API loads a ride, checks that availability is positive in JavaScript and then writes back the calculated value. Two requests can read one, both calculate zero and each insert a booking. A constraint that forbids negative capacity still passes. The inconsistency is between the count and the two receipts.
+
+<Experiment />
+
+## Model the invariant
+
+For a fixed departure, keep one row that owns remaining capacity. Each reservation belongs to that departure. The client generates one stable request ID per attempt and keeps it through network retries. Scope that identifier to the authenticated passenger. The example assumes a reservation consumes exactly one seat.
+
+<Relationships />
+
+~~~sql
+CREATE TABLE departures (
+  id bigint PRIMARY KEY,
+  remaining integer NOT NULL CHECK (remaining >= 0)
+);
+
+CREATE TABLE reservations (
+  passenger_id bigint NOT NULL,
+  request_id uuid NOT NULL,
+  departure_id bigint NOT NULL REFERENCES departures(id),
+  PRIMARY KEY (passenger_id, request_id)
+);
+~~~
+
+The primary key protects a logical attempt. The capacity check protects different attempts competing for the same resource. Each solves a different problem.
+
+## Claim capacity in one statement
+
+1. Begin a transaction. Look up an existing reservation by passenger and request ID. If it exists, confirm the departure matches before returning the old receipt.
+2. Run the guarded update below. A returned row means this transaction has provisionally claimed capacity.
+3. Insert the receipt using the same connection. Send confirmation only after the commit succeeds.
+
+~~~sql
+BEGIN;
+UPDATE departures
+SET remaining = remaining - 1
+WHERE id = $1 AND remaining > 0
+RETURNING id, remaining;
+-- Continue only when one row came back.
+INSERT INTO reservations (departure_id, passenger_id, request_id)
+VALUES ($1, $2, $3);
+COMMIT;
+~~~
+
+These are parameterized statements for an application transaction. The comment marks a required branch. On zero rows, roll back and look for a receipt again. A concurrent retry might have won while this request was waiting. Without that second lookup, a customer who already has a seat could see a sold-out message. If the insert hits a duplicate key, roll back the decrement too, then read the committed receipt in a fresh transaction.
+
+## What the waiting passenger sees
+
+With PostgreSQL’s default Read Committed isolation, the second update waits behind the first writer on the row. After a commit PostgreSQL checks its predicate against the new version. Zero remaining means no match. If the first transaction rolls back, the waiting transaction may instead succeed.
+
+Use a row lock followed by explicit validation when several rules require the same row. When eligibility spans multiple rows, define a consistent lock order or use serializable transactions with bounded whole-transaction retries. A precomputed counter also needs a reconciliation strategy when seats are released.
+
+## Test the failure boundary
+
+Open two database sessions against a disposable fixture. Seed one seat, run the first update and pause before commit. Start the second update. Commit A and verify B updates zero rows. Repeat with A rolling back. Next simulate a lost HTTP response by resending the winning request ID and assert that the count stays at zero with one receipt.
+
+Authenticate the passenger on the server. Keep calls to payment providers outside the lock. Measure how long other writers wait on a popular departure before considering a queue. An index on departure ID finds the row quickly, but cannot make competing writes to it independent.
+
+## Frequently asked questions
+
+### Could Redis reserve the seat?
+
+It can coordinate a separate hold protocol. That adds expiration and recovery rules when cache and database disagree. For a single authoritative row the guarded update has fewer failure paths.
+
+### How should a cancellation return capacity?
+
+Condition the transition on an active reservation and increment capacity only if that transition succeeds. Commit both changes together. Test cancellation twice against the same receipt.

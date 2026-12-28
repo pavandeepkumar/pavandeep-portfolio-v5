@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import EmailDraft from '@/app/EmailDraft'
 
 // Adapted from the rendered public v2 homepage.
@@ -14,47 +15,47 @@ export default function Archive() {
                   <span className="text-white">PK</span>
                 </div>
                 <div className="hidden md:flex items-center bg-white/10 backdrop-blur-md rounded-full px-2 py-2 border border-white/20">
-                  <a
+                  <Link
                     href="#hero"
                     className="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/20 transition-all duration-200"
                   >
                     Home
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="#about"
                     className="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/20 transition-all duration-200"
                   >
                     About
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="#projects"
                     className="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/20 transition-all duration-200"
                   >
                     Work
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="#experience"
                     className="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/20 transition-all duration-200"
                   >
                     Experience
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="#contact"
                     className="px-4 py-2 rounded-full text-gray-300 hover:text-white hover:bg-white/20 transition-all duration-200"
                   >
                     Contact
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="#contact"
                     data-slot="button"
                     className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 has-[&gt;svg]:px-3 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full ml-2"
                   >
                     Book a Call
-                  </a>
+                  </Link>
                 </div>
-                <a href="#contact" className="md:hidden text-white">
+                <Link href="#contact" className="md:hidden text-white">
                   Contact
-                </a>
+                </Link>
               </div>
             </div>
           </nav>
@@ -81,44 +82,44 @@ export default function Archive() {
                 Node.js, NestJS, and modern databases.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center transition-all duration-1000 delay-600">
-                <a
+                <Link
                   href="#contact"
                   data-slot="button"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 has-[&gt;svg]:px-3 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 text-lg rounded-full"
                 >
                   Let&#x27;s Connect
-                </a>
-                <a
+                </Link>
+                <Link
                   href="#projects"
                   data-slot="button"
                   className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 shrink-0 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border bg-background shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 has-[&gt;svg]:px-3 border-gray-600 text-gray-300 hover:bg-gray-800 px-8 py-3 text-lg rounded-full"
                 >
                   View My Work
-                </a>
+                </Link>
               </div>
               <div className="flex justify-center items-center gap-8 mt-12 transition-all duration-1000 delay-800">
-                <a
+                <Link
                   href="mailto:pavandeepkumarmlk@gmail.com"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   pavandeepkumarmlk@gmail.com
-                </a>
-                <a
+                </Link>
+                <Link
                   href="https://github.com/pavandeepkumar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   GitHub
-                </a>
-                <a
+                </Link>
+                <Link
                   href="https://www.linkedin.com/in/pavandeepkumar/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   LinkedIn
-                </a>
+                </Link>
               </div>
             </div>
             <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
@@ -154,18 +155,18 @@ export default function Archive() {
                     <div className="pt-4 space-y-2">
                       <p className="flex items-center gap-2">
                         <span className="text-blue-400">📧</span>
-                        <a
+                        <Link
                           href="mailto:pavandeepkumarmlk@gmail.com"
                           className="hover:text-white transition-colors"
                         >
                           pavandeepkumarmlk@gmail.com
-                        </a>
+                        </Link>
                       </p>
                       <p className="flex items-center gap-2">
                         <span className="text-blue-400">📱</span>
-                        <a href="tel:9798949232" className="hover:text-white transition-colors">
+                        <Link href="tel:9798949232" className="hover:text-white transition-colors">
                           +91 9798949232
-                        </a>
+                        </Link>
                       </p>
                     </div>
                   </div>
@@ -502,11 +503,11 @@ export default function Archive() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                   <div className="p-6">
-                    <a href="https://pavandeep-portfolio-v2.vercel.app/project/ecommerce-platform">
+                    <Link href="https://pavandeep-portfolio-v2.vercel.app/project/ecommerce-platform">
                       <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors cursor-pointer">
                         E-Commerce Platform
                       </h3>
-                    </a>
+                    </Link>
                     <p className="text-gray-300 mb-4 leading-relaxed">
                       Full-stack e-commerce solution with React frontend, NestJS backend, PostgreSQL
                       database, and Stripe integration for payments.
@@ -529,7 +530,7 @@ export default function Archive() {
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <a
+                      <Link
                         href="https://ecommerce-demo.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -537,8 +538,8 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         Live Demo
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="https://github.com/pavandeepkumar/ecommerce-platform"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -546,7 +547,7 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent"
                       >
                         GitHub
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -560,11 +561,11 @@ export default function Archive() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                   <div className="p-6">
-                    <a href="https://pavandeep-portfolio-v2.vercel.app/project/task-management">
+                    <Link href="https://pavandeep-portfolio-v2.vercel.app/project/task-management">
                       <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors cursor-pointer">
                         Task Management App
                       </h3>
-                    </a>
+                    </Link>
                     <p className="text-gray-300 mb-4 leading-relaxed">
                       Collaborative task management application with real-time updates, user authentication,
                       and team collaboration features.
@@ -587,7 +588,7 @@ export default function Archive() {
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <a
+                      <Link
                         href="https://taskmanager-demo.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -595,8 +596,8 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         Live Demo
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="https://github.com/pavandeepkumar/task-manager"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -604,7 +605,7 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent"
                       >
                         GitHub
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -618,11 +619,11 @@ export default function Archive() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                   <div className="p-6">
-                    <a href="https://pavandeep-portfolio-v2.vercel.app/project/social-media-dashboard">
+                    <Link href="https://pavandeep-portfolio-v2.vercel.app/project/social-media-dashboard">
                       <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors cursor-pointer">
                         Social Media Dashboard
                       </h3>
-                    </a>
+                    </Link>
                     <p className="text-gray-300 mb-4 leading-relaxed">
                       Analytics dashboard for social media management with data visualization, scheduling,
                       and performance tracking.
@@ -645,7 +646,7 @@ export default function Archive() {
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <a
+                      <Link
                         href="https://social-dashboard-demo.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -653,8 +654,8 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         Live Demo
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="https://github.com/pavandeepkumar/social-dashboard"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -662,7 +663,7 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent"
                       >
                         GitHub
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -676,11 +677,11 @@ export default function Archive() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                   <div className="p-6">
-                    <a href="https://pavandeep-portfolio-v2.vercel.app/project/chat-application">
+                    <Link href="https://pavandeep-portfolio-v2.vercel.app/project/chat-application">
                       <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors cursor-pointer">
                         Real-time Chat Application
                       </h3>
-                    </a>
+                    </Link>
                     <p className="text-gray-300 mb-4 leading-relaxed">
                       Modern chat application with real-time messaging, file sharing, group chats, and user
                       presence indicators.
@@ -703,7 +704,7 @@ export default function Archive() {
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <a
+                      <Link
                         href="https://chat-demo.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -711,8 +712,8 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         Live Demo
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="https://github.com/pavandeepkumar/chat-app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -720,7 +721,7 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent"
                       >
                         GitHub
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -734,11 +735,11 @@ export default function Archive() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                   <div className="p-6">
-                    <a href="https://pavandeep-portfolio-v2.vercel.app/project/api-gateway">
+                    <Link href="https://pavandeep-portfolio-v2.vercel.app/project/api-gateway">
                       <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors cursor-pointer">
                         API Gateway Service
                       </h3>
-                    </a>
+                    </Link>
                     <p className="text-gray-300 mb-4 leading-relaxed">
                       Microservices API gateway with rate limiting, authentication, request routing, and
                       comprehensive logging.
@@ -761,7 +762,7 @@ export default function Archive() {
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <a
+                      <Link
                         href="https://api-gateway-docs.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -769,8 +770,8 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         Live Demo
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="https://github.com/pavandeepkumar/api-gateway"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -778,7 +779,7 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent"
                       >
                         GitHub
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -792,11 +793,11 @@ export default function Archive() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                   <div className="p-6">
-                    <a href="https://pavandeep-portfolio-v2.vercel.app/project/lms-platform">
+                    <Link href="https://pavandeep-portfolio-v2.vercel.app/project/lms-platform">
                       <h3 className="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors cursor-pointer">
                         Learning Management System
                       </h3>
-                    </a>
+                    </Link>
                     <p className="text-gray-300 mb-4 leading-relaxed">
                       Educational platform with course management, video streaming, progress tracking, and
                       interactive quizzes.
@@ -819,7 +820,7 @@ export default function Archive() {
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <a
+                      <Link
                         href="https://lms-demo.vercel.app"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -827,8 +828,8 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive shadow-xs h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 bg-blue-600 hover:bg-blue-700 text-white"
                       >
                         Live Demo
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="https://github.com/pavandeepkumar/lms-platform"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -836,7 +837,7 @@ export default function Archive() {
                         className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 [&amp;_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive border shadow-xs hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 h-9 px-4 py-2 has-[&gt;svg]:px-3 flex-1 border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent"
                       >
                         GitHub
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -1099,12 +1100,12 @@ export default function Archive() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-white">Email</h4>
-                        <a
+                        <Link
                           href="mailto:pavandeepkumarmlk@gmail.com"
                           className="text-gray-300 hover:text-blue-400 transition-colors"
                         >
                           pavandeepkumarmlk@gmail.com
-                        </a>
+                        </Link>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
@@ -1113,12 +1114,12 @@ export default function Archive() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-white">Phone</h4>
-                        <a
+                        <Link
                           href="tel:9798949232"
                           className="text-gray-300 hover:text-blue-400 transition-colors"
                         >
                           +91 9798949232
-                        </a>
+                        </Link>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
@@ -1127,14 +1128,14 @@ export default function Archive() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-white">LinkedIn</h4>
-                        <a
+                        <Link
                           href="https://www.linkedin.com/in/pavandeepkumar/"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-gray-300 hover:text-blue-400 transition-colors"
                         >
                           linkedin.com/in/pavandeepkumar
-                        </a>
+                        </Link>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
@@ -1143,14 +1144,14 @@ export default function Archive() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-white">GitHub</h4>
-                        <a
+                        <Link
                           href="https://github.com/pavandeepkumar"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-gray-300 hover:text-blue-400 transition-colors"
                         >
                           github.com/pavandeepkumar
-                        </a>
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -1220,28 +1221,28 @@ export default function Archive() {
                   <p className="text-gray-400">Building the future, one line of code at a time.</p>
                 </div>
                 <div className="flex items-center space-x-6">
-                  <a
+                  <Link
                     href="https://github.com/pavandeepkumar"
                     className="text-gray-400 hover:text-white transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     GitHub
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="https://linkedin.com/in/pavandeepkumar"
                     className="text-gray-400 hover:text-white transition-colors"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     LinkedIn
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="mailto:pavandeepkumarmlk@gmail.com"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
                     Email
-                  </a>
+                  </Link>
                 </div>
               </div>
               <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
