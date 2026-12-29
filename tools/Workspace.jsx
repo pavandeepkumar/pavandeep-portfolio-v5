@@ -3,9 +3,23 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Copy, Download, RotateCcw, ShieldCheck, WandSparkles } from 'lucide-react'
 
+import dynamic from 'next/dynamic'
+const TablePreview=dynamic(()=>import('./TablePreview'))
+const Money=dynamic(()=>import('./MoneyWorkspace'))
+const Media=dynamic(()=>import("./MediaWorkspace"))
+const QR=dynamic(()=>import('./QR'))
 export default function Workspace({tool}){
+  if(tool.engine==='money')return <Money tool={tool}/>
+  if(tool.engine==="media")return <Media tool={tool}/>
+  return tool.engine==='qr'?<QR tool={tool}/>:<TextWorkspace tool={tool}/>
+}
+function TextWorkspace({tool}){
   const uuid=tool.slug==='uuid-generator'
-  const initial=uuid?'1':''
+  const initial=tool.initial??(uuid?'1':'')
+  const fields=tool.fields??[]
+  const defaults=example=>Object.fromEntries(fields.map(f=>[f.key,(example?f.sample:undefined)??f.initial??'']))
+  const [options,setOptions]=useState(()=>defaults(false))
+  const timer=useRef(null)
   const [input,setInput]=useState(initial)
   const [mode,setMode]=useState(tool.modes[0])
   const [output,setOutput]=useState('')
@@ -14,11 +28,13 @@ export default function Workspace({tool}){
   const current=useRef(null)
   const result=useRef(null)
   function stop(){
+    clearTimeout(timer.current)
     current.current?.terminate()
     current.current=null
   }
   useEffect(()=>()=>stop(),[])
-  function change(text,choice=mode){
+  function change(text,choice=mode,values=options){
+    setOptions(values)
     stop()
     setBusy(false)
     setInput(text)
@@ -39,12 +55,13 @@ export default function Workspace({tool}){
         stop()
         setBusy(false)
         setOutput(output||'')
-        setMessage(error||'Result ready.')
+        setMessage(error||(output?'Result ready.':'Result is empty.'))
       }
       worker.onmessage=e=>finish(e.data)
       worker.onerror=()=>finish({error:'Processing stopped. Reset and try a smaller sample.'})
-      worker.postMessage({input,mode,limit:tool.limit,slug:tool.slug})
-    } catch {setMessage('Local processing is unavailable. Enable workers in your browser.')}
+      timer.current=setTimeout(()=>finish({error:'Time limit reached. Simplify the pattern or reduce the input.'}),5000)
+      worker.postMessage({input,mode,options,limit:tool.limit,slug:tool.slug,engine:tool.engine})
+    } catch {stop();setBusy(false);setMessage('Local processing is unavailable. Enable workers in your browser.')}
   }
   async function copy(){
     try{await navigator.clipboard.writeText(output);setMessage('Copied to clipboard.')}
@@ -54,21 +71,29 @@ export default function Workspace({tool}){
     const url=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}))
     const a=document.createElement('a')
     a.href=url
-    a.download=tool.slug+'.txt'
+    const ext={'json-to-csv':'csv','tsv-converter':mode==='CSV to TSV'?'tsv':'csv','csv-to-json':'json','json-to-yaml':'yaml','yaml-to-json':'json','xml-to-json':'json','json-schema':'json','xml-formatter':'xml'}[tool.slug]
+    a.download=tool.slug+'.'+(ext||'txt')
     a.click()
     setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
   const action=uuid?'Generate UUIDs':mode==='Count'?'Count words':mode
   return <section className="bench" aria-label={tool.name}>
     <div className="bench-top"><span><ShieldCheck/>Processed in this browser</span>
-      <button onClick={()=>change(initial,tool.modes[0])}><RotateCcw/>Reset</button></div>
+      <button onClick={()=>change(initial,tool.modes[0],defaults(false))}><RotateCcw/>Reset</button></div>
     <div className="panels">
       <div>
-        <div className="panel-head"><label htmlFor="source">{uuid?'Quantity':'Input'}</label>
-          <button onClick={()=>change(tool.example,tool.modes[0])}><WandSparkles/>Try example</button></div>
-        {uuid?<input id="source" type="number" min="1" max={tool.limit} value={input} onChange={e=>change(e.target.value)}/>:
+        <div className="panel-head"><label htmlFor="source">{tool.label??(uuid?'Quantity':'Input')}</label>
+          <button onClick={()=>change(tool.example,tool.modes[0],defaults(true))}><WandSparkles/>Try example</button></div>
+        {tool.inputType?<input id="source" type={tool.inputType} step="any" value={input} onChange={e=>change(e.target.value)}/>:uuid||tool.numeric?<input id="source" type="number" min={tool.numeric?.[0]??1} max={tool.numeric?.[1]??tool.limit} value={input} onChange={e=>change(e.target.value)}/>:
           <textarea id="source" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} placeholder="Paste or type here…" value={input} onChange={e=>change(e.target.value)}/>}
-        <small>{uuid?'1 to 100 identifiers':input.length.toLocaleString('en-US')+' / '+tool.limit.toLocaleString('en-US')+' UTF-16 units'}</small>
+        <small>{tool.inputType?'':tool.numeric?tool.numeric.join(' to '):uuid?'1 to 100 identifiers':input.length.toLocaleString('en-US')+' / '+tool.limit.toLocaleString('en-US')+' UTF-16 units'}</small>
+        {fields.map(f=>{
+          const Field=f.multiline?'textarea':'input'
+          return <label key={f.key} className="tool-field">{f.label}
+            <Field type={f.type} step={f.type==='number'?'any':undefined} value={options[f.key]} autoComplete="off" spellCheck={false}
+              onChange={e=>change(input,mode,{...options,[f.key]:e.target.value})}/>
+          </label>
+        })}
         <div className="operations">
           {tool.modes.length>1&&<select aria-label="Operation" value={mode} onChange={e=>change(input,e.target.value)}>
             {tool.modes.map(m=><option key={m}>{m}</option>)}
@@ -79,7 +104,8 @@ export default function Workspace({tool}){
       <div>
         <div className="panel-head"><label htmlFor="result">Result</label>
           <div><button disabled={!output} onClick={copy}><Copy/>Copy</button>
-          <button disabled={!output} onClick={download}><Download/>Download</button></div></div>
+          {!tool.secret&&<button disabled={!output} onClick={download}><Download/>Download</button>}</div></div>
+        {tool.slug==='csv-viewer'&&output&&<TablePreview output={output}/>}
         <textarea id="result" ref={result} readOnly spellCheck={false} placeholder="Your result will appear here." value={output}/>
         <p role="status" className={!output?'notice':''}>{busy?'Processing…':message}</p>
       </div>

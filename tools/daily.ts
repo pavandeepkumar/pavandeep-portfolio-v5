@@ -1,0 +1,51 @@
+import type {Tool} from './registry'
+const field=(key:string,label:string,sample:string,type='number')=>({key,label,sample,type})
+const common={category:'everyday',engine:'everyday',status:'published',processingMode:'browser',limit:100,article:'',inputType:'number'} as const
+export const daily:Tool[]=[
+  ...(['age-calculator','date-difference'] as const).map(slug=>{
+    const age=slug==='age-calculator'
+    return {...common,slug,name:age?'Age calculator':'Date difference calculator',
+      description:age?'Calculate age on a specific date in years, months and days, including leap-day birthdays.':'Measure elapsed days and calendar months between dates without daylight saving shifts.',
+      label:age?'Birth date':'Start date',inputType:'date',example:age?'2000-02-29':'2024-01-31',fields:[field('end',age?'Age on':'End date',age?'2025-02-28':'2024-03-01','date')],
+      modes:[age?'Calculate age':'Compare dates'],related:[age?'date-difference':'age-calculator','timestamp-converter'],
+      steps:[age?'Select the date of birth.':'Select the first day of the interval.',age?'Choose the date you want to check.':'Select an end date on or after the start date.',age?'Read completed years and remaining months and days.':'Use elapsed days for a fixed duration.'],
+      explanation:age?'The February 29 sample reaches 25 on February 28, 2025 under the last-day-of-month convention. Dates use midnight UTC.':'January 31 to March 1 in 2024 spans 30 days. The first month ends on February 29. UTC midnight arithmetic removes clock changes.',
+      question:age?'Is this a legal age determination?':'Does the count include both endpoints?',
+      answer:age?'No. Local eligibility rules can differ. This calculator clamps anniversaries to the last valid day of a short month.':'The start day is excluded. Identical dates give zero elapsed days. Add one to include both dates.'}
+  }),
+  {...common,slug:'percentage-calculator',name:'Percentage calculator',description:'Find a percentage of a value, a share of a total or the percentage change from an original amount.',
+    label:'Percent, part or new value',example:'25',fields:[field('value','Base or original value','200')],modes:['Percent of','Share of total','Percent change'],related:['discount-calculator','bill-splitter'],
+    steps:['Choose the calculation.','Enter the rate, part or new amount first.','Enter the base second and calculate.'],
+    explanation:'25 percent of 200 gives 50. A part of 25 out of 200 gives 12.5%. A fall from 200 to 25 gives −87.5%.',
+    question:'Why is a zero base rejected?',answer:'Shares and changes divide by the original amount. Division by zero is undefined.'},
+  {...common,slug:'bill-splitter',name:'Tip calculator and bill splitter',description:'Calculate a tip, total and equal shares with leftover cents distributed across the group.',
+    label:'Bill before tip',example:'100',fields:[field('tip','Tip (%)','10'),field('people','People','3')],modes:['Split bill'],related:['percentage-calculator','discount-calculator'],
+    steps:['Enter the bill to two decimal places.','Choose a tip between 0 and 100 percent.','Enter the number of people and compare the shares.'],
+    explanation:'A bill of 100 with a 10% tip totals 110. One person pays 36.66 and two pay 36.67 so the split adds up.',
+    question:'Can I use this without a tip?',answer:'Enter zero for the tip percentage. Use one person to calculate a tip without splitting.'},
+  {...common,slug:'discount-calculator',name:'Discount calculator',description:'Compare an original price with a single percentage discount and see the savings.',
+    label:'Original price',example:'800',fields:[field('rate','Discount (%)','15')],modes:['Apply discount'],related:['percentage-calculator','bill-splitter'],
+    steps:['Enter the original price.','Enter the discount from 0 to 100.','Review the reduced price.'],
+    explanation:'A 15% discount on 800 saves 120 and leaves 680. Results round to two decimal places and exclude fees.',
+    question:'How do I calculate stacked discounts?',answer:'Use the reduced price as the next starting price. Two successive 10% discounts save 19% overall.'},
+  {...common,slug:'unit-converter',name:'Unit converter',description:'Convert length, mass, volume, duration or temperature to related metric and US units.',
+    label:'Measurement',example:'1',modes:['Length: m','Length: km','Length: cm','Length: mm','Length: ft','Length: in','Length: mi','Mass: kg','Mass: g','Mass: lb','Mass: oz','Volume: L','Volume: mL','Volume: US gal','Time: s','Time: min','Time: h','Time: day','°C','°F','K'],related:['percentage-calculator','aspect-ratio'],
+    steps:['Enter the measurement.','Select the starting unit from the menu.','Find the desired unit in the result list.'],
+    explanation:'One metre equals 100 centimetres and about 3.28084 feet. The gallon here is a US liquid gallon. A day means exactly 24 hours.',
+    question:'How is temperature converted?',answer:'Celsius to Fahrenheit scales by 9/5 and adds 32. Kelvin adds 273.15 to Celsius.'},
+  {...common,slug:'aspect-ratio',name:'Aspect ratio calculator',description:'Reduce pixel dimensions to a simple ratio and calculate a matching height for a new width.',
+    label:'Original width (px)',example:'1920',fields:[field('height','Original height (px)','1080'),field('width','New width (optional)','800')],modes:['Calculate ratio'],related:['unit-converter','percentage-calculator'],
+    steps:['Enter the image width and height in pixels.','Optionally enter the target width.','Use the height when resizing.'],
+    explanation:'1920 × 1080 reduces to 16:9. At 800 pixels wide, the proportional height is 450 pixels.',
+    question:'Why round the height?',answer:'Raster images require whole pixels. Rounding may introduce a small difference from the precise ratio.'},
+  {...common,slug:'random-picker',name:'Random picker',description:'Pick one option from a list of names, activities or ideas using browser randomness.',
+    inputType:undefined,limit:20000,label:'One choice per line',example:'Museum\nGarden\nLibrary',modes:['Pick one'],related:['duplicate-lines','text-sorter'],
+    steps:['Enter one option per line.','Remove duplicates for equal chances.','Pick once or repeat for another selection.'],
+    explanation:'The sample gives each destination a one-in-three chance. Blank rows and surrounding whitespace are ignored.',
+    question:'Can the same item win twice?',answer:'Yes. The previous choice remains in the pool for the next draw.'},
+  {...common,slug:'time-zone-converter',name:'Time zone converter',description:'Convert a timestamp with a known offset to a local time and day in a named time zone.',
+    inputType:'text',label:'ISO time with offset',example:'2026-01-01T09:00+05:30',fields:[field('zone','Destination time zone','America/New_York','text')],modes:['Convert time'],related:['timestamp-converter','date-difference'],
+    steps:['Enter the date and time with the source offset.','Enter an IANA name such as Asia/Kolkata.','Compare the UTC and destination dates.'],
+    explanation:'09:00 at +05:30 is 03:30 UTC. In New York the sample instant is still on December 31. Zone rules come from your browser.',
+    question:'Why include an offset?',answer:'When clocks move back, one local hour happens twice. An explicit offset selects the intended instant.'}
+]

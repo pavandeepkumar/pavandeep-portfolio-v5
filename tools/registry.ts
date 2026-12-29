@@ -1,9 +1,26 @@
+import {finance} from './finance-list'
+import {conversions} from './conversion-list'
+import {media} from './media'
+import {daily} from './daily'
+import {first} from './first'
 export const groups = {
+  finance:{title:'India finance',description:'Estimate GST, EMI, savings, salary and tax using your own assumptions in Indian rupees.'},
+  data:{title:'Data tools',description:'Inspect CSV records and convert between JSON, YAML, XML and spreadsheet formats.'},
+  pdf:{title:'PDF tools',description:'Arrange pages, split documents, annotate copies and convert between PDFs and pictures.'},
+  images:{title:'Image tools',description:'Crop, convert, resize and prepare static images in your browser.'},
+  everyday:{title:'Everyday tools',description:'Calculate percentages, compare dates, convert units and create or read QR codes.'},
   developer: { title:'Developer tools', description:'Inspect JSON, prepare URL components, convert UTF-8 text and generate test identifiers.' },
   text: { title:'Text tools', description:'Measure drafts, check character counts and estimate reading time before publishing.' }
 }
-export type Slug = 'json-formatter'|'base64'|'uuid-generator'|'url-encoder'|'word-counter'
+export type Slug = string
 export type Tool = {
+  engine?: "writing"|"developer"|"qr"|"everyday"|"media"|"conversion"|"money"
+  inputType?:string
+  fields?: {key:string,label:string,type?:string,initial?:string,sample?:string,multiline?:boolean}[]
+  initial?:string
+  numeric?:number[]
+  label?:string
+  secret?:boolean
   slug: Slug
   name: string
   category: keyof typeof groups
@@ -25,6 +42,18 @@ export type Tool = {
 
 const common = { status:'published', processingMode:'browser', category:'developer' } as const
 const entries: Tool[] = [
+  {...common,category:'everyday',slug:'qr-generator',engine:'qr',name:'QR code generator',
+    description:'Turn text or a URL into a QR code and save a PNG or scalable SVG for printing.',
+    example:'https://pavandeep.in/',modes:['Generate'],limit:1000,related:['qr-scanner','url-encoder'],article:'',
+    steps:['Enter a short link with https:// or a plain message.','Generate the preview and scan it to check the destination.','Download PNG for a screen or SVG for print.'],
+    explanation:'The code contains the exact text entered. A four-module white border helps readers detect the edges. The sample stores the portfolio homepage address.',
+    question:'Can I change a printed code?',answer:'The encoded text is fixed. To change where a link leads later, use an address you control and update its destination.'},
+  {...common,category:'everyday',slug:'qr-scanner',engine:'qr',name:'QR scanner',
+    description:'Read a QR code from a picture or a camera frame and inspect its text without opening links.',
+    example:'https://pavandeep.in/',modes:['Scan'],limit:8388608,related:['qr-generator','url-encoder'],article:'',
+    steps:['Drop a picture or choose Use camera and grant permission.','Fit one whole code inside the frame and choose Scan frame.','Inspect the result before copying any address.'],
+    explanation:'The example creates a code locally and reads the portfolio URL back from its pixels. Images are sampled at up to 1,800 pixels on the longest side. Crop busy backgrounds before scanning.',
+    question:'Can I scan without camera access?',answer:'Yes. Choose a screenshot or photo. The scanner reads one QR code and displays its text without visiting its destination.'},
   { ...common, slug:'json-formatter', name:'JSON formatter & validator',
     description:'Check JSON syntax, find errors and format or minify a response without rounding large numbers.',
     example:'{"order":9007199254740993,"items":[{"name":"Tea","quantity":2}]}',
@@ -57,8 +86,14 @@ const entries: Tool[] = [
     explanation:'The sample contains eight words. Word boundaries use the browser’s English word segmenter. Character totals include spaces and count combined emoji as single graphemes. Line breaks create new lines.',
     question:'How is reading time calculated?',answer:'The estimate divides words by 200 and rounds up to whole minutes. Technical prose and code can take longer. Browser segmentation and other editors may count punctuation or compound words differently.' }
 ]
-export const tools = entries.filter(t=>t.status==='published')
+export const tools = [...entries,...first,...daily,...media,...conversions,...finance].filter(t=>t.status==='published')
 export const toolPath=(t:Tool)=>'/tools/'+t.slug+'/'
 export const groupPath=(key:string)=>'/tools/'+key+'/'
-export const toolRoutes=['/tools/',...Object.keys(groups).filter(key=>tools.some(t=>t.category===key)).map(groupPath),...tools.map(toolPath)]
+export const pageSize=12
+export const directoryPages=['',...Object.keys(groups)].flatMap(category=>{
+  const list=tools.filter(t=>!category||t.category===category)
+  const base=category?groupPath(category):'/tools/'
+  return Array.from({length:Math.ceil(list.length/pageSize)-1},(_,i)=>({category,number:String(i+2),path:base+'page/'+(i+2)+'/'}))
+})
+export const toolRoutes=['/tools/',...Object.keys(groups).filter(key=>tools.some(t=>t.category===key)).map(groupPath),...tools.map(toolPath),...directoryPages.map(p=>p.path)]
 if(new Set(toolRoutes).size!==toolRoutes.length || tools.some(t=>t.related.some(id=>!tools.some(x=>x.slug===id)))) throw Error('Invalid tool registry')
