@@ -1,0 +1,51 @@
+import type {Tool} from './registry'
+const common={engine:'web',category:'web',status:'published',processingMode:'browser',limit:5000,article:'',inputType:'text'} as const
+const url={key:'url',label:'Page URL',sample:'https://example.org/guide/'}
+const title={label:'Page title',example:'A field guide to Ahmedabad'}
+const description={key:'description',label:'Description',sample:'Walk through the old city and discover three quiet places for breakfast.',multiline:true}
+export const webTools:Tool[]=[
+  {...common,...title,slug:'meta-preview',name:'Meta tag preview',description:'Preview a search snippet and copy escaped title, description and canonical tags.',
+    fields:[url,description],modes:['Preview tags'],related:['open-graph','canonical-checker'],
+    steps:['Enter the title that describes the page.','Add its preferred URL and a short summary.','Review the snippet and copy the tags into the document head.'],
+    explanation:'The preview shows the hostname and a compact description. The code escapes special characters so quotation marks stay inside the description attribute.',
+    question:'Will the search result look exactly like this?',answer:'Search engines can choose different titles and snippets. Character counts are editing aids and do not predict the displayed width.'},
+  {...common,...title,slug:'open-graph',name:'Open Graph preview',description:'Build a social link card and generate Open Graph tags for a website or article.',
+    fields:[url,description,{key:'image',label:'Public image URL',sample:'https://example.org/guide/cover.jpg'}],modes:['Website','Article'],related:['meta-preview','utm-builder'],
+    steps:['Enter the page title, URL and description.','Provide the public address of the sharing image.','Generate the tags and optionally select the matching local picture for the preview.'],
+    explanation:'The image URL appears in the metadata. The local preview crops the selected file to a wide card without fetching its remote address.',
+    question:'Does choosing a picture publish it?',answer:'No. Host the image yourself at the supplied address. Actual previews vary by platform and cache state.'},
+  {...common,slug:'utm-builder',name:'UTM campaign URL builder',description:'Add tracking parameters to a URL while preserving existing query values and fragments.',
+    label:'Destination URL',example:'https://example.org/guide/?lang=en#map',fields:[
+      {key:'source',label:'Source',sample:'newsletter'},{key:'medium',label:'Medium',sample:'email'},
+      {key:'campaign',label:'Campaign',sample:'winter walks'},{key:'content',label:'Content (optional)',sample:'map button'},{key:'term',label:'Term (optional)'}],
+    modes:['Build URL'],related:['query-builder','url-parser'],
+    steps:['Enter the destination page.','Name the source, medium and campaign consistently.','Add optional labels and inspect the encoded link.'],
+    explanation:'The sample keeps lang=en and the map fragment. Newly supplied campaign values replace existing values with the same key. Blank optional fields leave existing values unchanged.',
+    question:'Should I include recipient names?',answer:'Avoid personal information. A shared URL can appear in history, analytics and logs.'},
+  {...common,slug:'robots-generator',name:'Robots.txt generator',description:'Prepare one crawler rule group with allowed paths, disallowed paths and an optional sitemap.',
+    label:'User agent',example:'*',initial:'*',fields:[{key:'Allow',label:'Allow paths, one per line',multiline:true,sample:'/drafts/public/'},{key:'Disallow',label:'Disallow paths, one per line',multiline:true,sample:'/drafts/'},{key:'sitemap',label:'Sitemap URL (optional)',sample:'https://example.org/sitemap.xml'}],
+    modes:['Create robots.txt'],related:['sitemap-generator','canonical-checker'],
+    steps:['Use * for all crawlers or enter one crawler token.','Enter each path on a separate line beginning with a slash.','Review the rules and place the resulting robots.txt at the site root.'],
+    explanation:'The example allows a public subfolder inside a restricted drafts directory. When both path lists are empty the file allows the root.',
+    question:'Can I use this to protect private files?',answer:'No. Crawling rules are public and cannot enforce access control. Protect private resources with authentication.'},
+  {...common,slug:'sitemap-generator',name:'XML sitemap generator',description:'Build a deduplicated sitemap from a supplied list of public URLs on one origin.',
+    label:'One URL per line',inputType:undefined,limit:100000,example:'https://example.org/\nhttps://example.org/guide/\nhttps://example.org/about/',modes:['Create sitemap'],related:['robots-generator','canonical-checker'],
+    steps:['List absolute preferred URLs from one site.','Remove redirects, fragments and pages excluded from search.','Generate XML and check the locations before hosting it.'],
+    explanation:'Duplicate normalized URLs appear once. Ampersands are encoded as XML entities. No last-modified dates are guessed.',
+    question:'Does the generator crawl my website?',answer:'Only the supplied list is used. Check page status and indexing eligibility separately.'},
+  {...common,slug:'canonical-checker',name:'Canonical link checker',description:'Inspect the head of pasted HTML for missing, conflicting, relative and cross-origin canonical links.',
+    label:'Page HTML',inputType:undefined,limit:100000,example:'<html><head><link rel="canonical" href="/guide/"></head><body>Guide</body></html>',fields:[url],modes:['Check canonical'],related:['meta-preview','sitemap-generator'],
+    steps:['Paste HTML including the document head.','Enter the URL where the document is served.','Review the normalized canonical target and any warnings.'],
+    explanation:'Relative targets resolve against the first base URL or the supplied page address. The sample resolves to the same page. Links in the body are excluded.',
+    question:'Can this confirm the canonical chosen by Google?',answer:'No. It only reads supplied HTML and cannot see HTTP headers, rendered changes or search engine decisions.'},
+  {...common,slug:'json-ld-generator',name:'JSON-LD generator',description:'Create a Schema.org entity for a person, organization, website or web page.',
+    label:'Entity name',example:'City Walks',fields:[url,description],modes:['WebPage','WebSite','Organization','Person'],related:['json-formatter','meta-preview'],
+    steps:['Name the subject using visible page information.','Enter a URL and accurate summary.','Select the entity type and inspect the generated script element.'],
+    explanation:'The output contains a single entity with a name, URL and description. Less-than signs are escaped to prevent the script element ending early.',
+    question:'Does this guarantee a rich result?',answer:'No. Check the requirements for the specific search feature and validate the final markup on the page.'},
+  {...common,slug:'redirect-generator',name:'Redirect rule generator',description:'Generate a permanent redirect between two exact local paths for Nginx, Apache or Vercel.',
+    label:'Old path',example:'/old-guide/',fields:[{key:'destination',label:'New path',sample:'/guide/'}],modes:['Nginx','Apache','Vercel'],related:['canonical-checker','url-parser'],
+    steps:['Enter the original path including its leading slash.','Enter a different destination path without a host.','Choose the server and review the rule in a test environment.'],
+    explanation:'The rule targets one path. The Nginx version retains the query string. The Vercel output is a JSON fragment to merge with existing configuration.',
+    question:'Can I redirect an entire directory?',answer:'This generator accepts literal paths only. Check existing rules for loops and conflicts before deployment.'}
+]

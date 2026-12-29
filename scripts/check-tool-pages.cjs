@@ -57,7 +57,7 @@ const urls=await collect(groups[0])
 const categoryURLs=[]
 for(const group of groups.slice(1))categoryURLs.push(...await collect(group))
 assert.deepEqual([...urls].sort(),categoryURLs.sort())
-assert.ok(urls.length>=79)
+assert.ok(urls.length>=113)
 console.log('Pagination verified for',urls.length,'tools')
 urls.reverse()
 for(const url of urls){
@@ -73,7 +73,11 @@ for(const url of urls){
     const [file]=await Promise.all([p.waitForEvent('download'),p.getByRole('button',{name:/Download /}).click()])
     assert.ok(require('fs').statSync(await file.path()).size>0)
   }
-  await p.waitForFunction(()=>/ready|Code read/.test(document.querySelector('.bench [role=status]').textContent))
+  if(url.includes('text-to-speech'))await p.waitForFunction(()=>/ready|Reading complete|No installed local voice|Reading unavailable/.test(document.querySelector('.bench [role=status]').textContent))
+  else {
+    await p.waitForFunction(()=>{const s=document.querySelector('.bench [role=status]').textContent;return s&&!s.startsWith('Processing')&&!s.startsWith('Scanned')})
+    assert.match(await p.locator('.bench [role=status]').textContent(),/ready|Code read/)
+  }
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)
   await p.getByRole('button',{name:'Reset'}).click()
   assert.equal(await p.locator('.bench [role=status]').textContent(),'')

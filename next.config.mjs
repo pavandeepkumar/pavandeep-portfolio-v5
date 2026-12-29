@@ -1,9 +1,17 @@
+import {createRequire} from 'node:module'
+const require=createRequire(import.meta.url)
+
 /** @type {import('next').NextConfig} */
 const config = {
   trailingSlash: true,
   devIndicators: false,
   experimental: { cpus: 2 },
   serverExternalPackages: ['@mdx-js/mdx'],
+  webpack(config,{isServer}) {
+    // Markdown runs in a worker, so resolve the DOM-free entity table.
+    if(!isServer)config.resolve.alias['decode-named-character-reference$']=require.resolve('decode-named-character-reference')
+    return config
+  },
   poweredByHeader: false,
   async headers() {
     return [{ source: '/:path*', headers: [

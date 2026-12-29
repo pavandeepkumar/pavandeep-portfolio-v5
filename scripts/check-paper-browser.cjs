@@ -1,0 +1,60 @@
+const {chromium}=require(process.env.PW||'playwright')
+const assert=require('node:assert/strict')
+const base=process.argv[2]||'http://localhost:3000/'
+;(async()=>{
+  const browser=await chromium.launch()
+  try{
+    const p=await browser.newPage({viewport:{width:1280,height:920}})
+    const leaks=[]
+    await p.route('**/*',route=>{
+      const r=route.request()
+      if(r.method()!=='GET'||!r.url().startsWith(base)||r.url().includes('private-fixture')){
+        leaks.push(r.url());return route.abort()
+      }
+      return route.continue()
+    })
+    const visit=slug=>p.goto(base+'tools/'+slug+'/',{waitUntil:'networkidle'})
+    const button=name=>p.getByRole('button',{name,exact:true})
+    const render=()=>p.locator('.primary-action').press('Enter')
+    await visit('invoice-generator')
+    await button('Try example').click()
+    await p.getByLabel('Invoice number').fill('private-fixture')
+    await render()
+    const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('portfolio.invoice.v1')||'[]'))
+    assert.equal((await read()).length,0)
+    await button('Save on this device').click()
+    assert.equal((await read()).length,1)
+    await p.reload({waitUntil:'networkidle'})
+    await p.getByLabel(/Saved invoices/).selectOption({index:1})
+    await p.getByLabel('Payment status').selectOption('Paid')
+    await render()
+    await button('Update saved invoice').click()
+    assert.equal((await read())[0].values.status,'Paid')
+    const bytes=await p.pdf({format:'A4'})
+    const {getDocument}=await import('pdfjs-dist/legacy/build/pdf.mjs')
+    const task=getDocument({data:new Uint8Array(bytes),verbosity:0})
+    try{
+      const doc=await task.promise
+      assert.equal(doc.numPages,1)
+      const text=(await (await doc.getPage(1)).getTextContent()).items.map(item=>item.str).join(' ')
+      assert.match(text,/private-fixture/)
+      assert.match(text,/6,500/)
+      assert.doesNotMatch(text,/Try example|Saved invoices|How to use|Related tools/)
+    }finally{await task.destroy()}
+    await button('Delete saved invoice').click()
+    await button('Confirm deletion').click()
+    assert.equal((await read()).length,0)
+    await visit('canonical-checker')
+    await button('Try example').click()
+    await p.locator('#source').fill('<head><link rel="canonical" href="/private-fixture"></head><body><img src="https://example.org/private-fixture"><script>fetch("/private-fixture")</script></body>')
+    await render()
+    await p.getByText('Result ready.').waitFor()
+    assert.match(await p.locator('#result').inputValue(),/private-fixture/)
+    await visit('open-graph')
+    await button('Try example').click()
+    await render()
+    await p.locator('.web-preview').waitFor()
+    assert.deepEqual(leaks,[])
+    console.log('Invoice lifecycle, print output and offline preview checks passed')
+  }finally{await browser.close()}
+})()

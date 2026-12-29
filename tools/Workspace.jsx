@@ -4,11 +4,17 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Copy, Download, RotateCcw, ShieldCheck, WandSparkles } from 'lucide-react'
 
 import dynamic from 'next/dynamic'
+const WebPreview=dynamic(()=>import('./WebPreview'))
 const TablePreview=dynamic(()=>import('./TablePreview'))
+const LabPreview=dynamic(()=>import('./LabPreview'))
+const Studio=dynamic(()=>import('./StudioWorkspace'))
+const Paper=dynamic(()=>import('./PaperWorkspace'))
 const Money=dynamic(()=>import('./MoneyWorkspace'))
 const Media=dynamic(()=>import("./MediaWorkspace"))
 const QR=dynamic(()=>import('./QR'))
 export default function Workspace({tool}){
+  if(tool.engine==='studio')return <Studio tool={tool}/>
+  if(tool.engine==='paper')return <Paper tool={tool}/>
   if(tool.engine==='money')return <Money tool={tool}/>
   if(tool.engine==="media")return <Media tool={tool}/>
   return tool.engine==='qr'?<QR tool={tool}/>:<TextWorkspace tool={tool}/>
@@ -71,8 +77,8 @@ function TextWorkspace({tool}){
     const url=URL.createObjectURL(new Blob([output],{type:'text/plain;charset=utf-8'}))
     const a=document.createElement('a')
     a.href=url
-    const ext={'json-to-csv':'csv','tsv-converter':mode==='CSV to TSV'?'tsv':'csv','csv-to-json':'json','json-to-yaml':'yaml','yaml-to-json':'json','xml-to-json':'json','json-schema':'json','xml-formatter':'xml'}[tool.slug]
-    a.download=tool.slug+'.'+(ext||'txt')
+    const ext={'mock-json':'json','sql-to-json':'json','css-minifier':'css','json-to-csv':'csv','tsv-converter':mode==='CSV to TSV'?'tsv':'csv','csv-to-json':'json','json-to-yaml':'yaml','yaml-to-json':'json','xml-to-json':'json','json-schema':'json','xml-formatter':'xml'}[tool.slug]
+    a.download=({'robots-generator':'robots.txt','sitemap-generator':'sitemap.xml'})[tool.slug]||tool.slug+'.'+(ext||'txt')
     a.click()
     setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
@@ -106,6 +112,8 @@ function TextWorkspace({tool}){
           <div><button disabled={!output} onClick={copy}><Copy/>Copy</button>
           {!tool.secret&&<button disabled={!output} onClick={download}><Download/>Download</button>}</div></div>
         {tool.slug==='csv-viewer'&&output&&<TablePreview output={output}/>}
+        {output&&['meta-preview','open-graph'].includes(tool.slug)&&<WebPreview title={input} options={options} social={tool.slug==='open-graph'}/>}
+        {output&&tool.engine==='lab'&&<LabPreview slug={tool.slug} input={input} output={output}/>}
         <textarea id="result" ref={result} readOnly spellCheck={false} placeholder="Your result will appear here." value={output}/>
         <p role="status" className={!output?'notice':''}>{busy?'Processing…':message}</p>
       </div>

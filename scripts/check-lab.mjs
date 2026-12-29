@@ -1,0 +1,18 @@
+import {run} from '../tools/code-lab.mjs'
+import assert from 'node:assert/strict'
+assert.equal(JSON.parse(await run('sql-to-json',"INSERT INTO t (a,b) VALUES (1,'a''b'),(2,null)"))[0].b,"a'b")
+assert.match(await run('sql-to-json','insert into t (n) values (9007199254740993)'),/9007199254740993/)
+await assert.rejects(run('sql-to-json','insert into t (n) values (now())'))
+assert.equal(await run('css-minifier','a { margin: 0; }'),'a{margin:0}')
+const md=await run('markdown-preview','# Hello\n\n**bold**\n\n<script>test()</script>')
+assert.match(md,/<strong>bold<\/strong>/)
+assert.doesNotMatch(md,/<script>/)
+assert.match(await run('color-converter','blue'),/^#0000ff/)
+assert.equal(await run('gradient-generator','red','',{end:'blue',angle:'45'}),'background: linear-gradient(45deg, #ff0000, #0000ff);')
+assert.equal(await run('shadow-generator','blue','',{x:1,y:2,blur:3,spread:-1}),'box-shadow: 1px 2px 3px -1px #0000ff;')
+assert.match(await run('http-status','404'),/Not Found/)
+assert.match(await run('gitignore-generator','python, env'),/\.venv/)
+assert.equal(JSON.parse(await run('mock-json','name:name\nid:id','',{rows:5})).length,5)
+assert.match(await run('openapi-viewer','openapi: 3.1.0\npaths:\n  /demo:\n    get: {}'),/GET \/demo/)
+assert.equal((await run('lorem-ipsum','3','Short')).split('\n\n').length,3)
+console.log('Code lab checks passed')
