@@ -100,7 +100,7 @@
 
 .aws{margin:0 0 24px;padding:clamp(22px,4vw,42px);border-radius:24px;background:linear-gradient(115deg,#fff1d8,#ffe2af);color:#38230f}
 .aws .eyebrow,.aws p{color:inherit}
-.aws h2,..guide h2{font-size:clamp(24px,3vw,36px);margin:12px 0}
+.aws h2,.guide h2{font-size:clamp(24px,3vw,36px);margin:12px 0}
 .aws p,.guide p{max-width:65ch;line-height:1.6}
 .aws a,.guide a{display:inline-flex;align-items:center;gap:8px}
 .aws a:not(:global(.btn)),.guide a:not(:global(.btn)){text-decoration:underline;text-underline-offset:4px}
