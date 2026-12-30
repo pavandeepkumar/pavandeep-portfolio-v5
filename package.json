@@ -8,12 +8,15 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "test": "node scripts/check-blog.mjs && node scripts/check-tools.mjs && node scripts/check-expanded.mjs && node scripts/check-media.mjs && node scripts/check-conversions.mjs && node scripts/check-money.mjs && node scripts/check-web-paper.mjs && node scripts/check-lab.mjs"
+    "test": "node scripts/check-blog.mjs && node scripts/check-tools.mjs && node scripts/check-expanded.mjs && node scripts/check-media.mjs && node scripts/check-conversions.mjs && node scripts/check-money.mjs && node scripts/check-web-paper.mjs && node scripts/check-lab.mjs && node scripts/check-security.mjs"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
+    "@peculiar/x509": "^3.1.1",
     "@radix-ui/react-separator": "^1.1.9",
     "@radix-ui/react-slot": "^1.2.5",
+    "@zxcvbn-ts/core": "^4.3.0",
+    "@zxcvbn-ts/language-common": "^4.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cronstrue": "^3.71.0",
@@ -25,6 +28,7 @@
     "framer-motion": "^12.43.0",
     "he": "^2.0.0",
     "highlight.js": "^11.13.0",
+    "jose": "^6.3.1",
     "jsqr": "^1.4.0",
     "lossless-json": "^4.3.4",
     "lucide-react": "^0.546.0",
@@ -40,6 +44,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-intersection-observer": "^11.0.1",
+    "reflect-metadata": "^0.2.2",
     "sql-formatter": "^15.10.1",
     "statuses": "^3.0.0",
     "tailwind-merge": "^3.7.0",

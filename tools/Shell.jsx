@@ -1,11 +1,14 @@
 import DirectorySearch from './DirectorySearch'
 import Link from 'next/link'
-import { NotebookPen, Globe, IndianRupee, CodeXml, Table, FileText, ImageIcon, Calculator, QrCode, ScanLine, ArrowUpRight, Braces, Binary, Fingerprint, Link2, Text, Clock, Regex, Diff, KeyRound, Hash, CaseSensitive, ListFilter, Eraser, ArrowDownAZ, LinkIcon, Replace } from 'lucide-react'
+import { ShieldCheck, NotebookPen, Globe, IndianRupee, CodeXml, Table, FileText, ImageIcon, Calculator, QrCode, ScanLine, ArrowUpRight, Braces, Binary, Fingerprint, Link2, Text, Clock, Regex, Diff, KeyRound, Hash, CaseSensitive, ListFilter, Eraser, ArrowDownAZ, LinkIcon, Replace } from 'lucide-react'
 import { groups, toolPath, groupPath, tools, pageSize } from './registry'
 import { origin } from '@/v6/content'
 import { JsonLd } from '@/blog/Elements'
 
-export const icons={...Object.fromEntries(tools.filter(t=>t.engine==='paper').map(t=>[t.slug,NotebookPen])),...Object.fromEntries(tools.filter(t=>t.engine==='web').map(t=>[t.slug,Globe])),...Object.fromEntries(tools.filter(t=>t.engine==='money').map(t=>[t.slug,IndianRupee])),...Object.fromEntries(tools.filter(t=>t.engine==='conversion'||t.engine==='lab'||t.engine==='studio').map(t=>[t.slug,t.category==='data'?Table:CodeXml])),...Object.fromEntries(tools.filter(t=>t.engine==="media").map(t=>[t.slug,t.category==="pdf"?FileText:ImageIcon])),...Object.fromEntries(tools.filter(t=>t.engine==="everyday").map(t=>[t.slug,Calculator])),'qr-generator':QrCode,'qr-scanner':ScanLine,
+const categoryIcons={security:ShieldCheck,web:Globe,business:NotebookPen,finance:IndianRupee,developer:CodeXml,data:Table,pdf:FileText,images:ImageIcon,everyday:Calculator,text:Text}
+export const icons={
+  ...Object.fromEntries(tools.map(tool=>[tool.slug,categoryIcons[tool.category]])),
+  'qr-generator':QrCode,'qr-scanner':ScanLine,
   'timestamp-converter':Clock,'regex-tester':Regex,'text-diff':Diff,'password-generator':KeyRound,'sha-hash':Hash,
   'case-converter':CaseSensitive,'duplicate-lines':ListFilter,'whitespace-cleaner':Eraser,'text-sorter':ArrowDownAZ,'slug-generator':LinkIcon,'find-replace':Replace,
   'json-formatter':Braces,base64:Binary,'uuid-generator':Fingerprint,'url-encoder':Link2,'word-counter':Text}

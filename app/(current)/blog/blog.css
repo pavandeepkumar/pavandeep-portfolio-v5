@@ -169,3 +169,14 @@
   .publication .story-projects a{display:grid;grid-template-columns:70px 1fr;gap:4px 12px}
   .story-projects .object{grid-row:span 2;width:70px;height:70px;margin:0}
 }
+
+.fde-workflow,.fde-demand{margin:28px 0;font-size:16px;line-height:1.5;color:var(--text)}
+.fde-workflow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:12px}
+.fde-workflow div,.fde-demand{padding:22px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+.fde-workflow svg{display:block;width:30px;height:30px;color:var(--accent)}
+.fde-workflow strong,.fde-demand strong{display:block;font-size:18px;color:var(--ink)}
+.fde-workflow strong{margin:14px 0 6px}
+.fde-demand div{margin:20px 0 6px;display:flex;justify-content:space-between}
+.fde-demand span,.fde-demand i{display:block;border-radius:20px;background:var(--panel);height:18px}
+.fde-demand i{background:var(--accent)}
+.fde-demand figcaption{font-size:14px;margin-top:20px}

@@ -1,5 +1,89 @@
 [
   {
+    "title": "What does a Forward Deployed Engineer (FDE) do?",
+    "slug": "what-is-a-forward-deployed-engineer",
+    "project": "travel-buddy",
+    "tags": [
+      "Forward Deployed Engineering",
+      "FDE",
+      "TypeScript",
+      "API integration"
+    ],
+    "keyword": "what does a forward deployed engineer do",
+    "intent": "Understand the FDE role through a concrete customer workflow",
+    "description": "Follow one hotel booking request from a conversation with front desk staff to a tested integration and a production rollout.",
+    "nodes": [
+      "Guest request",
+      "Inventory API",
+      "Staff screen"
+    ],
+    "related": [
+      "forward-deployed-engineer-demand",
+      "google-adk-tool-calling"
+    ],
+    "source": "https://openai.com/careers/forward-deployed-engineer-london-london-uk/",
+    "demo": {
+      "reset": "The hotel confirms availability",
+      "action": "Simulate a timeout",
+      "before": [
+        "2 guests",
+        "1 room left",
+        "Show option"
+      ],
+      "after": [
+        "2 guests",
+        "Timed out",
+        "Check manually"
+      ],
+      "note": "A timeout tells us nothing about vacancies. Staff need a way to check before making a promise."
+    },
+    "status": "published",
+    "date": "2026-12-30",
+    "category": "Engineering careers"
+  },
+  {
+    "title": "Why demand for Forward Deployed Engineers is growing",
+    "slug": "forward-deployed-engineer-demand",
+    "project": "netparts",
+    "tags": [
+      "Forward Deployed Engineering",
+      "FDE",
+      "AI deployment",
+      "Careers"
+    ],
+    "keyword": "forward deployed engineer demand",
+    "intent": "Interpret global FDE hiring trends and prepare for customer-facing engineering roles",
+    "description": "What global job postings tell us about FDE hiring, why AI pilots need integration work, and how to demonstrate those skills in an interview.",
+    "nodes": [
+      "Test cases",
+      "Correct drafts",
+      "Unsafe drafts"
+    ],
+    "related": [
+      "what-is-a-forward-deployed-engineer",
+      "multi-tenant-saas-postgresql"
+    ],
+    "source": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary",
+    "demo": {
+      "reset": "Run a fictional pilot against routine orders",
+      "action": "Include restricted orders",
+      "before": [
+        "100 routine",
+        "96 of 100",
+        "0"
+      ],
+      "after": [
+        "100 mixed",
+        "96 of 100",
+        "1"
+      ],
+      "note": "The score stayed at 96%, but a draft exposed another account’s order. Block rollout, fix access controls and rerun both sets."
+    },
+    "status": "published",
+    "date": "2026-12-30",
+    "category": "Engineering careers"
+  },
+  {
     "title": "Prevent double booking with PostgreSQL transactions",
     "slug": "prevent-double-booking-postgresql",
     "category": "Database Engineering",

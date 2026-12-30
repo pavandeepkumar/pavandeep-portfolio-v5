@@ -1,3 +1,4 @@
+import { FdeWorkflow, FdeDemand } from './FdeVisuals'
 import { Relationships, PaymentSequence } from './Diagrams'
 import { evaluate } from '@mdx-js/mdx'
 import * as runtime from 'react/jsx-runtime'
@@ -49,7 +50,7 @@ export default async function ArticleBody({post,source}){
   const {default:Content}=await evaluate(source,{...runtime,development:false})
   return <Content components={{
     h2:({children})=><h2 id={slugify(children)}>{children}</h2>,
-    a:Link,pre:Code,ProfileProjects,Relationships,PaymentSequence,
+    a:Link,pre:Code,FdeWorkflow,FdeDemand,ProfileProjects,Relationships,PaymentSequence,
     Experiment:()=> <Experiment key={post.slug} demo={post.demo} nodes={post.nodes} kind={post.slug}/>
   }}/>
 }

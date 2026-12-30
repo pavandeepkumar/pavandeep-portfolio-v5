@@ -1,0 +1,272 @@
+.career :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  padding: 54px 0 52px;
+  border-bottom: 1px solid #dfe5f1;
+}
+.location, .location span, .stats, .stats li, .actions, .heading, .heading > span, .period, .node, .stack, .hiring {
+  display: flex;
+  align-items: center;
+}
+.location {
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text);
+}
+.location > span:last-child {
+  gap: 5px;
+  line-height: 1.15;
+  padding-left: 16px;
+  border-left: 1px solid #ccd3e0;
+}
+.location svg { width: 16px; height: 16px }
+.hero h1 {
+  font-size: clamp(60px, 6.2vw, 84px);
+  margin: 16px 0;
+}
+.intro > p {
+  font-size: clamp(18px, 1.6vw, 21px);
+  max-width: 510px;
+  line-height: 1.46;
+}
+.career .stats {
+  margin: 23px 0 28px;
+  gap: 20px;
+}
+.stats li { gap: 6px; line-height: 1.3 }
+.stats li + li { border-left: 1px solid #d7deea; padding-left: 20px }
+.stats strong { font-size: 19px; color: var(--ink); letter-spacing: -.04em }
+.stats svg { color: var(--accent); margin-right: 2px; width: 21px; height: 21px }
+.actions { gap: 14px }
+.actions a { font-size: 15px; padding: 14px 21px; gap: 10px }
+.linkedin {
+  font: bold 15px/18px Arial, sans-serif;
+  width: 18px;
+  border-radius: 3px;
+  color: white;
+  background: #0867bb;
+  text-align: center;
+}
+.art {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  isolation: isolate;
+}
+.art::before, .art svg {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.art::before {
+  background: radial-gradient(#9fbffd 1px, transparent 1.4px) center/17px 17px, radial-gradient(ellipse,#cfe2ff,transparent 70%);
+  mask-image: radial-gradient(ellipse,#000 28%,transparent 74%);
+}
+.art svg { stroke: #91aff4; stroke-dasharray: 6 8; stroke-width: 1.6 }
+.art img { width: 89%; height: auto; filter: drop-shadow(0 18px 12px #224a9821) }
+.journey { margin-top: 40px }
+.heading { gap: 24px; margin-bottom: 30px }
+.career h2 { font-size: clamp(32px,3.35vw,44px) }
+.heading > span {
+  gap: 8px;
+  color: var(--text);
+  font-weight: 500;
+  padding-left: 24px;
+  border-left: 1px solid #d7deea;
+}
+.heading button {
+  margin-left: auto;
+  border-color: #d8deea;
+  padding: 10px 16px;
+  min-width: 144px;
+  justify-content: center;
+}
+.heading button:hover { background: #eef4ff }
+.milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  align-items: start;
+  padding-bottom: 20px;
+}
+.milestone:last-child { padding-bottom: 0 }
+.milestone:not(:last-child)::before {
+  position: absolute;
+  content: '';
+  top: 48px;
+  bottom: -48px;
+  left: 23px;
+  border-left: 2px dashed #c6d7fb;
+}
+.period {
+  gap: 14px;
+  margin-top: 19px;
+  font-size: 15px;
+  font-weight: 650;
+  color: #344668;
+}
+.node {
+  z-index: 1;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: #e7efff;
+  color: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--paper);
+}
+.node svg { width: 23px; height: 23px }
+.milestone[data-current="true"] .node { background: var(--accent); color: white }
+.job {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border: 1px solid #dee5f0;
+  box-shadow: 0 5px 18px #233f6b05;
+  background: white;
+  border-radius: 24px;
+  padding: 26px 24px 26px 30px;
+}
+.job h3 { color: var(--ink); font-size: clamp(24px,2vw,28px); letter-spacing: -.04em }
+.job p { margin-top: 10px; max-width: 560px }
+.job .stack { gap: 7px; flex-wrap: wrap; margin-top: 16px }
+.stack li {
+  font-size: 13px;
+  font-weight: 550;
+  padding: 5px 11px;
+  border-radius: 9px;
+  color: #36517c;
+  background: #f0f5ff;
+}
+.project {
+  flex: 0 0 31%;
+  background-color: #fff0cc;
+  scroll-margin-block: 100px;
+  align-self: stretch;
+  color: var(--ink);
+  position: relative;
+  border-radius: 16px;
+  padding: 18px;
+  align-items: flex-end;
+  overflow: hidden;
+  font-size: clamp(19px,1.6vw,23px);
+  letter-spacing: -.045em;
+  font-weight: 700;
+  line-height: 1.18;
+}
+@media (min-width: 701px) {
+  .project { min-height: 148px; padding: 15px }
+  .project img { top: 10% }
+  .project .briefcase { width: 48%; max-width: 120px }
+}
+.project small {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 5px;
+}
+.project svg { position: absolute; left: 17px; top: 16px; width: 22px; height: 22px }
+.project :is(:global(.object), img) { position: absolute; right: 3%; top: 6%; width: 37%; height: auto; max-width: 98px }
+.project:hover { color: #153fb6; box-shadow: inset 0 0 0 2px #164fe850 }
+.skills { margin: 56px 0 32px }
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin-top: 26px;
+}
+.skills li { border: 1px solid #dee5f0; padding: 24px; border-radius: 20px; background: white }
+.skills h3 { font-size: 21px; color: var(--ink); margin: 14px 0 6px }
+.skills svg { color: var(--accent); width: 28px; height: 28px }
+.skills li:nth-child(2) svg { color: #0a855c }
+.skills li:nth-child(3) svg { color: #8040c3 }
+.skills li:nth-child(4) svg { color: #b46000 }
+.skills p { font-size: 15px }
+.hiring { gap: 22px; justify-content: space-between; padding: 32px; background: #e9f1ff; border-radius: 24px }
+.hiring h2 { font-size: 30px }
+.hiring p { max-width: 610px; margin-top: 10px }
+.hiring a { flex-shrink: 0 }
+@media (prefers-reduced-motion: no-preference) {
+  .project:hover :is(:global(.object), img) { transform: rotate(7deg) scale(1.06) }
+}
+@media (max-width: 1060px) {
+  .hero { grid-template-columns: 58% 42% }
+  .stats li { font-size: 14px }
+  .career .stats { gap: 12px }
+  .stats li + li { padding-left: 12px }
+  .milestone { grid-template-columns: 202px 1fr }
+  .period { gap: 10px; font-size: 14px }
+  .job { gap: 18px; padding: 22px }
+  .project { flex-basis: 33%; min-height: 160px }
+  .skills ul { grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width: 850px) {
+  .heading { display: grid; grid-template-columns: 1fr auto; gap: 12px 0 }
+  .heading button { grid-area: 1 / 2 }
+  .heading > span { grid-column: 1/-1; padding: 0; border: none; font-size: 15px }
+  .period { margin: 0 0 13px }
+  .milestone { display: block; padding-bottom: 28px }
+  .job { margin-left: 60px }
+  .stats svg { display: none }
+  .actions a { padding: 12px 16px; gap: 7px; font-size: 14px }
+  .art img { width: 100% }
+}
+@media (max-width: 700px) {
+  .hero { display: flex; flex-direction: column-reverse; padding: 24px 0 32px; text-align: center; gap: 20px }
+  .art { width: min(63%,254px) }
+  .intro > p { font-size: 17px }
+  .hero h1 { font-size: clamp(44px,12.5vw,60px); margin: 12px 0 }
+  .location, .actions, .career .stats { justify-content: center }
+  .location, .location > span { font-size: 13px }
+  .career .stats { margin: 18px 0 22px }
+  .journey { margin-top: 28px }
+  .heading { margin-bottom: 22px }
+  .heading button { min-width: 0; padding: 10px 12px; font-size: 13px; gap: 6px }
+  .heading button svg { width: 16px }
+  .career h2 { font-size: clamp(25px,6.8vw,32px) }
+  .node { width: 36px; height: 36px }
+  .node svg { width: 18px; height: 18px }
+  .milestone:not(:last-child)::before { left: 17px; bottom: -12px; top: 36px }
+  .job { margin-left: 0; position: relative; display: block; padding: 20px }
+  .project { margin-top: 18px; display: flex; min-height: 90px; align-items: center; padding-left: 44px }
+  .project svg { top: calc(50% - 10px); left: 13px }
+  .project :is(:global(.object), img) { width: 76px; top: 7px; right: 8px }
+  .job p { font-size: 15px }
+  .skills { margin: 36px 0 22px }
+  .skills li { padding: 15px }
+  .skills ul { gap: 10px; margin-top: 18px }
+  .skills h3 { font-size: 18px }
+  .skills p { font-size: 14px }
+  .hiring { align-items: flex-start; flex-direction: column; padding: 22px }
+}
+@media (max-width: 420px) {
+  .actions { gap: 8px }
+  .actions a { font-size: 13px; padding: 12px; gap: 6px }
+  .career .stats { gap: 9px }
+  .stats li + li { padding-left: 9px }
+  .stats li { font-size: 13px; gap: 4px }
+  .stats strong { font-size: 16px }
+  .heading button { padding: 10px; font-size: 12px }
+  .location { gap: 10px }
+  .location > span:last-child { padding-left: 10px }
+}
+@media (max-width: 365px) {
+  .actions svg:last-child, .heading button svg { display: none }
+  .stats li { flex-direction: column }
+  .stack li { padding: 5px 8px; font-size: 12px }
+  .project { padding-left: 14px }
+  .project svg { display: none }
+  .skills ul { grid-template-columns: 1fr }
+}

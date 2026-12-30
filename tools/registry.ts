@@ -1,3 +1,4 @@
+import {secureTools} from './secure-list'
 import {studio} from './studio-list'
 import {lab} from './lab-list'
 import {paperTools} from './paper-list'
@@ -8,6 +9,7 @@ import {media} from './media'
 import {daily} from './daily'
 import {first} from './first'
 export const groups = {
+  security:{title:'Security tools',description:'Check file digests, inspect certificates and work with disposable test credentials on your device.'},
   business:{title:'Business tools',description:'Create printable documents and track invoices, expenses and hours on your device.'},
   web:{title:'Web and SEO',description:'Preview link cards and prepare metadata, sitemaps, crawler rules and campaign URLs.'},
   finance:{title:'India finance',description:'Estimate GST, EMI, savings, salary and tax using your own assumptions in Indian rupees.'},
@@ -20,7 +22,7 @@ export const groups = {
 }
 export type Slug = string
 export type Tool = {
-  engine?: "writing"|"developer"|"qr"|"everyday"|"media"|"conversion"|"money"|"web"|"paper"|"lab"|"studio"
+  engine?: "writing"|"developer"|"qr"|"everyday"|"media"|"conversion"|"money"|"web"|"paper"|"lab"|"studio"|"secure"
   inputType?:string
   fields?: {key:string,label:string,type?:string,initial?:string,sample?:string,multiline?:boolean}[]
   initial?:string
@@ -92,7 +94,7 @@ const entries: Tool[] = [
     explanation:'The sample contains eight words. Word boundaries use the browser’s English word segmenter. Character totals include spaces and count combined emoji as single graphemes. Line breaks create new lines.',
     question:'How is reading time calculated?',answer:'The estimate divides words by 200 and rounds up to whole minutes. Technical prose and code can take longer. Browser segmentation and other editors may count punctuation or compound words differently.' }
 ]
-export const tools = [...entries,...first,...daily,...media,...conversions,...finance,...webTools,...paperTools,...lab,...studio].filter(t=>t.status==='published')
+export const tools = [...entries,...first,...daily,...media,...conversions,...finance,...webTools,...paperTools,...lab,...studio,...secureTools].filter(t=>t.status==='published')
 export const toolPath=(t:Tool)=>'/tools/'+t.slug+'/'
 export const groupPath=(key:string)=>'/tools/'+key+'/'
 export const pageSize=12

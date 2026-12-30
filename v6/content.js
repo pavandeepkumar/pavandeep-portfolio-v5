@@ -26,7 +26,7 @@ export const person = {
   '@id': origin + '/#person',
   name,
   url: origin + '/',
-  jobTitle: 'Full Stack Engineer',
+  jobTitle: 'Forward Deployed Engineer',
   description: bio,
   sameAs: Object.values(profiles),
   knowsAbout: ['TypeScript', 'React', 'Node.js', 'PostgreSQL', 'System design', 'AI tool calling'],
@@ -34,9 +34,14 @@ export const person = {
 
 export const roles = [
   [
-    '2026 – Present',
+    'Nov 2026 – Present',
+    'Forward Deployed Engineer',
+    'I work with customers to understand their workflows, build integrations around their needs and roll out the software in production.',
+  ],
+  [
+    '2026',
     'Software Engineer',
-    'I build distributed services with NestJS and gRPC and connect AI assistants to booking and inventory systems.',
+    'I built distributed services with NestJS and gRPC and connected AI assistants to booking and inventory systems.',
     'travel-buddy',
     'Travel Buddy',
   ],

@@ -7,12 +7,14 @@ import dynamic from 'next/dynamic'
 const WebPreview=dynamic(()=>import('./WebPreview'))
 const TablePreview=dynamic(()=>import('./TablePreview'))
 const LabPreview=dynamic(()=>import('./LabPreview'))
+const Security=dynamic(()=>import('./SecurityWorkspace'))
 const Studio=dynamic(()=>import('./StudioWorkspace'))
 const Paper=dynamic(()=>import('./PaperWorkspace'))
 const Money=dynamic(()=>import('./MoneyWorkspace'))
 const Media=dynamic(()=>import("./MediaWorkspace"))
 const QR=dynamic(()=>import('./QR'))
 export default function Workspace({tool}){
+  if(tool.engine==='secure')return <Security tool={tool}/>
   if(tool.engine==='studio')return <Studio tool={tool}/>
   if(tool.engine==='paper')return <Paper tool={tool}/>
   if(tool.engine==='money')return <Money tool={tool}/>

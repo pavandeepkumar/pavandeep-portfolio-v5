@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { origin, name, email, years, date, profiles, person } from './content'
+import { origin, name, email, years, roles, date, profiles, person } from './content'
 import { Icon, arrow, out, cv, badge } from './ui'
 import { CopyEmail, Navigation, ReviewDialog } from './Controls'
 
@@ -57,7 +57,7 @@ export default function Frame({ metadata, entity = person, type = 'WebPage', chi
           <dt>Experience</dt>
           <dd>{years}+ years · 15+ projects shipped</dd>
           <dt>Current role</dt>
-          <dd>Software Engineer at Devstree IT Services</dd>
+          <dd>{roles[0][1]} at DevsTree IT Services</dd>
           <dt>Core stack</dt>
           <dd>React, TypeScript, NestJS, PostgreSQL</dd>
           <dt>Work options</dt>

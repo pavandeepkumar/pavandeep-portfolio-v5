@@ -1,0 +1,62 @@
+A hotel manager asks for an AI assistant that can answer “Do you have a room tonight?” The obvious first step is to connect a chat box to a model. My first question would be **“Can you show me what you did the last time someone asked?”**
+
+A **Forward Deployed Engineer (FDE)** works directly with a customer to understand how a job gets done, writes the software that fits into that workflow and helps the team put it into use.
+
+In November 2026, I moved into [forward deployed engineering at DevsTree IT](/experience/). My responsibilities include customer discovery, building integrations and rolling them out in production. Here’s how I’d approach a fictional hotel example inspired by [Travel Buddy](/projects/travel-buddy/).
+
+## Start at the front desk
+
+Imagine a receptionist opening a calendar, checking a second system for rooms under maintenance and calling housekeeping before confirming a late arrival. A calendar showing one free room is only the first clue.
+
+I’d ask the receptionist to walk me through the last booking they had to turn down. What did they see? What made them stop? Who could override the decision? A single exception can change the design of the entire integration.
+
+<FdeWorkflow />
+
+For this pilot, let’s agree that the assistant can suggest a room. Only a staff member can confirm a reservation. That one decision removes the need to give the assistant permission to write bookings.
+
+## Build the smallest useful integration
+
+The assistant interprets the dates and party size. A backend service checks which property the signed-in employee can access, then asks the inventory system for eligible rooms. The front desk sees an option, a sold-out message or a request to check manually.
+
+Try disconnecting the inventory service below. What would you tell the guest?
+
+<Experiment />
+
+There’s a surprisingly easy mistake here. If the integration turns a timeout into an empty list, a receptionist may turn away a paying guest. I’d make the difference explicit in the code.
+
+~~~ts
+type Inventory =
+  | { status: 'ok', rooms: number }
+  | { status: 'unavailable' }
+
+function nextStep(result: Inventory) {
+  if (result.status === 'unavailable') return 'Check manually'
+  return result.rooms > 0 ? 'Show option' : 'Sold out'
+}
+~~~
+
+This illustrative function assumes that the service has already checked access and validated the response. I’d test it with zero rooms, one room and a timeout. I’d also test that an employee at one hotel cannot query another property. Staff should recheck availability before committing a reservation.
+
+## Roll out one decision at a time
+
+I’d start with a single property. During the first shift, staff would keep using their existing process and compare it with the suggestions. I’d review disagreements with them before showing any responses to guests.
+
+Suppose a room sells between the search and the confirmation. A faster search won’t fix that. The team needs to decide how to handle a lost room and whether the [booking service should reserve it temporarily](/blog/prevent-double-booking-postgresql/).
+
+I’d log response times and counts of manual checks without storing guest conversations. If errors rise, staff can turn off suggestions and keep taking bookings. The handover should tell them who owns that switch and whom to contact.
+
+## Where the job differs from full stack engineering
+
+A full stack engineer and an FDE might write the same TypeScript function. The difference I’d look for in a job description is who sits with the receptionist, decides which workflow to change and stays involved to see whether it helped.
+
+[OpenAI’s London FDE description](https://openai.com/careers/forward-deployed-engineer-london-london-uk/) is one example of a role that spans discovery, software development and rollout. Other teams divide those responsibilities differently. I wrote separately about [why more companies are hiring FDEs](/blog/forward-deployed-engineer-demand/).
+
+## Frequently asked questions
+
+### Does an FDE write production code?
+
+Yes, in hands-on roles. That might mean building a connector, changing a user interface or adding tests for a customer’s access rules. Ask which parts of the system the team maintains after launch.
+
+### Is every FDE an AI engineer?
+
+No. The hotel still needs reliable inventory, permissions and a fallback if you replace the chatbot with a search form. Those integration problems are useful practice for either kind of role.

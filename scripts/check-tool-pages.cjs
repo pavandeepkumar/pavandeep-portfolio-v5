@@ -57,13 +57,14 @@ const urls=await collect(groups[0])
 const categoryURLs=[]
 for(const group of groups.slice(1))categoryURLs.push(...await collect(group))
 assert.deepEqual([...urls].sort(),categoryURLs.sort())
-assert.ok(urls.length>=113)
+assert.ok(urls.length>=119)
 console.log('Pagination verified for',urls.length,'tools')
 urls.reverse()
 for(const url of urls){
   console.log(url)
   await p.goto(url,{waitUntil:'networkidle'})
   await p.getByText('Try example',{exact:true}).press('Enter')
+  if(await p.locator('.security').count())await p.waitForFunction(()=>!document.querySelector('.security button.primary-action').disabled)
   const media=await p.locator('.media').count()
   if(media){await p.waitForFunction(()=>!document.querySelector('.media button.primary-action').disabled);assert.equal(await p.locator('.media [role=status]').textContent(),'Preview loaded.')}
   if(!url.includes('qr-scanner'))await p.locator('.primary-action').press('Enter')

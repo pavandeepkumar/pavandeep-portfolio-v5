@@ -1,0 +1,64 @@
+How do you get from a chatbot that answers a sample question to a tool that a support team trusts with real orders? Someone needs to work out which system owns the answer, who may see it and what happens when the answer is wrong.
+
+That’s a good place to look for the growing interest in **Forward Deployed Engineers (FDEs)**. If the title is new to you, start with [a walkthrough of the work](/blog/what-is-a-forward-deployed-engineer/).
+
+## What the hiring data shows
+
+In its [December 2026 analysis of global postings](https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary), Revelio Labs counted fewer than 150 new FDE openings in January 2025 and more than 7,500 in October 2026.
+
+<FdeDemand />
+
+Those figures describe new postings in two months. They don’t tell us how many candidates were hired, how many vacancies remain or how many jobs are available in Ahmedabad. A title starting from a small base can grow quickly while accounting for a small share of engineering jobs.
+
+I’d describe FDE as a fast-growing role. Calling it the most in-demand engineering job would require comparing total openings across roles in the same market and time period.
+
+## Why the last part of a pilot takes work
+
+Consider a fictional parts supplier inspired by [Netparts](/projects/netparts/). A support agent wants an assistant to draft replies about delayed orders. A prototype works beautifully with a spreadsheet of sample shipments.
+
+On a real shift, an agent might support five stores. An order number can repeat across stores. The warehouse knows a parcel has left, while the storefront still says it’s being packed. A supervisor can issue a refund, but a new agent can only request one.
+
+Each detail changes the code. The team needs a store-scoped lookup, a rule for conflicting timestamps and separate permissions for drafting and refunding. The person who can observe the work, implement the changes and test them with the agent can shorten the time between finding a problem and trying a fix.
+
+That combination shows up in [OpenAI’s FDE job description](https://openai.com/careers/forward-deployed-engineer-london-london-uk/). Revelio’s report also found hiring among consulting companies. It’s worth looking beyond model providers when you search for this work.
+
+## A pilot can score well and still fail
+
+Imagine a trial with 100 support requests. In the first test, the assistant gets four delivery estimates wrong. In the second test, three estimates are wrong and one draft contains an order from a different account. Try the second set below.
+
+<Experiment />
+
+The two trials have the same overall score. They need different decisions. Here’s one way to make that distinction visible in a test report.
+
+~~~ts
+function reviewPilot(correct: number, total: number, leaks: number) {
+  if (leaks > 0) return 'Block rollout'
+  if (total === 0) return 'Collect examples'
+  return correct / total >= 0.95 ? 'Review with staff' : 'Revise'
+}
+~~~
+
+The numbers and threshold are illustrative. The function summarizes validated test results. Access checks belong in the service that reads the orders, before any data reaches the assistant. A passing test report still needs human review.
+
+I’d run both sets again after the fix, measure how long agents spend correcting drafts and keep manual replies available during the trial. The customer can then judge whether the time saved is worth changing their workflow.
+
+## How to demonstrate FDE skills
+
+If I were reviewing a portfolio for this kind of work, I’d want to see four things.
+
+1. **A real decision.** Show the task someone has to complete and the exception that makes it hard.
+2. **A working integration.** Use synthetic records. Show which service owns the data and how the caller’s access is checked.
+3. **A failure I can trigger.** Give me a way to delay the API or request a record outside my store. Show what the user sees.
+4. **A rollout plan.** Name the first group of users, a measure of success and a reason to turn the feature off.
+
+For an interview, I’d bring a short demo and ask the interviewer to change one constraint. Working through the change together can reveal more than a polished happy path.
+
+## Frequently asked questions
+
+### Can a full stack developer move into forward deployed engineering?
+
+Yes. My own [career path](/experience/) started in React. A useful next step is to own a customer conversation, implement one change and return to the same people to learn what happened.
+
+### How can I tell if a vacancy involves hands-on engineering?
+
+Ask what the last person in the role shipped, how much time they spent with users and who maintained the integration after launch. The answers give you a better picture than the job title alone.

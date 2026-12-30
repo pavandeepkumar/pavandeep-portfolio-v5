@@ -163,3 +163,5 @@
 .lab-frame,.lab-paint{display:grid;place-items:center;overflow:hidden;width:100%;height:180px;background:white;border:1px solid var(--edge);border-radius:16px;margin-bottom:14px}.lab-paint div{background:white;border-radius:16px;padding:24px 34px;color:#152748}
 
 .studio select{width:100%;padding:10px;margin:6px 0}.studio input[type=file]{font-size:14px}.timer-face{font-weight:700;letter-spacing:-.04em;font-size:clamp(36px,5vw,62px);text-align:center;font-variant-numeric:tabular-nums;background:var(--shade);color:var(--primary);padding:32px 0;border-radius:18px}.studio .lab-frame{height:320px}.relation-chart{width:100%;max-width:660px;border-radius:16px}.dataset-scroll{overflow:auto;max-height:380px}.studio p{overflow-wrap:anywhere}
+
+.security small,.security p{overflow-wrap:anywhere}.security input[type=file]{font-size:14px}.security meter{width:100%;height:24px}.key-warning{padding:16px;background:var(--shade);border:1px solid var(--edge);border-radius:14px;font-size:15px}.key-warning input[type=checkbox]{width:18px;height:18px;vertical-align:middle;display:inline;margin:0 6px 0 0}.key-warning button{margin-top:10px;text-align:left}
