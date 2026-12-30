@@ -17,6 +17,7 @@ export const profiles = {
   YouTube: 'https://www.youtube.com/@easy-explain-tech',
   Instagram: 'https://www.instagram.com/easy.explain.tech',
 }
+export const cloudCity = 'https://aws-saa-visual.vercel.app/'
 export const craft = 'https://systemcraft.pavandeep.in/'
 export const date = new Date()
 export const years = Math.floor(((date.getFullYear() - 2023) * 12 + date.getMonth() - 3) / 12)

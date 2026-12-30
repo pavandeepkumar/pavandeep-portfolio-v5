@@ -1,14 +1,14 @@
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, BookOpen, Play, Instagram } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, BookOpen, Cloud, Play, Instagram } from 'lucide-react'
 import Frame, { seo } from '@/v6/Frame'
-import { name, craft, profiles, person } from '@/v6/content'
+import { name, craft, cloudCity, profiles, person } from '@/v6/content'
 import Lab from './Lab'
 import s from './learn.module.css'
 
 export const metadata = seo(
   '/learn/',
-  'Learn system design with ' + name,
-  'Experiment with load balancing in a live simulation, read visual engineering guides and watch Easy Explain Tech videos by Pavandeep Kumar.',
+  'Learn AWS and system design with ' + name,
+  'Study AWS with Cloud City, simulate load balancing in SystemCraft and explore visual engineering guides by Pavandeep Kumar.',
 )
 
 export default function Learn() {
@@ -25,6 +25,15 @@ export default function Learn() {
         <h1>Learn with me<em>.</em></h1>
         <p>Try a simulation, watch a short video or dive into a technical guide.</p>
       </div>
+      <section className={s.aws}>
+        <span className={s.eyebrow}><Cloud /> Cloud computing</span>
+        <h2>AWS Cloud City</h2>
+        <p>Explore 21 places in a virtual city to prepare for the AWS Solutions Architect Associate exam (SAA-C03).</p>
+        <div className="cta">
+          <Link className="btn" href={cloudCity}>Explore Cloud City <ArrowUpRight /></Link>
+          <Link href="/learn/aws/">AWS study guide <ArrowRight /></Link>
+        </div>
+      </section>
       <Lab />
       <section className={s.resources} aria-label="More ways to learn">
         <article>

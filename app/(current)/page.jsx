@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Frame, { seo } from '@/v6/Frame'
-import { name, bio, years, projects, craft, profiles } from '@/v6/content'
+import { name, bio, years, projects, craft, cloudCity, profiles } from '@/v6/content'
 import { Artwork, Illustration, arrow, out, badge } from '@/v6/ui'
 import { CopyEmail, ReviewButton, SkySwitch } from '@/v6/Controls'
 import { riverfront } from '@/v6/riverfront.mjs'
@@ -32,6 +32,7 @@ export default function Home() {
             <Link className="btn" href="/projects/">
               View projects {arrow}
             </Link>
+            <Link className="btn" href={cloudCity}>Learn AWS {out}</Link>
             <ReviewButton />
             <CopyEmail />
           </div>
