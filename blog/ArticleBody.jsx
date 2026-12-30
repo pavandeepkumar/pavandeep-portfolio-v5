@@ -14,6 +14,26 @@ import {CopyCode,Experiment} from './Interactive'
 
 for(const [lang,grammar] of Object.entries({sql,ts,js:ts,tsx:ts,python,nginx,dockerfile:docker,protobuf:proto})) hljs.registerLanguage(lang,grammar)
 
+import { Artwork } from '@/v6/ui'
+import { projects } from '@/v6/content'
+
+function ProfileProjects(){
+  const questions = {
+    mitgo:'Can two riders get the same driver?',
+    aunest:'Can one payment count twice?',
+    'travel-buddy':'Is the room the AI suggests still available?'
+  }
+  return <div className="story-projects">
+    {projects.filter(p=>questions[p.id]).map(p=>
+      <Link href={p.path} key={p.id}>
+        <Artwork index={p.index}/>
+        <strong>{p.title} ↗</strong>
+        <span>{questions[p.id]}</span>
+      </Link>
+    )}
+  </div>
+}
+
 function Code({children}){
   const lang=children.props.className?.replace('language-','')||'text'
   const value=String(children.props.children).trimEnd()
@@ -29,7 +49,7 @@ export default async function ArticleBody({post,source}){
   const {default:Content}=await evaluate(source,{...runtime,development:false})
   return <Content components={{
     h2:({children})=><h2 id={slugify(children)}>{children}</h2>,
-    a:Link,pre:Code,Relationships,PaymentSequence,
+    a:Link,pre:Code,ProfileProjects,Relationships,PaymentSequence,
     Experiment:()=> <Experiment key={post.slug} demo={post.demo} nodes={post.nodes} kind={post.slug}/>
   }}/>
 }

@@ -1205,5 +1205,49 @@
       "note": "A committed event survives the crash. A retry must still use its original delivery identity."
     },
     "date": "2026-12-28"
+  },
+  {
+    "title": "Pavandeep Kumar, full stack engineer in Ahmedabad",
+    "slug": "pavandeep-kumar",
+    "profile": true,
+    "category": "My story",
+    "project": "aunest",
+    "tags": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "System design"
+    ],
+    "keyword": "Pavandeep Kumar full stack engineer",
+    "intent": "Learn about Pavandeep Kumar and his work",
+    "description": "From my first React screens to the services behind ride matching, payments and AI travel planning, here’s what changed in the way I build software.",
+    "nodes": [
+      "Payment alert",
+      "Order lookup",
+      "Balance"
+    ],
+    "related": [
+      "idempotent-nestjs-webhooks",
+      "ride-sharing-system-design",
+      "google-adk-tool-calling"
+    ],
+    "source": "https://www.postgresql.org/docs/current/sql-update.html",
+    "status": "published",
+    "date": "2026-12-30",
+    "demo": {
+      "reset": "Order A42 has been credited once",
+      "action": "Replay the payment alert",
+      "before": [
+        "A42",
+        "Credited",
+        "₹1,000"
+      ],
+      "after": [
+        "A42 again",
+        "Already paid",
+        "₹1,000"
+      ],
+      "note": "Both alerts describe the same order. The second one adds ₹0."
+    }
   }
 ]

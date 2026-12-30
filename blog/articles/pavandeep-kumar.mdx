@@ -1,0 +1,56 @@
+Imagine buying ₹1,000 worth of gold. You tap **Pay**, the button turns grey and a spinner appears. Then your connection drops. When you come back, the most important thing on that screen is the answer to one question. **Did my purchase go through?**
+
+I’m Pavandeep Kumar, a full stack engineer based in Ahmedabad, India. That payment screen is a good way to explain how my work has changed. I started out building the button. Today I also work on the services that decide what the screen can safely tell you.
+
+## My first screens
+
+In 2023, I started as a React intern, turning Figma designs into responsive pages. I learned how to take a change through code review and release. Working on dashboards and storefronts in React and TypeScript gave me a different kind of design problem.
+
+Take an empty order history. Maybe you’ve never bought anything. Maybe the request is still running. Maybe it failed. An empty list looks the same in all three cases, but only one of them deserves a message saying “No orders yet.”
+
+In 2025, my work expanded to database design, APIs, payment integrations and messaging. By 2026, I was working with NestJS and gRPC across services, as well as connecting an AI booking assistant to room inventory. You can follow the roles on my [experience page](/experience/).
+
+## Three projects and three questions
+
+These are the questions I’d start with if we were walking through my work together. Pick a project to see how its workflow fits together.
+
+<ProfileProjects />
+
+In MitGo, a short reservation gives one driver time to accept a ride. If it expires, the driver can become available again. In Travel Buddy, the assistant interprets what a guest wants, while the property database supplies the price and availability. In Aunest, the key is remembering which purchase has already been credited.
+
+## What happens after you tap Pay
+
+Let’s go back to that gold purchase. Disabling the button can stop a second tap. It can’t stop a payment provider from sending the same confirmation again if the first response gets lost.
+
+Here’s a simplified example inspired by Aunest. The order number and amount are fictional. Replay the alert and watch the balance.
+
+<Experiment />
+
+For a developer, the interesting part is what happens when both alerts arrive together. Two workers could each check the order, see that it’s unpaid and decide to credit it. In this PostgreSQL example I’d make the check part of the write.
+
+~~~sql
+UPDATE demo_orders
+SET credited_at = CURRENT_TIMESTAMP
+WHERE id = $1 AND credited_at IS NULL
+RETURNING id;
+~~~
+
+This example assumes a unique order ID. The backend first verifies the provider’s signature and matches the payment, amount and currency to the order. Only the worker that gets a row back adds the credit, in the same database transaction. If that write fails, both changes roll back.
+
+I’d test it by sending two confirmations together and checking for exactly one credit. Then I’d interrupt the transaction and try again. A failed attempt should leave the order eligible for a retry. My [guide to payment webhooks](/blog/idempotent-nestjs-webhooks/) walks through that pattern in more detail.
+
+## How I teach what I learn
+
+I like giving people a way to change one thing and see what breaks. In my [load balancing exercise](/learn/), you can stop a server and watch the remaining servers take on its traffic. Try it once at normal traffic and once after a spike. The same outage has two different outcomes.
+
+I build interactive lessons through [SystemCraft](https://systemcraft.pavandeep.in/) and share short explanations as Easy Explain Tech on [YouTube](https://www.youtube.com/@easy-explain-tech) and [Instagram](https://www.instagram.com/easy.explain.tech).
+
+## Frequently asked questions
+
+### Where should I start if I’m hiring?
+
+My [experience timeline](/experience/) gives you the short version. For a closer look at how I approach a technical decision, start with [MitGo’s ride matching workflow](/projects/mitgo/).
+
+### How can I get in touch?
+
+You can [email me through my contact page](/contact/) or connect on [LinkedIn](https://in.linkedin.com/in/pavandeepkumar). If you’re writing about a role, I’d love to hear what your team is building and which problem you want the next engineer to tackle.

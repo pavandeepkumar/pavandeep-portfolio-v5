@@ -3,7 +3,7 @@ import { ArrowUpRight, ArrowRight, Rss, Search, Timer, ChevronRight } from 'luci
 import { origin, name } from '@/v6/content'
 import { Artwork } from '@/v6/ui'
 import { ThemeButton } from './Interactive'
-import { categories, categoryPath } from './data'
+import { categories, categoryPath, authorPath } from './data'
 
 export const projectArt = {mitgo:0,aunest:1,'travel-buddy':2,netparts:4,dtep:6,naibeau:7}
 
@@ -28,7 +28,7 @@ export function Top({crumbs=[]}){
 
 export function Byline({post}){
   return <div className="byline">
-    <Link href="/experience/"><img src="/assets/pk.svg" width="32" height="32" alt=""/>{name}</Link>
+    <Link href={post.profile?"/experience/":authorPath}><img src="/assets/pk.svg" width="32" height="32" alt=""/>{name}</Link>
     <span><Timer/>{post.minutes} min read</span>
     {post.draft?<span>Draft</span>:<time dateTime={post.date}>{post.date}</time>}
   </div>

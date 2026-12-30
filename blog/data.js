@@ -13,6 +13,7 @@ export const visible = catalog.filter(p=>isPublic(p)||preview).map((p,i)=>({
   minutes:Math.max(1,Math.ceil(sourceFor(p).split(/\s+/).length/190))
 }))
 export const published = visible.filter(p=>!p.draft)
+export const authorPath = visible.find(p=>p.profile)?.href ?? '/about/'
 export const categories = [...new Set(visible.map(p=>p.category))]
 export const tags = [...new Set(visible.flatMap(p=>p.tags))]
 export const byCategory = group=>visible.filter(p=>p.category===group)
@@ -21,7 +22,7 @@ export function metadataFor(path,title,description,index,post){
   const url = origin+path
   const images = [{url:post?url+'cover.png':origin+'/assets/developer-blue.webp',alt:post?.title||name+' at his laptop'}]
   return {title,description,alternates:{canonical:url,types:{'application/rss+xml':origin+'/rss.xml'}},
-    robots:{index,follow:true},authors:[{name,url:origin+'/experience/'}],
+    robots:{index,follow:true},authors:[{name,url:origin+authorPath}],
     openGraph:{title,description,url,images,siteName:name,...(post?{type:'article',authors:[name],publishedTime:post.date,modifiedTime:post.updated||post.date,tags:post.tags,section:post.category}:{type:'website'})},
     twitter:{card:'summary_large_image',title,description,images}
   }
